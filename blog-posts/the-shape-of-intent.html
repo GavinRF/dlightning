@@ -136,7 +136,7 @@
     margin-top: 0.7rem;
     font-size: 0.85rem;
     font-style: italic;
-    color: #888;
+    color: #5f6670;
   }
   .sq-widget {
     margin: 40px auto;
@@ -253,7 +253,7 @@
     margin-bottom: 0;
     font-size: 0.82rem;
     line-height: 1.6;
-    color: #64748b;
+    color: #556377;
     min-height: 3.2em;
   }
   .sq-caption.sq-revealed { color: #0f172a; }
@@ -277,9 +277,9 @@
   .sq-panel canvas { display: block; width: 100%; height: auto; }
   .sq-note {
     margin: 12px 0 0;
-    font-size: 0.74rem;
+    font-size: 0.875rem;   /* was 0.74rem, under 12px */
     line-height: 1.5;
-    color: #94a3b8;
+    color: #5f6c80;
   }
   @media (max-width: 520px) {
     .sq-clear { margin-left: 0; }
@@ -345,11 +345,11 @@
       <rect x="46" y="46" width="528" height="228" rx="3" fill="#0f172a"></rect>
       <rect x="68" y="68" width="484" height="184" rx="2" fill="#eef3fe"></rect>
       <rect x="100" y="100" width="420" height="120" fill="#ffffff" stroke="#c9d6ea" stroke-width="1"></rect>
-      <text x="22" y="32" font-size="11" letter-spacing="1.4" fill="#64748b">MARGIN<tspan letter-spacing="0" fill="#94a3b8" font-size="11.5"> · the gap between items</tspan></text>
+      <text x="22" y="32" font-size="11" letter-spacing="1.4" fill="#64748b">MARGIN<tspan letter-spacing="0" fill="#5f6c80" font-size="11.5"> · the gap between items</tspan></text>
       <text x="60" y="62" font-size="11" letter-spacing="1.4" fill="#ffffff">BORDER<tspan letter-spacing="0" fill="#cbd5e1" font-size="11.5"> · the weight of the line you drew</tspan></text>
       <text x="82" y="92" font-size="11" letter-spacing="1.4" fill="#1159e9">PADDING<tspan letter-spacing="0" fill="#7f9dd4" font-size="11.5"> · the room between the border line and the content</tspan></text>
       <text x="114" y="126" font-size="11" letter-spacing="1.4" fill="#0f172a">CONTENT<tspan letter-spacing="0" fill="#64748b" font-size="11.5"> · the square itself</tspan></text>
-      <text x="310" y="182" font-size="12.5" text-anchor="middle" fill="#94a3b8">every element on the page, whatever it looks like</text>
+      <text x="310" y="182" font-size="12.5" text-anchor="middle" fill="#5f6c80">every element on the page, whatever it looks like</text>
     </g>
   </svg>
   <figcaption class="bx-caption">fig 1: box model</figcaption>
@@ -796,7 +796,7 @@
             </div>
 
             <section id="recentPosts" class="mt-4 mt-lg-0">
-                <h4 class="mb-3" style="margin-top: -4px;">Recent Posts</h4>
+                <h3 class="h4 mb-3" style="margin-top: -4px;">Recent Posts</h3>
                 <div class="recent-posts-container">
                     <!-- populated client-side by blog-post.js from blog-posts-metadata.json -->
                 </div>
@@ -805,7 +805,7 @@
 
             <div class="col-lg-12">
                 <section id="moreRelatedPosts" class="mt-5">
-                    <h4 class="mb-3">Related Posts</h4>
+                    <h3 class="h4 mb-3">Related Posts</h3>
                     <div class="row">
                         <div class="col-md-6 col-lg-4 mb-4">
                             <div class="related-post">

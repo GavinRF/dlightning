@@ -109,7 +109,7 @@
     --ink: #0a1430;
     --mute: #5b6684;                              /* secondary text on white and paper: 5.9:1 */
     --rule: #e3e7ef;
-    --field: #b9c1d1;
+    --field: #7c86a0;                             /* field and chip borders: 3.6:1 on white */
     --font: 'Hanken Grotesk', 'Rubik', sans-serif;
     --ease: cubic-bezier(.16, 1, .3, 1);
 
@@ -133,7 +133,8 @@
   header { z-index: 999; }
   .uh #footer > a { color: var(--paper); }
   .uh a:focus-visible, .uh button:focus-visible, .uh input:focus-visible, .uh select:focus-visible, .uh [tabindex]:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
-  .uh-ch.is-navy .uh-rule :focus-visible { outline-color: var(--bolt); }
+  .uh-ch.is-navy .uh-faults :focus-visible { outline-color: var(--bolt); }   /* cobalt on navy is 2.1:1 */
+  .uh-sr { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 
   .uh-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
 
@@ -193,9 +194,9 @@
   .uh-ch.is-navy .uh-fault:hover { background: rgba(238,241,246,.09); }
   .uh-fault-text { flex: 1; }
   .uh-fault .now { display: none; }
-  .uh-fault[aria-pressed="true"] .was { display: none; }
-  .uh-fault[aria-pressed="true"] .now { display: inline; }
-  .uh-fault[aria-pressed="true"] .uh-fault-text { font-weight: 500; }
+  .uh-fault.is-fixed .was { display: none; }
+  .uh-fault.is-fixed .now { display: inline; }
+  .uh-fault.is-fixed .uh-fault-text { font-weight: 500; }
   .uh-try { margin: var(--s3) 0 0; max-width: 30em; font-size: var(--t-body); line-height: var(--line); font-weight: 500; font-style: italic; }
 
   .pin {
@@ -613,9 +614,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="feedback" aria-pressed="false"><span class="was">Nothing shows it&rsquo;s working</span><span class="now">A bar shows how far it&rsquo;s got</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="lock" aria-pressed="false"><span class="was">The button takes every click</span><span class="now">The button locks while it works</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="confirm" aria-pressed="false"><span class="was">Done looks the same as not started</span><span class="now">It says when it&rsquo;s done</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="feedback"><span class="was">Nothing shows it&rsquo;s working</span><span class="now">A bar shows how far it&rsquo;s got</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="lock"><span class="was">The button takes every click</span><span class="now">The button locks while it works</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="confirm"><span class="was">Done looks the same as not started</span><span class="now">It says when it&rsquo;s done</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -630,9 +631,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="title" aria-pressed="false"><span class="was">The title names the mechanism</span><span class="now">The title names what you&rsquo;re doing</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="body" aria-pressed="false"><span class="was">The body quotes an internal code</span><span class="now">The body says what will happen</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="buttons" aria-pressed="false"><span class="was">Execute or Abort?</span><span class="now">Each button says what it does</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="title"><span class="was">The title names the mechanism</span><span class="now">The title names what you&rsquo;re doing</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="body"><span class="was">The body quotes an internal code</span><span class="now">The body says what will happen</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="buttons"><span class="was">Execute or Abort?</span><span class="now">Each button says what it does</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -647,8 +648,8 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="undo" aria-pressed="false"><span class="was">Delete is instant and final</span><span class="now">Delete can be undone for a few seconds</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="back" aria-pressed="false"><span class="was">An open message has no way back</span><span class="now">A back link returns to the inbox</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="undo"><span class="was">Delete is instant and final</span><span class="now">Delete can be undone for a few seconds</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="back"><span class="was">An open message has no way back</span><span class="now">A back link returns to the inbox</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -663,9 +664,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="look" aria-pressed="false"><span class="was">Every step has its own style</span><span class="now">Every step is styled the same way</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="place" aria-pressed="false"><span class="was">The main button changes sides</span><span class="now">The main button stays bottom right</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="words" aria-pressed="false"><span class="was">One action, three different names</span><span class="now">The same action keeps the same name</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="look"><span class="was">Every step has its own style</span><span class="now">Every step is styled the same way</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="place"><span class="was">The main button changes sides</span><span class="now">The main button stays bottom right</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="words"><span class="was">One action, three different names</span><span class="now">The same action keeps the same name</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -680,9 +681,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="range" aria-pressed="false"><span class="was">You can leave before you arrive</span><span class="now">Check-out can only follow check-in</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="summary" aria-pressed="false"><span class="was">You only learn the total afterwards</span><span class="now">Nights and price show before you book</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="clear" aria-pressed="false"><span class="was">Clear looks just like Book</span><span class="now">Clear is a quiet link, out of the way</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="range"><span class="was">You can leave before you arrive</span><span class="now">Check-out can only follow check-in</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="summary"><span class="was">You only learn the total afterwards</span><span class="now">Nights and price show before you book</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="clear"><span class="was">Clear looks just like Book</span><span class="now">Clear is a quiet link, out of the way</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -697,9 +698,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="recent" aria-pressed="false"><span class="was">You have to know your order number</span><span class="now">Your recent orders are right there</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="labels" aria-pressed="false"><span class="was">Labels vanish once you start typing</span><span class="now">Labels stay above the fields</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="country" aria-pressed="false"><span class="was">Country wants a code you have to know</span><span class="now">Country is a list of names</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="recent"><span class="was">You have to know your order number</span><span class="now">Your recent orders are right there</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="labels"><span class="was">Labels vanish once you start typing</span><span class="now">Labels stay above the fields</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="country"><span class="was">Country wants a code you have to know</span><span class="now">Country is a list of names</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -714,9 +715,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="check" aria-pressed="false"><span class="was">Checking off a task takes a trip to a menu</span><span class="now">Each task has a checkbox</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="bulk" aria-pressed="false"><span class="was">Six tasks means six separate trips</span><span class="now">One button marks them all done</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="keys" aria-pressed="false"><span class="was">The keyboard can&rsquo;t do anything</span><span class="now">Arrow keys move, X checks off</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="check"><span class="was">Checking off a task takes a trip to a menu</span><span class="now">Each task has a checkbox</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="bulk"><span class="was">Six tasks means six separate trips</span><span class="now">One button marks them all done</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="keys"><span class="was">The keyboard can&rsquo;t do anything</span><span class="now">Arrow keys move, X checks off</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -731,9 +732,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="badges" aria-pressed="false"><span class="was">Five badges, all shouting</span><span class="now">One badge that means something</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="details" aria-pressed="false"><span class="was">Every detail, all at once</span><span class="now">What matters first, the rest on request</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="buttons" aria-pressed="false"><span class="was">Four buttons fighting for the click</span><span class="now">One clear action, one quiet one</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="badges"><span class="was">Five badges, all shouting</span><span class="now">One badge that means something</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="details"><span class="was">Every detail, all at once</span><span class="now">What matters first, the rest on request</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="buttons"><span class="was">Four buttons fighting for the click</span><span class="now">One clear action, one quiet one</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -748,9 +749,9 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="words" aria-pressed="false"><span class="was">The error is a status code</span><span class="now">The error says what&rsquo;s wrong and how to fix it</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="place" aria-pressed="false"><span class="was">The error sits far from the problem</span><span class="now">Each error sits under its own field</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="keep" aria-pressed="false"><span class="was">The form wipes what you typed</span><span class="now">The form keeps what you typed</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="words"><span class="was">The error is a status code</span><span class="now">The error says what&rsquo;s wrong and how to fix it</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="place"><span class="was">The error sits far from the problem</span><span class="now">Each error sits under its own field</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="keep"><span class="was">The form wipes what you typed</span><span class="now">The form keeps what you typed</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -765,8 +766,8 @@
     </div>
     <div class="uh-work">
       <ul class="uh-faults">
-          <li><button type="button" class="uh-fault" data-fix="task" aria-pressed="false"><span class="was">Choices are named by file format</span><span class="now">Choices are named by what you&rsquo;ll do</span></button></li>
-          <li><button type="button" class="uh-fault" data-fix="inline" aria-pressed="false"><span class="was">Help is a 40-page manual</span><span class="now">Help sits beside each choice</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="task"><span class="was">Choices are named by file format</span><span class="now">Choices are named by what you&rsquo;ll do</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="inline"><span class="was">Help is a 40-page manual</span><span class="now">Help sits beside each choice</span></button></li>
       </ul>
       <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
     </div>
@@ -824,7 +825,11 @@ $(document).ready(function () {
     return function (html) {
       var a = document.activeElement, key = a && root.contains(a) && a.dataset.key;
       root.innerHTML = html;
-      if (key) { var el = root.querySelector('[data-key="' + key + '"]'); if (el) el.focus({ preventScroll: true }); }
+      if (key) {
+        /* the focused part may be gone (a deleted message, a closed list): land on what replaced it, never on the page */
+        var el = root.querySelector('[data-key="' + key + '"]') || root.querySelector('[data-focus]') || root.querySelector('[data-key]') || root;
+        el.focus({ preventScroll: true });
+      }
       painted();
     };
   }
@@ -841,12 +846,12 @@ $(document).ready(function () {
     function render() {
       var rows = s.rows.map(function (r, i) {
         var dupe = r.n > 0;
-        return '<li class="' + (i === s.fresh ? 'is-new ' : '') + (dupe ? 'is-dupe' : r.done ? 'is-done' : '') + '"><span class="ui-thumb is-beach"></span>beach' + (dupe ? ' (' + (r.n + 1) + ')' : '') +
+        return '<li' + (i === s.fresh ? ' data-say' : '') + ' class="' + (i === s.fresh ? 'is-new ' : '') + (dupe ? 'is-dupe' : r.done ? 'is-done' : '') + '"><span class="ui-thumb is-beach"></span>beach' + (dupe ? ' (' + (r.n + 1) + ')' : '') +
           '.jpg<span class="ui-meta">' + (dupe ? 'duplicate' : r.done ? CHECK + 'Uploaded' : '4.8 MB') + '</span></li>';
       }).join('');
-      var locked = fix.lock && (s.busy || s.done);
-      paint('<h3 class="ui-h">Vacation photos</h3><ul class="ui-files" data-t="list" aria-live="polite">' + BASE + rows + '</ul>' +
-        (s.prog ? '<div class="ui-progress" role="status"><div class="ui-progress-label"><span>Uploading beach.jpg</span><span class="ui-pct">0%</span></div><div class="ui-track"><div class="ui-fill"></div></div></div>' : '') +
+      var locked = !!(fix.lock && (s.busy || s.done));
+      paint('<h3 class="ui-h">Vacation photos</h3><ul class="ui-files" data-t="list">' + BASE + rows + '</ul>' +
+        (s.prog ? '<div class="ui-progress"><div class="ui-progress-label"><span data-say>Uploading beach.jpg</span><span class="ui-pct">0%</span></div><div class="ui-track"><div class="ui-fill"></div></div></div>' : '') +
         '<div class="ui-row" data-t="row"><button type="button" class="ui-btn' + (locked ? ' is-locked' : '') + '" data-a="up" data-key="up" aria-disabled="' + locked + '">' +
         (fix.lock && s.busy ? 'Uploading…' : fix.lock && s.done ? 'Uploaded' : 'Upload beach.jpg') + '</button></div>');
       s.fresh = -1;
@@ -894,7 +899,7 @@ $(document).ready(function () {
     function render() {
       paint('<h3 class="ui-h" data-t="title">' + T.title[+!!fix.title] + '</h3><p class="ui-body" data-t="body">' + T.body[+!!fix.body] + '</p>' +
         '<div class="ui-row" data-t="buttons"><button type="button" class="ui-btn" data-a="yes" data-key="yes">' + T.yes[+!!fix.buttons] + '</button><button type="button" class="ui-btn is-quiet" data-a="no" data-key="no">' + T.no[+!!fix.buttons] + '</button></div>' +
-        '<p class="ui-out" aria-live="polite">' + out + '</p>');
+        '<p class="ui-out" data-say>' + out + '</p>');
     }
     on(root, 'click', function (a) {
       out = fix.buttons ? (a === 'yes' ? 'Signed out of 3 other devices.' : 'Nothing changed. You&rsquo;re still signed in everywhere.')
@@ -929,7 +934,7 @@ $(document).ready(function () {
             '<button type="button" class="ui-icon" data-a="del" data-i="' + i + '" data-key="d' + m.s + '" aria-label="Delete ' + esc(m.s) + '">' + icon('trash') + '</button></li>';
         }).join('') + '</ul>';
       }
-      if (s.toast) html += '<div class="ui-toast is-new" role="status"><span>Deleted &ldquo;' + esc(s.toast.m.s) + '&rdquo;</span><button type="button" class="ui-link" data-a="undo" data-key="undo">Undo</button></div>';
+      if (s.toast) html += '<div class="ui-toast is-new"><span data-say>Deleted &ldquo;' + esc(s.toast.m.s) + '&rdquo;</span><button type="button" class="ui-link" data-a="undo" data-key="undo" data-focus>Undo</button></div>';
       paint(html);
     }
     on(root, 'click', function (a, t) {
@@ -963,11 +968,11 @@ $(document).ready(function () {
     var HEAD = ['', ' is-caps', ' is-big'], LOOK = ['', ' is-outline', ' is-green'];
     function render() {
       if (step > 2) {
-        paint('<p class="ui-step" data-t="head">Done</p><p class="ui-done">Order placed. See you Thursday.</p><div class="ui-row is-end" data-t="row"><button type="button" class="ui-btn is-quiet" data-a="again" data-key="next">Start again</button></div>');
+        paint('<p class="ui-step" data-t="head">Done</p><p class="ui-done" data-say>Order placed. See you Thursday.</p><div class="ui-row is-end" data-t="row"><button type="button" class="ui-btn is-quiet" data-a="again" data-key="next">Start again</button></div>');
         return;
       }
       var st = STEPS[step], w = +!!fix.words;
-      var head = '<div data-t="head"><p class="ui-step">Step ' + (step + 1) + ' of 3</p><h3 class="ui-h' + (fix.look ? '' : HEAD[step]) + '">' + (fix.look || step !== 2 ? st.t : st.t + '.') + '</h3></div>';
+      var head = '<div data-t="head" data-say><p class="ui-step">Step ' + (step + 1) + ' of 3</p><h3 class="ui-h' + (fix.look ? '' : HEAD[step]) + '">' + (fix.look || step !== 2 ? st.t : st.t + '.') + '</h3></div>';
       var dl = '<dl class="ui-dl">' + st.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
       var next = '<button type="button" class="ui-btn' + (fix.look ? '' : LOOK[step]) + '" data-a="next" data-key="next">' + NEXT[w][step] + '</button>';
       var back = step ? '<button type="button" class="ui-btn is-quiet" data-a="back" data-key="back">' + BACK[w][step] + '</button>' : '<span></span>';
@@ -1013,9 +1018,9 @@ $(document).ready(function () {
         '<div class="ui-pair" data-t="fields">' +
           '<div class="ui-field"><label class="ui-label" for="bk-in">Check-in</label><select class="ui-select" id="bk-in" data-a="ci" data-key="ci">' + opts(s.ci) + '</select></div>' +
           '<div class="ui-field"><label class="ui-label" for="bk-out">Check-out</label><select class="ui-select" id="bk-out" data-a="co" data-key="co">' + opts(s.co, 0, true) + '</select></div>' +
-        '</div><p class="ui-sum' + (n !== null && n <= 0 ? ' is-bad' : '') + '" data-t="sum" aria-live="polite">' + sum + '</p>' +
+        '</div><p class="ui-sum' + (n !== null && n <= 0 ? ' is-bad' : '') + '" data-t="sum" data-say>' + sum + '</p>' +
         (fix.clear ? '<div class="ui-row is-split" data-t="row">' + clear + book + '</div>' : '<div class="ui-row" data-t="row">' + book + clear + '</div>') +
-        '<p class="ui-out" aria-live="polite">' + s.out + '</p></div>');
+        '<p class="ui-out" data-say>' + s.out + '</p></div>');
     }
     on(root, 'change', function (a, t) {
       s[a] = t.value ? +t.value : null; s.out = '';
@@ -1055,7 +1060,7 @@ $(document).ready(function () {
         html += (fix.labels ? '<label class="ui-label" for="tr-c">Country code (ISO 3166-1 alpha-2)</label>' : '') +
           '<input class="ui-input" id="tr-c" data-a="code" data-key="code" autocomplete="off" value="' + esc(s.code) + '"' + (fix.labels ? '' : ' placeholder="Country code (ISO 3166-1 alpha-2)" aria-label="Country code"') + '>';
       }
-      html += '</div><div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Track package</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      html += '</div><div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Track package</button></div><p class="ui-out" data-say>' + s.out + '</p>';
       paint(html);
     }
     on(root, 'input', function (a, t) { if (a === 'order') s.order = t.value; if (a === 'code') s.code = t.value; });
@@ -1082,10 +1087,11 @@ $(document).ready(function () {
     var TASKS = ['Reply to Priya', 'Schedule the furnace check', 'Pay the water bill', 'Return library books', 'Water the fig', 'Call Mom back'];
     function render() {
       var done = s.done.filter(Boolean).length;
-      var html = '<div class="ui-head" data-t="head"><div><h3 class="ui-h">Today</h3><p class="ui-sub">' + done + ' of 6 done &middot; ' + s.clicks + (s.clicks === 1 ? ' click' : ' clicks') + ' so far</p></div>' +
+      var html = '<div class="ui-head" data-t="head"><div><h3 class="ui-h">Today</h3><p class="ui-sub" data-say>' + done + ' of 6 done &middot; ' + s.clicks + (s.clicks === 1 ? ' click' : ' clicks') + ' so far</p></div>' +
         (fix.bulk ? '<button type="button" class="ui-btn is-quiet" data-a="all" data-key="all">Mark all done</button>' : '') + '</div>';
       html += '<ul class="ui-tasks" data-t="list">' + TASKS.map(function (t, i) {
-        var row = '<li><div class="ui-task' + (s.done[i] ? ' is-done' : '') + '"' + (fix.keys ? ' tabindex="0" data-a="row" data-i="' + i + '" data-key="r' + i + '"' : '') + '>';
+        var row = '<li><div class="ui-task' + (s.done[i] ? ' is-done' : '') + '"' + (fix.keys ? ' tabindex="0" data-a="row" data-i="' + i + '" data-key="r' + i + '"' +
+          ' role="group" aria-label="' + t + (s.done[i] ? ', done' : ', not done') + '"' : '') + '>';
         if (fix.check) row += '<input type="checkbox" data-a="tick" data-i="' + i + '" data-key="c' + i + '"' + (s.done[i] ? ' checked' : '') + ' aria-label="' + t + '"' + (fix.keys ? ' tabindex="-1"' : '') + '>';
         row += '<span>' + t + '</span>';
         if (!fix.check) row += '<button type="button" class="ui-icon" data-a="menu" data-i="' + i + '" data-key="m' + i + '" aria-label="Options for ' + t + '" aria-expanded="' + (s.menu === i) + '">' + icon('dots') + '</button>';
@@ -1135,7 +1141,7 @@ $(document).ready(function () {
       html += '<div data-t="details">';
       if (fix.details) {
         html += '<p class="ui-price">$18</p><div class="ui-details is-calm"><p>Keeps drinks cold for 24 hours. Dishwasher safe.</p>' +
-          (s.more ? '<p class="ui-more is-new">' + MORE + '</p>' : '<button type="button" class="ui-link" data-a="more" data-key="more">More details</button>') + '</div>';
+          (s.more ? '<p class="ui-more is-new" tabindex="-1" data-focus>' + MORE + '</p>' : '<button type="button" class="ui-link" data-a="more" data-key="more">More details</button>') + '</div>';
       } else {
         html += '<p class="ui-price"><s>$20</s> $18 <small>Save $2 (10%)</small></p><p class="ui-details">Plus tax and shipping. SKU TB-17-BLK. 14 left in Warehouse B. Ships in 1&ndash;2 business days. Keeps drinks cold for 24 hours, hot for 12. ' + MORE + ' Top-rack dishwasher safe. Terms apply. Compare with Trail bottle 25&nbsp;oz.</p>';
       }
@@ -1143,7 +1149,7 @@ $(document).ready(function () {
       html += fix.buttons
         ? '<div class="ui-row is-split" data-t="buttons"><button type="button" class="ui-link" data-a="save" data-key="save">Save for later</button><button type="button" class="ui-btn" data-a="add" data-key="add">Add to cart</button></div>'
         : '<div class="ui-row" data-t="buttons"><button type="button" class="ui-btn is-green" data-a="buy" data-key="buy">Buy now</button><button type="button" class="ui-btn" data-a="add" data-key="add">Add to cart</button><button type="button" class="ui-btn is-outline" data-a="save" data-key="save">Wishlist</button><button type="button" class="ui-btn is-quiet" data-a="compare" data-key="compare">Compare</button></div>';
-      html += '<p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      html += '<p class="ui-out" data-say>' + s.out + '</p>';
       paint(html);
     }
     on(root, 'click', function (a) {
@@ -1166,13 +1172,13 @@ $(document).ready(function () {
     function field(k, label, type) {
       var bad = s.errs && s.errs[k];
       return '<div class="ui-field" data-t="' + k + '"><label class="ui-label" for="su-' + k + '">' + label + '</label><input class="ui-input' + (bad && fix.place ? ' is-bad' : '') + '" id="su-' + k + '" type="' + type + '" data-a="' + k + '" data-key="' + k + '" value="' + esc(s[k]) + '" autocomplete="off"' + (bad && fix.place ? ' aria-invalid="true" aria-describedby="su-' + k + '-e"' : '') + '>' +
-        (bad && fix.place ? '<p class="ui-err" id="su-' + k + '-e">' + msg(k) + '</p>' : '') + '</div>';
+        (bad && fix.place ? '<p class="ui-err" data-say id="su-' + k + '-e">' + msg(k) + '</p>' : '') + '</div>';
     }
     function render() {
       var html = '';
       if (s.errs && !fix.place) html += '<div class="ui-banner is-new" role="alert">' + (fix.words ? (s.errs.email ? '<p>' + msg('email') + '</p>' : '') + (s.errs.pw ? '<p>' + msg('pw') + '</p>' : '') : '<p>Error 422: invalid input.</p>') + '</div>';
       html += '<div class="ui-signup"><h3 class="ui-h">Create an account</h3>' + field('email', 'Email', 'text') + field('pw', 'Password', 'password') +
-        '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Create account</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p></div>';
+        '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Create account</button></div><p class="ui-out" data-say>' + s.out + '</p></div>';
       paint(html);
     }
     on(root, 'input', function (a, t) { if (a === 'email' || a === 'pw') s[a] = t.value; });
@@ -1206,7 +1212,7 @@ $(document).ready(function () {
         return '<label class="ui-opt"><input type="radio" name="ex-fmt" value="' + o.v + '" data-a="fmt" data-key="f' + o.v + '"' + (s.fmt === o.v ? ' checked' : '') + '><span><b>' + o.n[t] + '</b>' + (fix.inline ? '<small>' + o.h[t] + '</small>' : '') + '</span></label>';
       }).join('') + '</fieldset>';
       html += '<div class="ui-help" data-t="inline">' + (fix.inline ? '' : '<button type="button" class="ui-link" data-a="manual" data-key="manual">Not sure which? Read the user guide (PDF, 40 pages)</button>') + '</div>';
-      html += '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Export</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      html += '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Export</button></div><p class="ui-out" data-say>' + s.out + '</p>';
       paint(html);
     }
     on(root, 'change', function (a, t) { if (a === 'fmt') { s.fmt = t.value; s.out = ''; render(); } });
@@ -1273,7 +1279,7 @@ $(document).ready(function () {
     }
 
     /* ---------- hover shows the fault: a short demo if it's something you do, an outline if it's something you see ---------- */
-    var card = stage.parentNode, active = null, ringing = false, run = 0, hoverTimer = null;
+    var card = stage.parentNode, active = null, ringing = false, run = 0, hoverTimer = null, playing = false;
     var layer = document.createElement('div'); layer.className = 'uh-spot-layer'; layer.setAttribute('aria-hidden', 'true');
     var spot = document.createElement('div'); spot.className = 'uh-spot';
     layer.appendChild(spot); card.appendChild(layer);
@@ -1301,6 +1307,7 @@ $(document).ready(function () {
     function play(f) {
       var my = ++run, steps = DEMOS[ch.dataset.w](f.dataset.fix, fix);
       if (!steps) { ringing = true; moveRing(); card.classList.add('is-spot'); return; }
+      playing = true;
       w.reset();
       var MOVE = reduce.matches ? 0 : 520;
       var total = steps.reduce(function (t, st) {
@@ -1318,7 +1325,7 @@ $(document).ready(function () {
       cursor.classList.add('is-on');
       (function next(i) {
         if (my !== run) return;
-        if (i >= steps.length) { setTimeout(function () { if (my === run) { cursor.classList.remove('is-on'); playBar.classList.remove('is-on'); } }, 900); return; }
+        if (i >= steps.length) { setTimeout(function () { if (my === run) { cursor.classList.remove('is-on'); playBar.classList.remove('is-on'); playing = false; } }, 900); return; }
         var st = steps[i], el = root.querySelector(st.at);
         if (!el) { next(i + 1); return; }
         aim(el);
@@ -1345,7 +1352,7 @@ $(document).ready(function () {
       })(0);
     }
     function stop() {
-      run++; clearTimeout(hoverTimer); ringing = false;
+      run++; clearTimeout(hoverTimer); ringing = false; playing = false;
       card.classList.remove('is-spot'); cursor.classList.remove('is-on');
       if (playBar) playBar.classList.remove('is-on');
     }
@@ -1366,11 +1373,25 @@ $(document).ready(function () {
       stop(); active = null;
       faults.forEach(function (o) { o.classList.remove('is-hover'); o._pin.classList.remove('is-hover'); });
     }
-    var w = W[ch.dataset.w](root, fix, place);
+    /* the interface redraws on every action, and a live region drawn fresh is rarely read out. This one stays put
+       and reads whatever the redraw marked data-say. Quiet during a demo: that's the ghost cursor acting, not the reader */
+    var said = '', booted = false;
+    var voice = document.createElement('p'); voice.className = 'uh-sr'; voice.setAttribute('aria-live', 'polite'); voice.setAttribute('aria-atomic', 'true');
+    card.appendChild(voice);
+    function speak() {
+      var t = Array.prototype.map.call(root.querySelectorAll('[data-say]'), function (e) { return e.textContent.trim(); }).filter(Boolean).join(' ');
+      if (booted && !playing && t && t !== said) voice.textContent = t;
+      said = t;
+    }
+    ['click', 'change', 'keydown'].forEach(function (type) { root.addEventListener(type, function (e) { if (e.isTrusted) said = ''; }, true); });   /* the same result twice is still news */
+    var w = W[ch.dataset.w](root, fix, function () { place(); speak(); });
 
     faults.forEach(function (f, i) {
       var label = '<span>' + (i + 1) + '</span>' + CHECK;
       f.insertAdjacentHTML('afterbegin', '<span class="pin" aria-hidden="true">' + label + '</span>');
+      /* the label swaps with the state, so the state is spoken as part of it */
+      f.querySelector('.was').insertAdjacentHTML('afterbegin', '<span class="uh-sr">Broken: </span>');
+      f.querySelector('.now').insertAdjacentHTML('afterbegin', '<span class="uh-sr">Repaired: </span>');
       var text = document.createElement('span'); text.className = 'uh-fault-text';
       while (f.childNodes.length > 1) text.appendChild(f.childNodes[1]);
       f.appendChild(text);
@@ -1400,7 +1421,6 @@ $(document).ready(function () {
     }
     function set(f, val) {
       fix[f.dataset.fix] = val;
-      f.setAttribute('aria-pressed', String(val));
       f.classList.toggle('is-fixed', val);
       f._pin.classList.toggle('is-fixed', val);
     }
@@ -1417,8 +1437,10 @@ $(document).ready(function () {
     foot.querySelector('[data-do="over"]').addEventListener('click', function () { w.reset(); });
 
     ready = true;
+    root.tabIndex = -1;   /* the last place to put focus when the part that had it is gone */
     w.reset();
     sync();
+    booted = true;
     placers.push(place);
   });
   function placeAll() { placers.forEach(function (p) { p(); }); }
@@ -1543,6 +1565,26 @@ $(document).ready(function () {
     scrollTo({ top: mark.getBoundingClientRect().top + scrollY, behavior: reduce.matches ? 'auto' : 'smooth' });
     var h = ch.querySelector('.uh-name');
     if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
+})();
+
+/* ---------- keep keyboard focus in sight ----------
+   Chapters stack: going back with Shift+Tab puts focus in a chapter that's still stuck underneath the one on screen,
+   and the browser thinks it's visible. Bring that chapter up, from its marker, the way the contents links do. */
+(function () {
+  document.addEventListener('focusin', function (e) {
+    var el = e.target, ch = el.closest && el.closest('.uh-ch');
+    if (!ch || el.classList.contains('uh-name')) return;   /* a contents link focused it, and is already scrolling there */
+    requestAnimationFrame(function () {
+      var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 12);
+      var off = r.bottom <= 0 || r.top >= innerHeight;
+      var hit = !off && document.elementFromPoint(x, y);
+      if (!off && hit && ch.contains(hit)) return;
+      var mark = ch.previousElementSibling;
+      if (mark && mark.classList.contains('uh-snap')) scrollTo({ top: mark.getBoundingClientRect().top + scrollY, behavior: 'auto' });
+      r = el.getBoundingClientRect();
+      if (r.bottom > innerHeight || r.top < 0) el.scrollIntoView({ block: 'nearest' });   /* a chapter taller than the screen */
+    });
   });
 })();
 
