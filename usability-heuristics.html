@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 10 Usability Heuristics, Broken and Repaired | Dlightning</title>
+<meta name="description" content="The ten usability heuristics, each shown as a small working interface that breaks it. Use it, then repair it one fault at a time.">
+<link rel="canonical" href="https://dlightning.org/usability-heuristics.html">
+<meta name="author" content="Dlightning">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0a1430">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dlightning">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The 10 usability heuristics, broken and repaired">
+<meta property="og:description" content="Ten rules of thumb for interface design, each one a small interface you can break and repair.">
+<meta property="og:url" content="https://dlightning.org/usability-heuristics.html">
+<meta property="og:image" content="https://dlightning.org/img/opengraph/usability-heuristics.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Two upload dialogs: one marked broken because it shows no progress, and its repair, which shows a progress bar and the time left.">
+<meta property="article:published_time" content="2026-11-29">
+<meta property="article:modified_time" content="2026-11-29">
+<meta property="article:section" content="Experience Design">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The 10 usability heuristics, broken and repaired">
+<meta name="twitter:description" content="Ten rules of thumb for interface design, each one a small interface you can break and repair.">
+<meta name="twitter:image" content="https://dlightning.org/img/opengraph/usability-heuristics.png">
+<meta name="twitter:image:alt" content="Two upload dialogs: one marked broken because it shows no progress, and its repair, which shows a progress bar and the time left.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://dlightning.org/usability-heuristics.html#article",
+      "headline": "The 10 Usability Heuristics, Broken and Repaired",
+      "description": "The ten usability heuristics, each shown as a small working interface that breaks it. Use it, then repair it one fault at a time.",
+      "image": "https://dlightning.org/img/opengraph/usability-heuristics.png",
+      "datePublished": "2026-11-29",
+      "dateModified": "2026-11-29",
+      "inLanguage": "en",
+      "mainEntityOfPage": "https://dlightning.org/usability-heuristics.html",
+      "author": { "@id": "https://dlightning.org/#org" },
+      "publisher": { "@id": "https://dlightning.org/#org" },
+      "about": [
+        { "@type": "Thing", "name": "Usability heuristics" },
+        { "@type": "Thing", "name": "Interaction design" },
+        { "@type": "Thing", "name": "Usability" }
+      ],
+      "hasPart": [
+        { "@type": "WebPageElement", "name": "Visibility of system status", "url": "https://dlightning.org/usability-heuristics.html#visibility" },
+        { "@type": "WebPageElement", "name": "Match between the system and the real world", "url": "https://dlightning.org/usability-heuristics.html#real-world" },
+        { "@type": "WebPageElement", "name": "User control and freedom", "url": "https://dlightning.org/usability-heuristics.html#control" },
+        { "@type": "WebPageElement", "name": "Consistency and standards", "url": "https://dlightning.org/usability-heuristics.html#consistency" },
+        { "@type": "WebPageElement", "name": "Error prevention", "url": "https://dlightning.org/usability-heuristics.html#prevention" },
+        { "@type": "WebPageElement", "name": "Recognition rather than recall", "url": "https://dlightning.org/usability-heuristics.html#recognition" },
+        { "@type": "WebPageElement", "name": "Flexibility and efficiency of use", "url": "https://dlightning.org/usability-heuristics.html#efficiency" },
+        { "@type": "WebPageElement", "name": "Aesthetic and minimalist design", "url": "https://dlightning.org/usability-heuristics.html#minimalism" },
+        { "@type": "WebPageElement", "name": "Recognize, diagnose, recover from errors", "url": "https://dlightning.org/usability-heuristics.html#recovery" },
+        { "@type": "WebPageElement", "name": "Help and documentation", "url": "https://dlightning.org/usability-heuristics.html#help" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://dlightning.org/#org",
+      "name": "Dlightning",
+      "url": "https://dlightning.org/",
+      "logo": "https://dlightning.org/img/favicon/apple-touch-icon.png"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://dlightning.org/" },
+        { "@type": "ListItem", "position": 2, "name": "The 10 Usability Heuristics", "item": "https://dlightning.org/usability-heuristics.html" }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+
+<style>
+  /* ---------- system: the Design Principles page's tokens; five type sizes ---------- */
+  :root {
+    --navy: #0a1430;
+    --bolt: #ffd23f;
+    --paper: #eef1f6;
+    --white: #ffffff;
+    --cobalt: #003dc1;
+    --red: #c8102e;                               /* only ever means "broken" */
+    --ink: #0a1430;
+    --mute: #5b6684;                              /* secondary text on white and paper: 5.9:1 */
+    --rule: #e3e7ef;
+    --field: #b9c1d1;
+    --font: 'Hanken Grotesk', 'Rubik', sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+
+    --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px; --s6: 64px; --s7: 96px; --s8: 128px;
+    --margin: var(--s6);
+    --gutter: var(--s3);
+    --line: 28px;
+
+    --t-title: clamp(4.5rem, 14vw, 13.5rem);      /* page title */
+    --t-name: clamp(2.75rem, 5vw, 4.75rem);       /* heuristic names */
+    --t-lede: 1.45rem;                            /* lede, heuristic text */
+    --t-body: 1.0625rem;                          /* contents, faults, interface text */
+    --t-small: 0.9375rem;                         /* labels, notes */
+
+    --header: 64px;
+  }
+  html { background: var(--navy); }
+  body.uh { padding-top: var(--header); background: var(--navy); color: var(--ink); font-family: var(--font); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .uh h1, .uh h2, .uh h3, .uh p, .uh li, .uh a, .uh button, .uh input, .uh select, .uh label { font-family: var(--font); }
+  .uh ::selection { background: var(--navy); color: var(--bolt); }
+  header { z-index: 999; }
+  .uh #footer > a { color: var(--paper); }
+  .uh a:focus-visible, .uh button:focus-visible, .uh input:focus-visible, .uh select:focus-visible, .uh [tabindex]:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+  .uh-ch.is-navy .uh-rule :focus-visible { outline-color: var(--bolt); }
+
+  .uh-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gutter); }
+
+  /* ---------- introduction ---------- */
+  .uh-intro {
+    background: var(--paper); padding: var(--s5) var(--margin) var(--s7); row-gap: var(--s7);
+    min-height: calc(100svh - var(--header));   /* a full screen below the header; the title hangs from the top, the lede and contents sit on the bottom */
+    align-content: space-between;
+  }
+  .uh-intro h1 {
+    grid-column: 1 / -1; margin: 0 0 0 -.055em;
+    font-size: var(--t-title); font-weight: 900; letter-spacing: -.04em; line-height: .84; color: var(--ink);
+  }
+  .uh-intro h1 span { display: block; }
+  .uh-intro h1 span + span { margin-top: .1em; }
+  .uh-intro h1 .uh-ten { display: inline; color: var(--cobalt); }
+  .uh-lede {
+    grid-column: 1 / 6; margin: 0;
+    font-size: var(--t-lede); line-height: var(--line); font-weight: 500; color: var(--ink); text-wrap: pretty;
+  }
+  .uh-contents { grid-column: 7 / 13; }
+  .uh-contents ol { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: var(--gutter); counter-reset: h; }
+  .uh-contents li { break-inside: avoid; counter-increment: h; display: flex; gap: var(--s1); }
+  .uh-contents li::before {
+    content: counter(h); flex: none; width: 1.4em;
+    font-size: var(--t-body); line-height: var(--line); font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums;
+  }
+  .uh-contents a {
+    font-size: var(--t-body); line-height: var(--line); font-weight: 700; color: var(--ink);
+    text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 2px;
+    transition: text-decoration-color .2s ease;
+  }
+  .uh-contents a:hover { color: var(--ink); text-decoration-color: currentColor; }
+
+  /* ---------- chapter: the rule and its faults on the left, the interface on the right ---------- */
+  .uh-ch { min-height: 100svh; padding: var(--s7) var(--margin); align-content: center; }
+  .uh-ch.is-held { align-content: start; }   /* its centred top, measured and fixed by script */
+  .uh-ch.is-bolt  { background: var(--bolt);  color: var(--ink); }
+  .uh-ch.is-navy  { background: var(--navy);  color: var(--paper); }
+  .uh-ch.is-paper { background: var(--paper); color: var(--ink); }
+  .uh-ch.is-navy ::selection { background: var(--bolt); color: var(--navy); }
+
+  .uh-rule { grid-column: 1 / 7; align-self: start; }   /* both columns hang from the same top line */
+  .uh-name { margin: 0 0 var(--s4) -.04em; color: inherit; text-wrap: balance; font-size: var(--t-name); font-weight: 900; letter-spacing: -.035em; line-height: .96; }
+  .uh-text { margin: 0; max-width: 30em; font-size: var(--t-lede); line-height: var(--line); font-weight: 500; color: inherit; text-wrap: pretty; }
+
+  /* the faults sit above the card, numbers on the right: each list pin lines up with the card's pins on its edge */
+  .uh-faults { list-style: none; margin: 0 -14px var(--s3) 0; padding: 0; }
+  .uh-faults li + li { margin-top: 4px; }
+  .uh-fault {
+    appearance: none; display: flex; flex-direction: row-reverse; gap: var(--s2); align-items: center; width: 100%; text-align: left; cursor: pointer;
+    padding: 10px 10px 10px 10px; border: 0; border-radius: 10px; background: transparent; color: inherit;
+    font-size: var(--t-body); line-height: 28px; font-weight: 700;
+    transition: background-color .2s ease;
+  }
+  .uh-fault:hover { background: rgba(10,20,48,.07); }
+  .uh-ch.is-navy .uh-fault:hover { background: rgba(238,241,246,.09); }
+  .uh-fault-text { flex: 1; }
+  .uh-fault .now { display: none; }
+  .uh-fault[aria-pressed="true"] .was { display: none; }
+  .uh-fault[aria-pressed="true"] .now { display: inline; }
+  .uh-fault[aria-pressed="true"] .uh-fault-text { font-weight: 500; }
+  .uh-try { margin: var(--s3) 0 0; max-width: 30em; font-size: var(--t-body); line-height: var(--line); font-weight: 500; font-style: italic; }
+
+  .pin {
+    flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%;
+    background: var(--red); color: var(--white); font-size: var(--t-small); line-height: 1; font-weight: 900; font-style: normal;
+    transition: background-color .3s ease, color .3s ease;
+  }
+  .pin svg { width: 14px; height: 14px; display: none; }
+  .is-fixed > .pin, .pin.is-fixed { background: var(--navy); color: var(--bolt); }
+  .uh-ch.is-navy .uh-fault.is-fixed > .pin { background: var(--bolt); color: var(--navy); }
+  .is-fixed > .pin span, .pin.is-fixed span { display: none; }
+  .is-fixed > .pin svg, .pin.is-fixed svg { display: block; }
+  @media (prefers-reduced-motion: no-preference) {
+    .pin.is-pop { animation: pop .5s var(--ease); }
+  }
+  @keyframes pop { 40% { transform: translateY(-50%) scale(1.25); } }
+  .uh-fault .pin.is-pop { animation-name: pop-list; }
+  @keyframes pop-list { 40% { transform: scale(1.25); } }
+
+  /* ---------- the specimen: the same white card on every chapter colour ---------- */
+  .uh-work { grid-column: 8 / 13; align-self: start; }
+  .uh-card {
+    background: var(--white); color: var(--ink); border-radius: 12px;
+    box-shadow: 0 24px 48px -24px rgba(10,20,48,.4);
+  }
+  .uh-ch.is-navy .uh-card { box-shadow: 0 24px 48px -16px rgba(0,0,0,.55); }
+  .uh-stage { position: relative; padding: var(--s4) var(--s3); }
+  .uh-stage .card-pin {
+    position: absolute; right: -14px; top: 0; transform: translateY(-50%); margin: 0; padding: 0; border: 0; cursor: pointer;
+    box-shadow: 0 0 0 2px var(--white); transition: top .35s var(--ease), transform .2s var(--ease), background-color .3s ease, color .3s ease;
+  }
+  .uh-stage .card-pin.is-hover { transform: translateY(-50%) scale(1.15); }
+  /* hovering a fault shows it. A fault that happens when you use the interface plays out, driven by a ghost cursor.
+     A fault in how it looks or reads gets an outline instead. Nothing else on the card changes */
+  .uh-card { position: relative; }
+  .uh-spot-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .uh-spot {
+    position: absolute; top: 0; left: 0; width: 0; height: 0; border-radius: 10px; opacity: 0;
+    box-shadow: 0 0 0 2px var(--red);
+    transition: opacity .2s ease, box-shadow .3s ease;
+  }
+  .uh-spot.is-fixed { box-shadow: 0 0 0 2px var(--navy); }
+  .uh-card.is-spot .uh-spot { opacity: 1; }
+  .uh-stage .card-pin { z-index: 3; }
+  .uh-cursor {
+    position: absolute; left: 0; top: 0; z-index: 4; width: 26px; height: 26px; pointer-events: none; opacity: 0;
+    filter: drop-shadow(0 2px 3px rgba(10,20,48,.35));
+    transition: transform .5s var(--ease), opacity .25s ease;
+  }
+  .uh-cursor.is-on { opacity: 1; }
+  .uh-cursor.is-jump { transition: opacity .25s ease; }
+  .uh-cursor svg { display: block; width: 100%; height: 100%; }
+  .uh-cursor.is-click svg { animation: uh-click .3s ease; }
+  @keyframes uh-click { 50% { transform: scale(.8); } }
+  @media (prefers-reduced-motion: reduce) { .uh-cursor { transition: opacity .2s ease; } .uh-cursor.is-click svg { animation: none; } }
+  /* pointing at either one lights the other: the pin grows, the fault row takes its hover wash */
+  .uh-fault.is-hover { background: rgba(10,20,48,.07); }
+  .uh-ch.is-navy .uh-fault.is-hover { background: rgba(238,241,246,.09); }
+  /* the play bar: while a demo runs, the footer's top rule fills over the demo's length, red for broken, navy for repaired */
+  .uh-play { position: absolute; left: 0; right: 0; top: -1px; height: 2px; opacity: 0; transition: opacity .2s ease; }
+  .uh-play i { display: block; width: 0; height: 100%; background: var(--red); }
+  .uh-play.is-fixed i { background: var(--navy); }
+  .uh-play.is-on { opacity: 1; }
+  .uh-card-foot {
+    position: relative;
+    display: flex; align-items: center; gap: var(--s3); padding: var(--s2) var(--s3); border-top: 1px solid var(--rule);
+    font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--mute);
+  }
+  .uh-card-foot .uh-count { margin-right: auto; font-variant-numeric: tabular-nums; }
+  .uh-card-foot .uh-count.is-all { color: var(--ink); }
+
+  /* ---------- interface parts inside the specimen ---------- */
+  .ui p { margin: 0; }
+  .ui b, .ui strong { color: inherit; }   /* style.css colours bold text blue */
+  .ui-msg p, .ui-banner p, .ui-details p, .ui-opt b { color: inherit; }   /* and sets its own grey on p and label */
+  .ui-opt { color: var(--ink); }
+  .ui-h { margin: 0 0 var(--s2); font-size: 1.25rem; line-height: 28px; font-weight: 900; letter-spacing: -.01em; color: var(--ink); }
+  .ui-sub { margin: -12px 0 var(--s2) !important; font-size: var(--t-small); line-height: 20px; font-weight: 500; color: var(--mute); font-variant-numeric: tabular-nums; }
+  .ui-btn {
+    appearance: none; cursor: pointer; margin: 0; padding: 10px 20px;
+    border: 2px solid var(--navy); border-radius: 8px; background: var(--navy); color: var(--white);
+    font-size: var(--t-body); line-height: 20px; font-weight: 700;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, opacity .2s ease;
+  }
+  .ui-btn:hover { background: var(--cobalt); border-color: var(--cobalt); color: var(--white); }
+  .ui-btn.is-quiet { background: transparent; color: var(--navy); }
+  .ui-btn.is-quiet:hover { background: var(--paper); border-color: var(--navy); color: var(--navy); }
+  .ui-btn.is-locked { cursor: default; opacity: .55; }
+  .ui-btn.is-locked:hover { background: var(--navy); border-color: var(--navy); }
+  .ui-link {
+    appearance: none; border: 0; background: none; padding: 4px 0; margin: 0; cursor: pointer;
+    font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--ink); text-align: left;
+    text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px;
+  }
+  .ui-link:hover { color: var(--cobalt); }
+  .ui-row { display: flex; align-items: center; gap: var(--s1); flex-wrap: wrap; }
+  .ui-row.is-split { justify-content: space-between; }
+  .ui-row.is-end { justify-content: flex-end; }
+  .ui-out { margin-top: var(--s2) !important; min-height: 20px; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--ink); }
+  .ui-out:empty { margin-top: 0 !important; }
+  .ui-icon {
+    appearance: none; flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; cursor: pointer;
+    border: 0; border-radius: 8px; background: transparent; color: var(--mute);
+    transition: background-color .2s ease, color .2s ease;
+  }
+  .ui-icon:hover { background: var(--paper); color: var(--ink); }
+  .ui-icon svg { width: 18px; height: 18px; }
+
+  /* fields */
+  .ui-field { margin: 0 0 var(--s2); }
+  .ui-label { display: block; margin: 0 0 6px; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--ink); }
+  .ui-input, .ui-select {
+    display: block; width: 100%; height: 44px; margin: 0; padding: 0 12px;
+    border: 1.5px solid var(--field); border-radius: 8px; background: var(--white); color: var(--ink);
+    font-size: var(--t-body); line-height: 20px; font-weight: 500;
+  }
+  .ui-input::placeholder { color: var(--mute); opacity: 1; }
+  .ui-input:focus, .ui-select:focus { border-color: var(--cobalt); }
+  .ui-input.is-bad { border-color: var(--red); }
+  .ui-err { margin: 6px 0 0 !important; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--red); }
+  .ui-pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+  .ui-pair .ui-field { margin: 0; }
+
+  /* the part a repair just changed: a bolt wash that fades, so the eye lands on it */
+  .is-flash { animation: flash 1.8s ease-out; border-radius: 6px; }
+  @keyframes flash {
+    0%, 25% { background-color: var(--bolt); box-shadow: 0 0 0 8px var(--bolt); }
+    100% { background-color: rgba(255,210,63,0); box-shadow: 0 0 0 8px rgba(255,210,63,0); }
+  }
+  .is-new { animation: ui-in .5s var(--ease) both; }
+  @keyframes ui-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+  /* 1: uploads */
+  .ui-files { list-style: none; margin: 0 0 var(--s3); padding: 0; border-top: 1px solid var(--rule); }
+  .ui-files li { display: flex; align-items: center; gap: var(--s2); padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 20px; font-weight: 500; }
+  .ui-thumb { flex: none; width: 32px; height: 32px; border-radius: 6px; background: var(--paper); }
+  /* each photo is drawn in flat bands, the way the beach is: sky over sand */
+  .ui-thumb.is-beach { background: linear-gradient(180deg, #7cc4ef 0 55%, #f3d79b 55%); }
+  .ui-thumb.is-list {                             /* a checklist on paper: a tick-box and an ink line per item */
+    background:
+      linear-gradient(#5b6684, #5b6684) 6px 8px / 4px 4px no-repeat,
+      linear-gradient(#5b6684, #5b6684) 13px 9px / 13px 2px no-repeat,
+      linear-gradient(#5b6684, #5b6684) 6px 14px / 4px 4px no-repeat,
+      linear-gradient(#5b6684, #5b6684) 13px 15px / 9px 2px no-repeat,
+      linear-gradient(#5b6684, #5b6684) 6px 20px / 4px 4px no-repeat,
+      linear-gradient(#5b6684, #5b6684) 13px 21px / 11px 2px no-repeat,
+      #f6ecd2;
+  }
+  .ui-thumb.is-airport {                          /* sky, a white runway stripe, tarmac */
+    background: linear-gradient(180deg, #b9d3ee 0 52%, #e8edf4 52% 58%, #6b7385 58%);
+  }
+  .ui-meta { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: var(--t-small); color: var(--mute); white-space: nowrap; }
+  .ui-meta svg { width: 16px; height: 16px; }
+  .ui-files li.is-dupe .ui-meta { color: var(--red); font-weight: 700; }
+  .ui-files li.is-done .ui-meta { color: var(--ink); font-weight: 700; }
+  .ui-progress { margin: 0 0 var(--s3); }
+  .ui-progress-label { display: flex; justify-content: space-between; margin: 0 0 var(--s1); font-size: var(--t-small); line-height: 20px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ui-track { height: 8px; border-radius: 99px; background: var(--paper); overflow: hidden; }
+  .ui-fill { height: 100%; width: 0; background: var(--cobalt); border-radius: inherit; }
+
+  /* 2: dialog */
+  .ui-body { margin: 0 0 var(--s3) !important; font-size: var(--t-body); line-height: 24px; font-weight: 500; color: var(--mute); }
+  .ui code { font-family: ui-monospace, Menlo, monospace; font-size: .85em; color: var(--ink); background: var(--paper); padding: 2px 6px; border-radius: 4px; }
+
+  /* 3: inbox */
+  .ui-top { display: flex; align-items: center; gap: var(--s1); min-height: 36px; margin: 0 0 var(--s2); }
+  .ui-top .ui-h { margin: 0; }
+  .ui-back { display: inline-flex; align-items: center; gap: 4px; }
+  .ui-back svg { width: 16px; height: 16px; }
+  .ui-mail { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .ui-mail li { display: flex; align-items: center; gap: var(--s1); border-bottom: 1px solid var(--rule); }
+  .ui-mail-open {
+    appearance: none; flex: 1; min-width: 0; margin: 0; padding: 10px 0; border: 0; background: none; cursor: pointer; text-align: left; color: var(--ink);
+    font-size: var(--t-body); line-height: 22px; font-weight: 500;
+  }
+  .ui-mail-open b { display: block; font-weight: 900; color: var(--ink); }
+  .ui-mail-open span { display: block; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ui-mail-open:hover span { color: var(--ink); }
+  .ui-msg { padding: var(--s2) 0; border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 24px; }
+  .ui-msg .ui-from { margin: 0 0 var(--s1) !important; font-size: var(--t-small); font-weight: 700; color: var(--mute); }
+  .ui-empty { padding: var(--s4) 0; border-top: 1px solid var(--rule); font-size: var(--t-body); line-height: 24px; color: var(--mute); }
+  .ui-toast {
+    display: flex; align-items: center; gap: var(--s2); margin-top: var(--s2); padding: 12px var(--s2); border-radius: 8px;
+    background: var(--navy); color: var(--paper); font-size: var(--t-small); line-height: 20px; font-weight: 500;
+  }
+  .ui-toast span { flex: 1; min-width: 0; }
+  .ui-toast .ui-link { color: var(--bolt); }
+  .ui-toast .ui-link:focus-visible { outline-color: var(--bolt); }
+
+  /* 4: checkout steps */
+  .ui-step { margin: 0 0 var(--s1) !important; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--mute); }
+  .ui-h.is-caps { text-transform: uppercase; letter-spacing: .14em; font-size: var(--t-small); text-align: center; }
+  .ui-h.is-big { font-size: 2rem; line-height: 36px; letter-spacing: -.03em; color: var(--cobalt); }
+  .ui-dl { margin: 0 0 var(--s3); padding: 0; border-top: 1px solid var(--rule); }
+  .ui-dl div { display: flex; justify-content: space-between; gap: var(--s2); padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: var(--t-body); line-height: 22px; }
+  .ui-dl dt { font-weight: 500; color: var(--mute); }
+  .ui-dl dd { margin: 0; font-weight: 700; text-align: right; }
+  .ui-btn.is-outline { background: transparent; color: var(--cobalt); border-color: var(--cobalt); }
+  .ui-btn.is-outline:hover { background: var(--cobalt); color: var(--white); }
+  .ui-btn.is-green { background: #13795b; border-color: #13795b; }
+  .ui-btn.is-green:hover { background: #0e5c45; border-color: #0e5c45; }
+  .ui-done { padding: var(--s3) 0; font-size: var(--t-body); line-height: 24px; font-weight: 700; }
+
+  /* 5: booking */
+  .ui-sum { min-height: 24px; margin: var(--s2) 0 0 !important; font-size: var(--t-body); line-height: 24px; font-weight: 700; }
+    .ui-sum.is-bad { color: var(--red); }
+  .ui-booking .ui-row { margin-top: var(--s3); }
+
+  /* 6: tracking */
+  .ui-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); margin: 0 0 var(--s3); }
+  .ui-chips > span { width: 100%; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--mute); }
+  .ui-chip {
+    appearance: none; margin: 0; padding: 8px 12px; cursor: pointer; border: 1.5px solid var(--field); border-radius: 999px; background: var(--white); color: var(--ink);
+    font-size: var(--t-small); line-height: 18px; font-weight: 700; transition: border-color .2s ease, background-color .2s ease;
+  }
+  .ui-chip:hover { border-color: var(--navy); background: var(--paper); }
+
+  /* 7: tasks */
+  .ui-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s2); margin: 0 0 var(--s2); }
+  .ui-head .ui-h { margin: 0; }
+  .ui-head .ui-sub { margin: 2px 0 0 !important; }
+  .ui-tasks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+  .ui-tasks li { border-bottom: 1px solid var(--rule); }
+  .ui-task { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 4px 4px 4px 0; font-size: var(--t-body); line-height: 22px; font-weight: 500; border-radius: 6px; }
+  .ui-task:focus-visible { outline-offset: 0; }
+  .ui-task > span { flex: 1; }
+  .ui-task.is-done > span { color: var(--mute); text-decoration: line-through; }
+  .ui-task input { flex: none; width: 20px; height: 20px; margin: 0 0 0 4px; accent-color: var(--navy); cursor: pointer; }
+  /* the menu floats over the list, the way a real one does, instead of pushing the rows down */
+  .ui-tasks li { position: relative; }
+  .ui-menu { position: absolute; z-index: 5; top: calc(100% - 6px); right: 0; width: 200px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 6px; border: 1px solid var(--rule); border-radius: 8px; background: var(--white); box-shadow: 0 12px 28px -12px rgba(10,20,48,.45); }
+  .ui-menu button { appearance: none; width: 100%; margin: 0; padding: 8px 12px; border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left; font-size: var(--t-small); line-height: 20px; font-weight: 700; color: var(--ink); }
+  .ui-menu button:hover { background: var(--paper); }
+  .ui-tip { margin: var(--s2) 0 0 !important; font-size: var(--t-small); line-height: 20px; font-weight: 500; color: var(--mute); }
+  .ui kbd { font: inherit; font-weight: 700; color: var(--ink); padding: 1px 6px; border: 1px solid var(--field); border-bottom-width: 2px; border-radius: 4px; background: var(--white); }
+
+  /* 8: product */
+  .ui-badges { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--s2); }
+  .ui-badge { padding: 4px 8px; border-radius: 4px; font-size: 12px; line-height: 14px; font-weight: 900; letter-spacing: .04em; background: var(--paper); color: var(--ink); }
+  .ui-badge.b1 { background: var(--red); color: var(--white); }
+  .ui-badge.b2 { background: #ff7a00; color: var(--navy); }
+  .ui-badge.b3 { background: var(--navy); color: var(--bolt); }
+  .ui-badge.b4 { background: #13795b; color: var(--white); }
+  .ui-badge.b5 { background: var(--cobalt); color: var(--white); }
+  .ui-price { margin: -8px 0 var(--s2) !important; font-size: 1.25rem; line-height: 28px; font-weight: 900; }
+  .ui-price s { font-weight: 500; color: var(--mute); }
+  .ui-price small { font-size: var(--t-small); font-weight: 700; color: var(--red); }
+  .ui-details { margin: 0 0 var(--s3) !important; font-size: var(--t-small); line-height: 20px; font-weight: 500; color: var(--mute); }
+  .ui-details.is-calm { font-size: var(--t-body); line-height: 24px; color: var(--ink); }
+  .ui-details .ui-link { margin-top: 4px; display: inline-block; }
+  .ui-more { margin-top: var(--s1) !important; font-size: var(--t-small); line-height: 20px; color: var(--mute); }
+
+  /* 9: sign-up */
+  .ui-banner { margin: 0 0 var(--s3); padding: 12px var(--s2); border-radius: 8px; background: #fbe7ea; color: var(--red); font-size: var(--t-small); line-height: 20px; font-weight: 700; }
+  .ui-banner p + p { margin-top: 4px; }
+  .ui-signup .ui-row { margin-top: var(--s3); }
+
+  /* 10: export */
+  .ui-opts { margin: 0 0 var(--s2); padding: 0; border: 0; }
+  .ui-opt { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
+  .ui-opt:first-child { border-top: 1px solid var(--rule); }
+  .ui-opt input { flex: none; width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--navy); cursor: pointer; }
+  .ui-opt b { display: block; font-size: var(--t-body); line-height: 22px; font-weight: 700; }
+  .ui-opt small { display: block; font-size: var(--t-small); line-height: 20px; font-weight: 500; color: var(--mute); }
+  .ui-help { min-height: 0; margin: 0 0 var(--s3); }
+  .ui-help:empty { margin: 0; }
+
+  /* ---------- stacking: each chapter holds, the next slides over it (as on Design Principles) ----------
+     A chapter taller than the screen scrolls through whole, then sticks by its bottom edge: --h is its height, set by script. */
+  .uh-ch { position: sticky; top: min(0px, calc(100svh - var(--h, 0px))); }
+  .uh-sum, .uh-cta { position: relative; }   /* positioned, so they paint over the stuck chapters */
+  /* where a chapter fits one screen, scrolling also snaps it to the top. The cards grow when used
+     (duplicate uploads, an open menu), so this needs more height than Design Principles does */
+  @media (min-width: 992px) and (min-height: 780px) {
+    html:has(body.uh) { scroll-snap-type: y mandatory; }
+    body.uh { scroll-snap-align: start; }
+    .uh-ch { top: 0; height: 100svh; min-height: 0; padding-top: calc(var(--header) + var(--s4)); padding-bottom: var(--s5); }   /* no clip: a card grown past the edge slides under the next chapter */
+    .uh-snap { height: 0; scroll-snap-align: start; }   /* fixed markers: a stuck chapter's own snap point moves with it */
+    .uh-sum, .uh-cta { scroll-snap-align: start; }
+    .uh #footer { scroll-snap-align: end; }
+  }
+  /* laptop heights: less space above, so a card that grows during a demo still fits on screen */
+  @media (min-width: 992px) and (min-height: 780px) and (max-height: 900px) {
+    .uh-ch { padding-top: calc(var(--header) + var(--s2)); padding-bottom: var(--s4); }
+    .uh-fault { padding-top: 6px; padding-bottom: 6px; }
+    .uh-faults { margin-bottom: var(--s2); }
+    .uh-stage { padding-top: var(--s3); padding-bottom: var(--s3); }
+    .ui-files li { padding: 8px 0; }   /* the upload list grows by a row per duplicate */
+  }
+
+  /* ---------- the close ---------- */
+  /* ---------- the wrap-up: all ten in one paragraph, names lit (as on Design Principles) ---------- */
+  .uh-sum {
+    background: var(--navy); color: var(--paper); min-height: 100svh;
+    padding: calc(var(--header) + var(--s6)) var(--margin) var(--s7);
+    display: flex; flex-direction: column; justify-content: center; gap: var(--s5);
+  }
+  .uh-sum h2 { margin: 0; font-size: var(--t-lede); line-height: var(--line); font-weight: 900; color: inherit; }
+  .uh-wall {
+    margin: 0; max-width: 32em;
+    font-size: clamp(1.5rem, 2.75vw, 2.625rem); line-height: 1.18; font-weight: 700; letter-spacing: -.02em;
+    color: #7f8aa6; text-wrap: pretty;                /* 5.6:1 on navy */
+  }
+  .uh-wall > span { transition: color .25s ease; }
+  .uh-wall > span:hover, .uh-wall > span:focus-within { color: var(--paper); }
+  .uh-wall .uh-end { color: var(--paper); }
+  .uh-wall a { color: var(--bolt); font-weight: 900; text-decoration: none; }
+  .uh-wall a:hover { color: var(--bolt); text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .05em; }
+  .uh-wall a:focus-visible { outline: 3px solid var(--bolt); outline-offset: 3px; border-radius: 2px; }
+  .uh-sum ::selection { background: var(--bolt); color: var(--navy); }
+  @media (prefers-reduced-motion: no-preference) {
+    .js .uh-sum .uh-wall > span { transition: color .25s ease, opacity .6s ease; transition-delay: 0s, calc(var(--i, 0) * 70ms); }
+    .js .uh-sum.is-out .uh-wall > span { opacity: 0; }
+  }
+
+  .uh-cta {
+    background: var(--cobalt); color: var(--paper);
+    min-height: 100svh; padding: calc(var(--header) + var(--s6)) var(--margin) var(--s7);   /* the fixed header sits over its top when it snaps */
+    display: grid; align-content: center;
+  }
+  .uh-cta h2 { margin: 0 0 var(--s4) -.04em; font-size: var(--t-name); font-weight: 900; letter-spacing: -.035em; line-height: .96; color: inherit; }
+  .uh-cta p { margin: 0 0 var(--s5); max-width: 30em; font-size: var(--t-lede); line-height: var(--line); font-weight: 500; color: inherit; }
+  .uh-act { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); }
+  .uh-btn { display: inline-block; padding: var(--s2) var(--s4); background: var(--bolt); color: var(--navy); font-size: var(--t-body); line-height: 24px; font-weight: 900; text-decoration: none; border-radius: 8px; transition: background-color .2s ease; }
+  .uh-btn:hover { background: var(--paper); color: var(--navy); text-decoration: none; }
+  .uh-link { font-size: var(--t-body); line-height: var(--line); font-weight: 700; color: var(--paper); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+  .uh-link:hover { color: var(--paper); text-decoration-color: transparent; }
+  .uh-cta a:focus-visible { outline-color: var(--bolt); }
+  .uh-cta ::selection { background: var(--bolt); color: var(--navy); }
+
+  /* ---------- entrance: once, on scroll ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .uh-intro h1 > span { animation: uh-rise 1s var(--ease) both; }
+    .js .uh-intro h1 > span + span { animation-delay: .08s; }
+    .js .uh-lede, .js .uh-contents { animation: uh-fade .8s var(--ease) .3s backwards; }
+    .js .uh-contents { animation-delay: .38s; }
+    .js .uh-ch .uh-rule > * { transition: transform .9s var(--ease), opacity .7s ease; }
+    .js .uh-ch .uh-rule > :nth-child(2) { transition-delay: .08s; }
+    .js .uh-ch .uh-rule > :nth-child(n+3) { transition-delay: .16s; }
+    .js .uh-ch .uh-work { transition: transform 1.1s var(--ease) .15s, opacity .8s ease .15s; }
+    .js .uh-ch.is-out .uh-rule > * { transform: translateY(32px); opacity: 0; }
+    .js .uh-ch.is-out .uh-work { transform: translateY(64px); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .is-flash, .is-new { animation: none; } }
+  @keyframes uh-rise { from { opacity: 0; transform: translateY(.18em); } to { opacity: 1; transform: none; } }
+  @keyframes uh-fade { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- back to top ---------- */
+  .uh .back-to-top { background: var(--navy); color: var(--bolt); border-color: var(--bolt); opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility .3s; }
+  .uh .back-to-top.is-shown { opacity: 1; visibility: visible; }
+
+  /* ---------- tablet ---------- */
+  @media (max-width: 991px) {
+    :root { --margin: var(--s5); --header: 62px; }
+    .uh-lede, .uh-contents { grid-column: 1 / -1; }
+    .uh-intro { row-gap: var(--s6); }
+    .uh-rule, .uh-work { grid-column: 1 / -1; }
+    .uh-work { margin-top: var(--s5); width: 100%; max-width: 520px; }
+    .uh-ch { min-height: 0; }
+    .uh-sum, .uh-cta { min-height: 0; padding: var(--s7) var(--margin); }   /* chapters stop being screens here, so the close does too */
+  }
+  /* ---------- phone ---------- */
+  @media (max-width: 640px) {
+    :root { --margin: var(--s3); --gutter: var(--s2); --t-title: 19vw; --t-lede: 1.125rem; }
+    .uh-text { line-height: 26px; }
+    .uh-ch { padding: var(--s6) var(--margin); }
+    .uh-name { margin-bottom: var(--s3); }
+    .uh-contents ol { columns: 1; }
+    .uh-stage { padding: var(--s3) var(--s2); }
+    .uh-card-foot { padding-left: var(--s2); padding-right: var(--s2); }
+    .ui-pair { grid-template-columns: 1fr; }
+  }
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body class="uh">
+<header id="header"></header>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 20 20"><path d="M4 6h12M8 6V4h4v2M6 6l.8 10h6.4L14 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-back" viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cursor" viewBox="0 0 26 26"><path d="M5 3l15 9.2-6.6 1.5 3.9 7.6-3 1.5-3.9-7.6L5 20z" fill="#0a1430" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-dots" viewBox="0 0 20 20"><circle cx="4.5" cy="10" r="1.6" fill="currentColor"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/><circle cx="15.5" cy="10" r="1.6" fill="currentColor"/></symbol>
+</svg>
+
+<main>
+  <section class="uh-intro uh-grid" aria-labelledby="uh-title">
+    <h1 id="uh-title"><span><span class="uh-ten">10</span> usability</span><span>heuristics</span></h1>
+    <p class="uh-lede">Ten rules of thumb for interface design, thirty years old and still&nbsp;holding. Each one comes with a small interface that breaks it. Use it until something annoys you, then repair it one fault at a time and watch what&nbsp;changes.</p>
+    <nav class="uh-contents" aria-label="Heuristics">
+      <ol>
+        <li><a href="#visibility">Visibility of system status</a></li>
+        <li><a href="#real-world">Match the real world</a></li>
+        <li><a href="#control">User control and freedom</a></li>
+        <li><a href="#consistency">Consistency and standards</a></li>
+        <li><a href="#prevention">Error prevention</a></li>
+        <li><a href="#recognition">Recognition over recall</a></li>
+        <li><a href="#efficiency">Flexibility and efficiency</a></li>
+        <li><a href="#minimalism">Aesthetic, minimalist design</a></li>
+        <li><a href="#recovery">Recovering from errors</a></li>
+        <li><a href="#help">Help and documentation</a></li>
+      </ol>
+    </nav>
+  </section>
+
+  <!-- 1 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-bolt" id="visibility" data-w="upload" aria-labelledby="visibility-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="visibility-h">Visibility of system&nbsp;status</h2>
+      <p class="uh-text">Keep people informed about what is going on, with feedback that arrives soon enough to matter. When nothing seems to happen, people assume nothing did, and do it&nbsp;again.</p>
+      <p class="uh-try">Press upload a few times first. Then repair the faults above it, one at&nbsp;a&nbsp;time.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="feedback" aria-pressed="false"><span class="was">Nothing shows it&rsquo;s working</span><span class="now">A bar shows how far it&rsquo;s got</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="lock" aria-pressed="false"><span class="was">The button takes every click</span><span class="now">The button locks while it works</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="confirm" aria-pressed="false"><span class="was">Done looks the same as not started</span><span class="now">It says when it&rsquo;s done</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-navy" id="real-world" data-w="dialog" aria-labelledby="real-world-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="real-world-h">Match between the system and the real&nbsp;world</h2>
+      <p class="uh-text">Speak the language of the people using it, in words they already know, not the team&rsquo;s internal terms. Put things in the order they&rsquo;d expect from the world outside the&nbsp;screen.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="title" aria-pressed="false"><span class="was">The title names the mechanism</span><span class="now">The title names what you&rsquo;re doing</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="body" aria-pressed="false"><span class="was">The body quotes an internal code</span><span class="now">The body says what will happen</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="buttons" aria-pressed="false"><span class="was">Execute or Abort?</span><span class="now">Each button says what it does</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-paper" id="control" data-w="inbox" aria-labelledby="control-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="control-h">User control and&nbsp;freedom</h2>
+      <p class="uh-text">People slip, and change their minds. Give them a clearly marked way out of anywhere they didn&rsquo;t mean to go, and a way to take back what they didn&rsquo;t mean to&nbsp;do.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="undo" aria-pressed="false"><span class="was">Delete is instant and final</span><span class="now">Delete can be undone for a few seconds</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="back" aria-pressed="false"><span class="was">An open message has no way back</span><span class="now">A back link returns to the inbox</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-bolt" id="consistency" data-w="wizard" aria-labelledby="consistency-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="consistency-h">Consistency and&nbsp;standards</h2>
+      <p class="uh-text">The same thing should look the same, sit in the same place and go by the same name, from one screen to the next and compared with the other products people&nbsp;use.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="look" aria-pressed="false"><span class="was">Every step has its own style</span><span class="now">Every step is styled the same way</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="place" aria-pressed="false"><span class="was">The main button changes sides</span><span class="now">The main button stays bottom right</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="words" aria-pressed="false"><span class="was">One action, three different names</span><span class="now">The same action keeps the same name</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-navy" id="prevention" data-w="booking" aria-labelledby="prevention-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="prevention-h">Error prevention</h2>
+      <p class="uh-text">A good error message is second best. Better to design so the mistake can&rsquo;t be made, or so people can see what they&rsquo;re about to do before they&nbsp;do&nbsp;it.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="range" aria-pressed="false"><span class="was">You can leave before you arrive</span><span class="now">Check-out can only follow check-in</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="summary" aria-pressed="false"><span class="was">You only learn the total afterwards</span><span class="now">Nights and price show before you book</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="clear" aria-pressed="false"><span class="was">Clear looks just like Book</span><span class="now">Clear is a quiet link, out of the way</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-paper" id="recognition" data-w="track" aria-labelledby="recognition-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="recognition-h">Recognition rather than&nbsp;recall</h2>
+      <p class="uh-text">Show people their options instead of making them remember. Nobody should have to carry a number, a code or a label in their head from one screen to the&nbsp;next.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="recent" aria-pressed="false"><span class="was">You have to know your order number</span><span class="now">Your recent orders are right there</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="labels" aria-pressed="false"><span class="was">Labels vanish once you start typing</span><span class="now">Labels stay above the fields</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="country" aria-pressed="false"><span class="was">Country wants a code you have to know</span><span class="now">Country is a list of names</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-bolt" id="efficiency" data-w="tasks" aria-labelledby="efficiency-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="efficiency-h">Flexibility and efficiency of&nbsp;use</h2>
+      <p class="uh-text">Let people who do something every day do it faster, with shortcuts and actions that work on many things at once, while the plain way stays there for everyone&nbsp;else.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="check" aria-pressed="false"><span class="was">Checking off a task takes a trip to a menu</span><span class="now">Each task has a checkbox</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="bulk" aria-pressed="false"><span class="was">Six tasks means six separate trips</span><span class="now">One button marks them all done</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="keys" aria-pressed="false"><span class="was">The keyboard can&rsquo;t do anything</span><span class="now">Arrow keys move, X checks off</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-navy" id="minimalism" data-w="product" aria-labelledby="minimalism-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="minimalism-h">Aesthetic and minimalist&nbsp;design</h2>
+      <p class="uh-text">Every extra thing on the screen competes with the things that matter. Keep what helps with the task at hand, and put the rest a click&nbsp;away.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="badges" aria-pressed="false"><span class="was">Five badges, all shouting</span><span class="now">One badge that means something</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="details" aria-pressed="false"><span class="was">Every detail, all at once</span><span class="now">What matters first, the rest on request</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="buttons" aria-pressed="false"><span class="was">Four buttons fighting for the click</span><span class="now">One clear action, one quiet one</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-paper" id="recovery" data-w="signup" aria-labelledby="recovery-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="recovery-h">Recognize, diagnose, recover from&nbsp;errors</h2>
+      <p class="uh-text">When something goes wrong, say what in plain words, point to where it happened, and suggest the fix. And never throw away what they&nbsp;typed.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="words" aria-pressed="false"><span class="was">The error is a status code</span><span class="now">The error says what&rsquo;s wrong and how to fix it</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="place" aria-pressed="false"><span class="was">The error sits far from the problem</span><span class="now">Each error sits under its own field</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="keep" aria-pressed="false"><span class="was">The form wipes what you typed</span><span class="now">The form keeps what you typed</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <div class="uh-snap" aria-hidden="true"></div>
+  <section class="uh-ch uh-grid is-bolt" id="help" data-w="export" aria-labelledby="help-h">
+    <div class="uh-rule">
+      <h2 class="uh-name" id="help-h">Help and documentation</h2>
+      <p class="uh-text">Ideally nobody needs it. When someone does, put the help where the question comes up, short, and written in terms of what they&rsquo;re trying to&nbsp;do.</p>
+    </div>
+    <div class="uh-work">
+      <ul class="uh-faults">
+          <li><button type="button" class="uh-fault" data-fix="task" aria-pressed="false"><span class="was">Choices are named by file format</span><span class="now">Choices are named by what you&rsquo;ll do</span></button></li>
+          <li><button type="button" class="uh-fault" data-fix="inline" aria-pressed="false"><span class="was">Help is a 40-page manual</span><span class="now">Help sits beside each choice</span></button></li>
+      </ul>
+      <div class="uh-card"><div class="uh-stage"><div class="ui"></div></div></div>
+    </div>
+  </section>
+
+  <section class="uh-sum" id="all-heuristics" aria-labelledby="all-heuristics-h">
+    <h2 id="all-heuristics-h">In short</h2>
+    <p class="uh-wall"><span style="--i: 0">Keep people informed with <a href="#visibility">visibility</a>, and speak their language by matching <a href="#real-world">the real world</a>.</span> <span style="--i: 1">Give them the <a href="#control">freedom</a> to undo and back out, and the <a href="#consistency">consistency</a> to use what they learned on one screen on the next.</span> <span style="--i: 2"><a href="#prevention">Prevent</a> the mistakes you can, and lean on <a href="#recognition">recognition</a> so nobody has to remember what the screen could show them.</span> <span style="--i: 3">Add <a href="#efficiency">shortcuts</a> for the people who come back every day, and <a href="#minimalism">cut</a> whatever doesn&rsquo;t help with the task.</span> <span style="--i: 4">When something still goes wrong, help people <a href="#recovery">recover</a> in plain words, with what they typed still&nbsp;there.</span> <span class="uh-end" style="--i: 5">And when someone needs to ask, put the <a href="#help">help</a> right where the question comes&nbsp;up.</span></p>
+  </section>
+
+  <section class="uh-cta" aria-labelledby="cta-h">
+    <h2 id="cta-h">Put them to work</h2>
+    <p>Bring us a product or a prototype, and we&rsquo;ll walk it through all ten, then fix what we&nbsp;find.</p>
+    <div class="uh-act">
+      <a class="uh-btn" href="/contact.html">Start a project</a>
+      <a class="uh-link" href="/design-principles.html">Read our design principles</a>
+    </div>
+  </section>
+</main>
+
+<div class="footer" id="footer">
+  <!-- Replaced by footer.html on load. Static so every page in the nav is reachable without JavaScript. -->
+  <a href="/" class="home">Home</a>
+  <a href="/Process.html" class="process">Process</a>
+  <a href="/practice.html" class="practice">Practice</a>
+  <a href="/Pricing.html" class="pricing">Services</a>
+  <a href="/collective-info.html" class="collective">Collective</a>
+  <a href="/blog/" class="sparks">Sparks Blog</a>
+  <a href="/downloads.html" class="downloads">Offerings</a>
+  <a href="/experience-builder.html" class="expBuilder">Experience Builder</a>
+  <a href="/screen-builder/" class="screenBuilder">Screen Builder</a>
+  <a href="/d-tools/decision-tools.html" class="decision-tools">Decision Tools</a>
+  <a href="/privacy-policy.html" class="privacyPolicyPage">Privacy Policy</a>
+  <a href="/tos.html" class="tos">Terms of Service</a>
+  <a href="/contact.html" class="contact2">Contact Us</a>
+</div>
+<div class="back-to-top" role="button" tabindex="0" aria-label="Back to top"><i class="fa fa-arrow-up" aria-hidden="true"></i></div>
+
+<script>
+$(document).ready(function () {
+  $('#footer').load("footer.html");
+  $('#header').load("header.html");
+});
+
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var CHECK = '<svg aria-hidden="true"><use href="#i-check"/></svg>';
+  function icon(id) { return '<svg aria-hidden="true"><use href="#i-' + id + '"/></svg>'; }
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function restart(el, cls) { if (!el || reduce.matches) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
+
+  /* Each widget: (root, fix, painted) -> { reset(), target(key) -> [element, at, nudge] }.
+     fix holds which faults are repaired. paint() swaps the markup and keeps keyboard focus. */
+  function painter(root, painted) {
+    return function (html) {
+      var a = document.activeElement, key = a && root.contains(a) && a.dataset.key;
+      root.innerHTML = html;
+      if (key) { var el = root.querySelector('[data-key="' + key + '"]'); if (el) el.focus({ preventScroll: true }); }
+      painted();
+    };
+  }
+  function on(root, type, fn) {
+    root.addEventListener(type, function (e) { var t = e.target.closest('[data-a]'); if (t && root.contains(t)) fn(t.dataset.a, t, e); });
+  }
+  function q(root, sel) { return root.querySelector(sel) || root; }
+  var W = {};
+
+  /* ---------- 1: the upload ---------- */
+  W.upload = function (root, fix, painted) {
+    var paint = painter(root, painted), DUR = 2400, s, timers = [], frame;
+    var BASE = '<li><span class="ui-thumb is-list"></span>packing-list.jpg<span class="ui-meta">2.1 MB</span></li><li><span class="ui-thumb is-airport"></span>airport.jpg<span class="ui-meta">3.4 MB</span></li>';
+    function render() {
+      var rows = s.rows.map(function (r, i) {
+        var dupe = r.n > 0;
+        return '<li class="' + (i === s.fresh ? 'is-new ' : '') + (dupe ? 'is-dupe' : r.done ? 'is-done' : '') + '"><span class="ui-thumb is-beach"></span>beach' + (dupe ? ' (' + (r.n + 1) + ')' : '') +
+          '.jpg<span class="ui-meta">' + (dupe ? 'duplicate' : r.done ? CHECK + 'Uploaded' : '4.8 MB') + '</span></li>';
+      }).join('');
+      var locked = fix.lock && (s.busy || s.done);
+      paint('<h3 class="ui-h">Vacation photos</h3><ul class="ui-files" data-t="list" aria-live="polite">' + BASE + rows + '</ul>' +
+        (s.prog ? '<div class="ui-progress" role="status"><div class="ui-progress-label"><span>Uploading beach.jpg</span><span class="ui-pct">0%</span></div><div class="ui-track"><div class="ui-fill"></div></div></div>' : '') +
+        '<div class="ui-row" data-t="row"><button type="button" class="ui-btn' + (locked ? ' is-locked' : '') + '" data-a="up" data-key="up" aria-disabled="' + locked + '">' +
+        (fix.lock && s.busy ? 'Uploading…' : fix.lock && s.done ? 'Uploaded' : 'Upload beach.jpg') + '</button></div>');
+      s.fresh = -1;
+    }
+    function animate(start) {
+      cancelAnimationFrame(frame);
+      (function tick(now) {
+        var p = Math.min(1, (now - start) / DUR), e = 1 - Math.pow(1 - p, 2);
+        var fill = root.querySelector('.ui-fill'), pct = root.querySelector('.ui-pct');
+        if (fill) { fill.style.width = (e * 100) + '%'; pct.textContent = Math.round(e * 100) + '%'; }
+        if (p < 1) frame = requestAnimationFrame(tick);
+      })(start);
+    }
+    on(root, 'click', function (a) {
+      if (a !== 'up') return;
+      if (fix.lock && (s.busy || s.done)) return;
+      var n = s.rows.length + s.pending;
+      s.pending++;
+      if (fix.lock) s.busy = true;
+      if (fix.feedback) { s.prog = true; render(); animate(performance.now()); } else render();
+      var t = setTimeout(function () {
+        timers.splice(timers.indexOf(t), 1);
+        s.pending--; s.rows.push({ n: n, done: fix.confirm }); s.fresh = s.rows.length - 1;
+        if (!s.pending) s.prog = false;
+        s.busy = false;
+        if (fix.confirm && fix.lock) s.done = true;
+        render();
+      }, DUR);
+      timers.push(t);
+    });
+    return {
+      reset: function () { timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(frame); s = { rows: [], pending: 0, busy: false, done: false, prog: false, fresh: -1 }; render(); },
+      target: function (k) { return k === 'lock' ? [q(root, '[data-t="row"]')] : [q(root, '[data-t="list"]'), k === 'feedback' ? .25 : .75]; }
+    };
+  };
+
+  /* ---------- 2: the dialog ---------- */
+  W.dialog = function (root, fix, painted) {
+    var paint = painter(root, painted), out = '';
+    var T = {
+      title: ['Invalidate persisted session tokens for all registered&nbsp;clients?', 'Sign out of every other&nbsp;device?'],
+      body: ['This operation is non-reversible. Ref: <code>AUTH_REVOKE_ALL</code>', 'You&rsquo;ll stay signed in here. On your other devices you&rsquo;ll need your password&nbsp;again.'],
+      yes: ['Execute', 'Sign out others'], no: ['Abort', 'Cancel']
+    };
+    function render() {
+      paint('<h3 class="ui-h" data-t="title">' + T.title[+!!fix.title] + '</h3><p class="ui-body" data-t="body">' + T.body[+!!fix.body] + '</p>' +
+        '<div class="ui-row" data-t="buttons"><button type="button" class="ui-btn" data-a="yes" data-key="yes">' + T.yes[+!!fix.buttons] + '</button><button type="button" class="ui-btn is-quiet" data-a="no" data-key="no">' + T.no[+!!fix.buttons] + '</button></div>' +
+        '<p class="ui-out" aria-live="polite">' + out + '</p>');
+    }
+    on(root, 'click', function (a) {
+      out = fix.buttons ? (a === 'yes' ? 'Signed out of 3 other devices.' : 'Nothing changed. You&rsquo;re still signed in everywhere.')
+                        : (a === 'yes' ? 'Operation completed with status 0.' : 'Operation aborted by user.');
+      render();
+    });
+    return { reset: function () { out = ''; render(); }, target: function (k) { return [q(root, '[data-t="' + k + '"]')]; } };
+  };
+
+  /* ---------- 3: the inbox ---------- */
+  W.inbox = function (root, fix, painted) {
+    var paint = painter(root, painted), s, timer;
+    var MAIL = [
+      { f: 'Priya at the studio', s: 'Final logo files', b: 'All three versions are attached. The dark one is the keeper.' },
+      { f: 'Your landlord', s: 'Furnace check on Thursday', b: 'The technician will come between 8 and 12. Please clear a path to the basement.' },
+      { f: 'Mom', s: 'Did the package arrive?', b: 'It was the good cookies. Don&rsquo;t share them with your roommates.' },
+      { f: 'The bank', s: 'Your statement is ready', b: 'Your November statement is ready to view.' }
+    ];
+    function render() {
+      var html = '<div class="ui-top" data-t="top">';
+      if (s.open !== null && fix.back) html += '<button type="button" class="ui-link ui-back" data-a="back" data-key="back">' + icon('back') + 'Inbox</button>';
+      else html += '<h3 class="ui-h">' + (s.open !== null ? esc(s.list[s.open].s) : 'Inbox') + '</h3>';
+      html += '</div>';
+      if (s.open !== null) {
+        var m = s.list[s.open];
+        html += '<div class="ui-msg" data-t="body">' + (fix.back ? '<h3 class="ui-h">' + esc(m.s) + '</h3>' : '') + '<p class="ui-from">From ' + m.f + '</p><p>' + m.b + '</p></div>';
+      } else if (!s.list.length) {
+        html += '<p class="ui-empty" data-t="body">Nothing left. Hopefully none of that was important.</p>';
+      } else {
+        html += '<ul class="ui-mail" data-t="body">' + s.list.map(function (m, i) {
+          return '<li><button type="button" class="ui-mail-open" data-a="open" data-i="' + i + '" data-key="o' + m.s + '"><b>' + m.f + '</b><span>' + esc(m.s) + '</span></button>' +
+            '<button type="button" class="ui-icon" data-a="del" data-i="' + i + '" data-key="d' + m.s + '" aria-label="Delete ' + esc(m.s) + '">' + icon('trash') + '</button></li>';
+        }).join('') + '</ul>';
+      }
+      if (s.toast) html += '<div class="ui-toast is-new" role="status"><span>Deleted &ldquo;' + esc(s.toast.m.s) + '&rdquo;</span><button type="button" class="ui-link" data-a="undo" data-key="undo">Undo</button></div>';
+      paint(html);
+    }
+    on(root, 'click', function (a, t) {
+      var i = +t.dataset.i;
+      if (a === 'open') s.open = i;
+      if (a === 'back') s.open = null;
+      if (a === 'del') {
+        var m = s.list.splice(i, 1)[0];
+        clearTimeout(timer); s.toast = null;
+        if (fix.undo) { s.toast = { m: m, i: i }; timer = setTimeout(function () { s.toast = null; render(); }, 6000); }
+      }
+      if (a === 'undo' && s.toast) { s.list.splice(s.toast.i, 0, s.toast.m); s.toast = null; clearTimeout(timer); }
+      render();
+    });
+    return {
+      reset: function () { clearTimeout(timer); s = { list: MAIL.slice(), open: null, toast: null }; render(); },
+      target: function (k) { return k === 'back' ? [q(root, '[data-t="top"]')] : [q(root, '[data-t="body"]'), .5]; }
+    };
+  };
+
+  /* ---------- 4: the checkout steps ---------- */
+  W.wizard = function (root, fix, painted) {
+    var paint = painter(root, painted), step = 0;
+    var STEPS = [
+      { t: 'Your details', rows: [['Name', 'Sam Rivera'], ['Email', 'sam@example.com']] },
+      { t: 'Delivery', rows: [['Address', '14 Elm Street, Portland, OR'], ['Arrives', 'Thursday']] },
+      { t: 'Payment', rows: [['Card', 'Ending 4242'], ['Total', '$24.00']] }
+    ];
+    var NEXT = [['Continue', 'Proceed', 'Submit'], ['Next', 'Next', 'Place order']];
+    var BACK = [['', 'Go back', 'Previous'], ['', 'Back', 'Back']];
+    var HEAD = ['', ' is-caps', ' is-big'], LOOK = ['', ' is-outline', ' is-green'];
+    function render() {
+      if (step > 2) {
+        paint('<p class="ui-step" data-t="head">Done</p><p class="ui-done">Order placed. See you Thursday.</p><div class="ui-row is-end" data-t="row"><button type="button" class="ui-btn is-quiet" data-a="again" data-key="next">Start again</button></div>');
+        return;
+      }
+      var st = STEPS[step], w = +!!fix.words;
+      var head = '<div data-t="head"><p class="ui-step">Step ' + (step + 1) + ' of 3</p><h3 class="ui-h' + (fix.look ? '' : HEAD[step]) + '">' + (fix.look || step !== 2 ? st.t : st.t + '.') + '</h3></div>';
+      var dl = '<dl class="ui-dl">' + st.rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + r[1] + '</dd></div>'; }).join('') + '</dl>';
+      var next = '<button type="button" class="ui-btn' + (fix.look ? '' : LOOK[step]) + '" data-a="next" data-key="next">' + NEXT[w][step] + '</button>';
+      var back = step ? '<button type="button" class="ui-btn is-quiet" data-a="back" data-key="back">' + BACK[w][step] + '</button>' : '<span></span>';
+      var row;
+      if (fix.place) row = '<div class="ui-row is-split" data-t="row">' + back + next + '</div>';
+      else row = [ '<div class="ui-row" data-t="row">' + next + '</div>',
+                   '<div class="ui-row is-end" data-t="row">' + next + back + '</div>',
+                   '<div class="ui-row" data-t="row">' + back + next + '</div>' ][step];
+      paint(head + dl + row);
+    }
+    on(root, 'click', function (a) {
+      if (a === 'next') step++;
+      if (a === 'back') step--;
+      if (a === 'again') step = 0;
+      render();
+    });
+    return {
+      reset: function () { step = 0; render(); },
+      target: function (k) { return k === 'look' ? [q(root, '[data-t="head"]')] : [q(root, '[data-t="row"]'), .5, k === 'place' ? -17 : 17]; }
+    };
+  };
+
+  /* ---------- 5: the booking ---------- */
+  W.booking = function (root, fix, painted) {
+    var paint = painter(root, painted), s, RATE = 120;
+    function opts(sel, from, isOut) {
+      var h = '<option value="">Choose</option>';
+      for (var d = 1; d <= 15; d++) {
+        var off = isOut && fix.range && s.ci && d <= s.ci;
+        h += '<option value="' + d + '"' + (d === sel ? ' selected' : '') + (off ? ' disabled' : '') + '>Dec ' + d + '</option>';
+      }
+      return h;
+    }
+    function money(n) { return (n < 0 ? '−$' : '$') + Math.abs(n); }
+    function nights(n) { return (n < 0 ? '−' : '') + Math.abs(n) + (Math.abs(n) === 1 ? ' night' : ' nights'); }
+    function render() {
+      var n = s.ci && s.co ? s.co - s.ci : null, sum = '';
+      if (fix.summary && n !== null) sum = n > 0 ? nights(n) + ', Dec ' + s.ci + '&ndash;' + s.co + ': ' + money(n * RATE) : 'That&rsquo;s ' + nights(n) + '. Check the dates.';
+      var book = '<button type="button" class="ui-btn" data-a="book" data-key="book">Book</button>';
+      var clear = fix.clear ? '<button type="button" class="ui-link" data-a="clear" data-key="clear">Clear form</button>'
+                            : '<button type="button" class="ui-btn" data-a="clear" data-key="clear">Clear form</button>';
+      paint('<div class="ui-booking"><h3 class="ui-h">Harbor Cottage</h3><p class="ui-sub">$120 a night</p>' +
+        '<div class="ui-pair" data-t="fields">' +
+          '<div class="ui-field"><label class="ui-label" for="bk-in">Check-in</label><select class="ui-select" id="bk-in" data-a="ci" data-key="ci">' + opts(s.ci) + '</select></div>' +
+          '<div class="ui-field"><label class="ui-label" for="bk-out">Check-out</label><select class="ui-select" id="bk-out" data-a="co" data-key="co">' + opts(s.co, 0, true) + '</select></div>' +
+        '</div><p class="ui-sum' + (n !== null && n <= 0 ? ' is-bad' : '') + '" data-t="sum" aria-live="polite">' + sum + '</p>' +
+        (fix.clear ? '<div class="ui-row is-split" data-t="row">' + clear + book + '</div>' : '<div class="ui-row" data-t="row">' + book + clear + '</div>') +
+        '<p class="ui-out" aria-live="polite">' + s.out + '</p></div>');
+    }
+    on(root, 'change', function (a, t) {
+      s[a] = t.value ? +t.value : null; s.out = '';
+      if (fix.range && s.ci && s.co && s.co <= s.ci) s.co = Math.min(15, s.ci + 1);
+      render();
+    });
+    on(root, 'click', function (a) {
+      if (a === 'clear') { s.ci = null; s.co = null; s.out = 'Form cleared.'; }
+      if (a === 'book') {
+        var n = s.ci && s.co ? s.co - s.ci : null;
+        s.out = n === null ? 'Choose both dates first.' : 'Booked Dec ' + s.ci + ' to Dec ' + s.co + ': ' + nights(n) + ', ' + money(n * RATE) + '.';
+      }
+      if (a === 'book' || a === 'clear') render();
+    });
+    return {
+      reset: function () { s = { ci: 4, co: 9, out: '' }; render(); },   /* the slip: move check-in past check-out and forget the other date */
+      target: function (k) { return k === 'range' ? [q(root, '[data-t="fields"]'), .6] : k === 'summary' ? [q(root, '[data-t="sum"]'), .5, 12] : [q(root, '[data-t="row"]')]; }
+    };
+  };
+
+  /* ---------- 6: the parcel tracker ---------- */
+  W.track = function (root, fix, painted) {
+    var paint = painter(root, painted), s;
+    var ORDERS = { '48213': 'Hiking boots: out for delivery, arriving today.', '47990': 'Rain jacket: delivered November 21.' };
+    var COUNTRIES = ['United States', 'Canada', 'Mexico', 'United Kingdom', 'Germany'];
+    function render() {
+      var html = '<div data-t="head"><h3 class="ui-h">Where are my boots?</h3>';
+      if (fix.recent) html += '<div class="ui-chips"><span>Your recent orders</span><button type="button" class="ui-chip" data-a="pick" data-v="48213" data-key="p1">#48213 Hiking boots</button><button type="button" class="ui-chip" data-a="pick" data-v="47990" data-key="p2">#47990 Rain jacket</button></div>';
+      html += '</div>';
+      html += '<div class="ui-field" data-t="labels">' + (fix.labels ? '<label class="ui-label" for="tr-o">Order number</label>' : '') +
+        '<input class="ui-input" id="tr-o" data-a="order" data-key="order" autocomplete="off" value="' + esc(s.order) + '"' + (fix.labels ? '' : ' placeholder="Order number" aria-label="Order number"') + '></div>';
+      html += '<div class="ui-field" data-t="country">';
+      if (fix.country) {
+        html += (fix.labels ? '<label class="ui-label" for="tr-c">Country</label>' : '') + '<select class="ui-select" id="tr-c" data-a="country" data-key="country"' + (fix.labels ? '' : ' aria-label="Country"') + '>' +
+          COUNTRIES.map(function (c) { return '<option' + (c === s.countryName ? ' selected' : '') + '>' + c + '</option>'; }).join('') + '</select>';
+      } else {
+        html += (fix.labels ? '<label class="ui-label" for="tr-c">Country code (ISO 3166-1 alpha-2)</label>' : '') +
+          '<input class="ui-input" id="tr-c" data-a="code" data-key="code" autocomplete="off" value="' + esc(s.code) + '"' + (fix.labels ? '' : ' placeholder="Country code (ISO 3166-1 alpha-2)" aria-label="Country code"') + '>';
+      }
+      html += '</div><div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Track package</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      paint(html);
+    }
+    on(root, 'input', function (a, t) { if (a === 'order') s.order = t.value; if (a === 'code') s.code = t.value; });
+    on(root, 'change', function (a, t) { if (a === 'country') s.countryName = t.value; });
+    on(root, 'click', function (a, t) {
+      if (a === 'pick') { s.order = t.dataset.v; s.out = ''; render(); return; }
+      if (a !== 'go') return;
+      var o = s.order.replace(/\D/g, ''), c = s.code.trim().toUpperCase();
+      if (!o) s.out = 'Enter your order number.';
+      else if (!fix.country && !c) s.out = 'Enter a country code.';
+      else if (!fix.country && c !== 'US') s.out = c === 'USA' ? 'Unknown country code &ldquo;USA&rdquo;. Did you mean US?' : 'No deliveries found for country code &ldquo;' + esc(c) + '&rdquo;.';
+      else s.out = ORDERS[o] || 'We can&rsquo;t find order #' + esc(o) + '.';
+      render();
+    });
+    return {
+      reset: function () { s = { order: '', code: '', countryName: 'United States', out: '' }; render(); },
+      target: function (k) { return k === 'recent' ? [q(root, '[data-t="head"]')] : [q(root, '[data-t="' + k + '"]')]; }
+    };
+  };
+
+  /* ---------- 7: the task list ---------- */
+  W.tasks = function (root, fix, painted) {
+    var paint = painter(root, painted), s;
+    var TASKS = ['Reply to Priya', 'Schedule the furnace check', 'Pay the water bill', 'Return library books', 'Water the fig', 'Call Mom back'];
+    function render() {
+      var done = s.done.filter(Boolean).length;
+      var html = '<div class="ui-head" data-t="head"><div><h3 class="ui-h">Today</h3><p class="ui-sub">' + done + ' of 6 done &middot; ' + s.clicks + (s.clicks === 1 ? ' click' : ' clicks') + ' so far</p></div>' +
+        (fix.bulk ? '<button type="button" class="ui-btn is-quiet" data-a="all" data-key="all">Mark all done</button>' : '') + '</div>';
+      html += '<ul class="ui-tasks" data-t="list">' + TASKS.map(function (t, i) {
+        var row = '<li><div class="ui-task' + (s.done[i] ? ' is-done' : '') + '"' + (fix.keys ? ' tabindex="0" data-a="row" data-i="' + i + '" data-key="r' + i + '"' : '') + '>';
+        if (fix.check) row += '<input type="checkbox" data-a="tick" data-i="' + i + '" data-key="c' + i + '"' + (s.done[i] ? ' checked' : '') + ' aria-label="' + t + '"' + (fix.keys ? ' tabindex="-1"' : '') + '>';
+        row += '<span>' + t + '</span>';
+        if (!fix.check) row += '<button type="button" class="ui-icon" data-a="menu" data-i="' + i + '" data-key="m' + i + '" aria-label="Options for ' + t + '" aria-expanded="' + (s.menu === i) + '">' + icon('dots') + '</button>';
+        row += '</div>';
+        if (!fix.check && s.menu === i) row += '<div class="ui-menu"><button type="button" data-a="nop" data-key="n1">Rename</button><button type="button" data-a="nop" data-key="n2">Move to tomorrow</button><button type="button" data-a="done" data-i="' + i + '" data-key="m' + i + '">' + (s.done[i] ? 'Mark not done' : 'Mark done') + '</button></div>';
+        return row + '</li>';
+      }).join('') + '</ul>';
+      if (fix.keys) html += '<p class="ui-tip" data-t="keys">Click a task, then <kbd>&uarr;</kbd> <kbd>&darr;</kbd> to move and <kbd>X</kbd> to check it off.</p>';
+      paint(html);
+    }
+    on(root, 'click', function (a, t) {
+      var i = +t.dataset.i;
+      if (a === 'row') return;                   /* focusing a row is not an action */
+      s.clicks++;
+      if (a === 'menu') s.menu = s.menu === i ? null : i;
+      if (a === 'nop') s.menu = null;
+      if (a === 'done') { s.done[i] = !s.done[i]; s.menu = null; }
+      if (a === 'tick') s.done[i] = t.checked;
+      if (a === 'all') s.done = TASKS.map(function () { return true; });
+      render();
+    });
+    root.addEventListener('keydown', function (e) {
+      if (!fix.keys) return;
+      var row = e.target.closest('[data-a="row"]'); if (!row) return;
+      var i = +row.dataset.i, k = e.key.toLowerCase();
+      if (k === 'x' || k === ' ') { e.preventDefault(); s.done[i] = !s.done[i]; render(); }
+      if (k === 'arrowdown' || k === 'arrowup') {
+        e.preventDefault();
+        var next = root.querySelector('[data-key="r' + Math.max(0, Math.min(5, i + (k === 'arrowdown' ? 1 : -1))) + '"]');
+        if (next) next.focus();
+      }
+    });
+    return {
+      reset: function () { s = { done: TASKS.map(function () { return false; }), clicks: 0, menu: null }; render(); },
+      target: function (k) { return k === 'bulk' ? [q(root, '[data-t="head"]')] : k === 'keys' && fix.keys ? [q(root, '[data-t="keys"]')] : [q(root, '[data-t="list"]'), k === 'check' ? .25 : .75]; }
+    };
+  };
+
+  /* ---------- 8: the product card ---------- */
+  W.product = function (root, fix, painted) {
+    var paint = painter(root, painted), s;
+    var MORE = 'Rated 4.6 out of 5 from 1,284 reviews. 18/8 stainless steel, BPA-free lid. Lifetime warranty.';
+    function render() {
+      var html = '<div class="ui-badges" data-t="badges">' + (fix.badges ? '<span class="ui-badge">NEW</span>'
+        : '<span class="ui-badge b1">NEW!</span><span class="ui-badge b2">HOT</span><span class="ui-badge b3">BEST SELLER</span><span class="ui-badge b4">ECO PICK</span><span class="ui-badge b5">&minus;10%</span>') + '</div>';
+      html += '<h3 class="ui-h">Trail bottle, 17&nbsp;oz</h3>';
+      html += '<div data-t="details">';
+      if (fix.details) {
+        html += '<p class="ui-price">$18</p><div class="ui-details is-calm"><p>Keeps drinks cold for 24 hours. Dishwasher safe.</p>' +
+          (s.more ? '<p class="ui-more is-new">' + MORE + '</p>' : '<button type="button" class="ui-link" data-a="more" data-key="more">More details</button>') + '</div>';
+      } else {
+        html += '<p class="ui-price"><s>$20</s> $18 <small>Save $2 (10%)</small></p><p class="ui-details">Plus tax and shipping. SKU TB-17-BLK. 14 left in Warehouse B. Ships in 1&ndash;2 business days. Keeps drinks cold for 24 hours, hot for 12. ' + MORE + ' Top-rack dishwasher safe. Terms apply. Compare with Trail bottle 25&nbsp;oz.</p>';
+      }
+      html += '</div>';
+      html += fix.buttons
+        ? '<div class="ui-row is-split" data-t="buttons"><button type="button" class="ui-link" data-a="save" data-key="save">Save for later</button><button type="button" class="ui-btn" data-a="add" data-key="add">Add to cart</button></div>'
+        : '<div class="ui-row" data-t="buttons"><button type="button" class="ui-btn is-green" data-a="buy" data-key="buy">Buy now</button><button type="button" class="ui-btn" data-a="add" data-key="add">Add to cart</button><button type="button" class="ui-btn is-outline" data-a="save" data-key="save">Wishlist</button><button type="button" class="ui-btn is-quiet" data-a="compare" data-key="compare">Compare</button></div>';
+      html += '<p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      paint(html);
+    }
+    on(root, 'click', function (a) {
+      var said = { add: 'Added to your cart.', buy: 'Taking you to checkout…', save: 'Saved for later.', compare: 'Opening the comparison table (1 of 14 bottles).' };
+      if (a === 'more') s.more = true; else s.out = said[a] || '';
+      render();
+    });
+    return { reset: function () { s = { out: '', more: false }; render(); }, target: function (k) { return [q(root, '[data-t="' + k + '"]')]; } };
+  };
+
+  /* ---------- 9: the sign-up form ---------- */
+  W.signup = function (root, fix, painted) {
+    var paint = painter(root, painted), s;
+    function suggest(e) { return e.indexOf('@') < 0 && e.indexOf('.') > 0 ? e.replace('.', '@') : 'sam@example.com'; }
+    function msg(k) {
+      if (!fix.words) return 'Invalid input.';
+      if (k === 'email') return s.errs.emailText;
+      return 'Passwords need at least 8 characters. That one has ' + s.errs.pwLen + '.';
+    }
+    function field(k, label, type) {
+      var bad = s.errs && s.errs[k];
+      return '<div class="ui-field" data-t="' + k + '"><label class="ui-label" for="su-' + k + '">' + label + '</label><input class="ui-input' + (bad && fix.place ? ' is-bad' : '') + '" id="su-' + k + '" type="' + type + '" data-a="' + k + '" data-key="' + k + '" value="' + esc(s[k]) + '" autocomplete="off"' + (bad && fix.place ? ' aria-invalid="true" aria-describedby="su-' + k + '-e"' : '') + '>' +
+        (bad && fix.place ? '<p class="ui-err" id="su-' + k + '-e">' + msg(k) + '</p>' : '') + '</div>';
+    }
+    function render() {
+      var html = '';
+      if (s.errs && !fix.place) html += '<div class="ui-banner is-new" role="alert">' + (fix.words ? (s.errs.email ? '<p>' + msg('email') + '</p>' : '') + (s.errs.pw ? '<p>' + msg('pw') + '</p>' : '') : '<p>Error 422: invalid input.</p>') + '</div>';
+      html += '<div class="ui-signup"><h3 class="ui-h">Create an account</h3>' + field('email', 'Email', 'text') + field('pw', 'Password', 'password') +
+        '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Create account</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p></div>';
+      paint(html);
+    }
+    on(root, 'input', function (a, t) { if (a === 'email' || a === 'pw') s[a] = t.value; });
+    on(root, 'click', function (a) {
+      if (a !== 'go') return;
+      var e = s.email.trim(), errs = {}, any = false;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) { errs.email = true; any = true; errs.emailText = e.indexOf('@') < 0 ? 'Email addresses need an @. Did you mean ' + esc(suggest(e)) + '?' : 'Check the part after the @. It should look like example.com.'; }
+      if (s.pw.length < 8) { errs.pw = true; any = true; errs.pwLen = s.pw.length; }
+      s.errs = any ? errs : null;
+      s.out = any ? '' : 'Account created. Welcome aboard.';
+      if (any && !fix.keep) { s.email = ''; s.pw = ''; }
+      render();
+    });
+    return {
+      reset: function () { s = { email: 'sam.example.com', pw: 'pass', errs: null, out: '' }; render(); },
+      target: function (k) { return k === 'words' ? [q(root, '[data-t="row"]')] : k === 'place' ? [q(root, '[data-t="email"]'), .6] : [q(root, '[data-t="pw"]'), .6]; }
+    };
+  };
+
+  /* ---------- 10: the export ---------- */
+  W.export = function (root, fix, painted) {
+    var paint = painter(root, painted), s;
+    var OPTS = [
+      { v: 'csv', n: ['CSV (RFC 4180)', 'Spreadsheet'], h: ['Comma-separated values, UTF-8 encoded.', 'Opens in Excel, Numbers or Google Sheets.'] },
+      { v: 'json', n: ['JSON', 'Developer file'], h: ['JavaScript Object Notation array of contact objects.', 'For moving contacts into another app or system.'] },
+      { v: 'vcf', n: ['VCF 3.0', 'Address book'], h: ['vCard format as defined in RFC 2426.', 'Adds everyone to your phone or computer&rsquo;s contacts.'] }
+    ];
+    function render() {
+      var t = +!!fix.task;
+      var html = '<h3 class="ui-h">Export 212 contacts</h3><fieldset class="ui-opts" data-t="task"><legend class="ui-label">Export as</legend>' + OPTS.map(function (o) {
+        return '<label class="ui-opt"><input type="radio" name="ex-fmt" value="' + o.v + '" data-a="fmt" data-key="f' + o.v + '"' + (s.fmt === o.v ? ' checked' : '') + '><span><b>' + o.n[t] + '</b>' + (fix.inline ? '<small>' + o.h[t] + '</small>' : '') + '</span></label>';
+      }).join('') + '</fieldset>';
+      html += '<div class="ui-help" data-t="inline">' + (fix.inline ? '' : '<button type="button" class="ui-link" data-a="manual" data-key="manual">Not sure which? Read the user guide (PDF, 40 pages)</button>') + '</div>';
+      html += '<div class="ui-row" data-t="row"><button type="button" class="ui-btn" data-a="go" data-key="go">Export</button></div><p class="ui-out" aria-live="polite">' + s.out + '</p>';
+      paint(html);
+    }
+    on(root, 'change', function (a, t) { if (a === 'fmt') { s.fmt = t.value; s.out = ''; render(); } });
+    on(root, 'click', function (a) {
+      if (a === 'manual') { s.out = 'Opened user-guide.pdf. Exporting is covered on page 31.'; render(); }
+      if (a === 'go') { var o = OPTS.filter(function (x) { return x.v === s.fmt; })[0]; s.out = 'Exported 212 contacts as ' + (fix.task ? o.n[1].toLowerCase() + ' (' + o.v.toUpperCase() + ')' : o.n[0]) + '.'; render(); }
+    });
+    return {
+      reset: function () { s = { fmt: 'csv', out: '' }; render(); },
+      target: function (k) { return k === 'task' ? [q(root, '[data-t="task"]'), .2] : fix.inline ? [q(root, '[data-t="task"]'), .8] : [q(root, '[data-t="inline"]')]; }
+    };
+  };
+
+  /* ---------- what each fault looks like in action. null: it's in how the interface looks or reads, so it gets an outline ---------- */
+  function C(at, wait) { return { at: at, act: 'click', wait: wait }; }
+  var DEMOS = {
+    upload: function (k) {
+      var up = '[data-a="up"]';
+      return k === 'lock' ? [C(up, 300), C(up, 300), C(up, 2900)] : [C(up, 2900)];
+    },
+    dialog: function (k) { return k === 'buttons' ? [C('[data-a="yes"]', 900)] : null; },
+    inbox: function (k, fix) {
+      if (k === 'undo') return fix.undo ? [C('[data-a="del"]', 1100), C('[data-a="undo"]', 800)] : [C('[data-a="del"]', 900)];
+      return fix.back ? [C('[data-a="open"]', 1000), C('[data-a="back"]', 700)]
+                      : [C('[data-a="open"]', 900), { at: '[data-t="top"]', act: 'hover', wait: 900 }];   /* looking for a way back */
+    },
+    wizard: function () { return [C('[data-a="next"]', 900), C('[data-a="next"]', 900)]; },
+    booking: function (k) {
+      if (k === 'clear') return [C('[data-a="clear"]', 900)];
+      return [{ at: '[data-a="ci"]', act: { set: k === 'range' ? '12' : '6' }, wait: 900 }, C('[data-a="book"]', 900)];
+    },
+    track: function (k, fix) {
+      var order = { at: '[data-a="order"]', act: { type: '48213' }, wait: 500 };
+      if (k === 'recent') return fix.recent ? [C('[data-a="pick"]', 500), C('[data-a="go"]', 900)] : [C('[data-a="go"]', 900)];
+      if (k === 'labels') return [{ at: '[data-a="order"]', act: { type: '48213' }, wait: 900 }];
+      return fix.country ? [order, C('[data-a="go"]', 900)] : [order, { at: '[data-a="code"]', act: { type: 'USA' }, wait: 500 }, C('[data-a="go"]', 900)];
+    },
+    tasks: function (k, fix) {
+      function viaMenu(i) { return [C('[data-a="menu"][data-i="' + i + '"]', 450), C('[data-a="done"]', 450)]; }
+      if (k === 'check') return fix.check ? [C('[data-a="tick"]', 700)] : viaMenu(0);
+      if (k === 'bulk') return fix.bulk ? [C('[data-a="all"]', 900)] : viaMenu(0).concat(viaMenu(1), viaMenu(2));
+      if (!fix.keys) return null;
+      return [0, 1, 2].map(function (i) { return { at: '[data-a="row"][data-i="' + i + '"]', act: { key: 'x' }, wait: 450 }; });
+    },
+    product: function (k, fix) { return k === 'details' && fix.details ? [C('[data-a="more"]', 900)] : null; },
+    signup: function () { return [C('[data-a="go"]', 1200)]; },
+    export: function (k, fix) { return k === 'inline' && !fix.inline ? [C('[data-a="manual"]', 900)] : null; }
+  };
+
+  /* ---------- wiring: faults on the left, pins on the card, the count underneath ---------- */
+  var placers = [];
+  document.querySelectorAll('.uh-ch[data-w]').forEach(function (ch) {
+    var stage = ch.querySelector('.uh-stage'), root = stage.querySelector('.ui'), fix = {};
+    var faults = Array.prototype.slice.call(ch.querySelectorAll('.uh-fault'));
+    var ready = false;
+    function place() {
+      if (!ready) return;
+      var sr = stage.getBoundingClientRect();
+      faults.forEach(function (f) {
+        var t = w.target(f.dataset.fix), r = t[0].getBoundingClientRect();
+        f._pin.style.top = Math.round(r.top - sr.top + r.height * (t[1] == null ? .5 : t[1]) + (t[2] || 0)) + 'px';
+      });
+      if (ringing) moveRing();   /* the interface re-rendered: the outlined part may have moved */
+    }
+
+    /* ---------- hover shows the fault: a short demo if it's something you do, an outline if it's something you see ---------- */
+    var card = stage.parentNode, active = null, ringing = false, run = 0, hoverTimer = null;
+    var layer = document.createElement('div'); layer.className = 'uh-spot-layer'; layer.setAttribute('aria-hidden', 'true');
+    var spot = document.createElement('div'); spot.className = 'uh-spot';
+    layer.appendChild(spot); card.appendChild(layer);
+    var cursor = document.createElement('div'); cursor.className = 'uh-cursor'; cursor.setAttribute('aria-hidden', 'true');
+    cursor.innerHTML = '<svg><use href="#i-cursor"/></svg>';
+    stage.appendChild(cursor);
+
+    function moveRing() {
+      var t = w.target(active.dataset.fix)[0], cr = card.getBoundingClientRect(), r = t.getBoundingClientRect(), pad = 8;
+      if (t.classList.contains('ui-row') && t.children.length) {   /* a row of buttons: ring the buttons, not the empty width */
+        var k = Array.prototype.map.call(t.children, function (c) { return c.getBoundingClientRect(); }).filter(function (c) { return c.width; });
+        var L = Math.min.apply(null, k.map(function (c) { return c.left; })), T = Math.min.apply(null, k.map(function (c) { return c.top; }));
+        r = { left: L, top: T, width: Math.max.apply(null, k.map(function (c) { return c.right; })) - L, height: Math.max.apply(null, k.map(function (c) { return c.bottom; })) - T };
+      }
+      spot.style.top = (r.top - cr.top - pad) + 'px'; spot.style.left = (r.left - cr.left - pad) + 'px';
+      spot.style.width = (r.width + pad * 2) + 'px'; spot.style.height = (r.height + pad * 2) + 'px';
+      spot.classList.toggle('is-fixed', !!fix[active.dataset.fix]);
+    }
+    function aim(el, jump) {
+      var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
+      cursor.classList.toggle('is-jump', !!jump);
+      cursor.style.transform = 'translate(' + Math.round(r.left - sr.left + Math.min(r.width * .5, 60)) + 'px,' + Math.round(r.top - sr.top + r.height * .55) + 'px)';
+    }
+    /* steps: { at: selector inside the interface, act: 'click' | 'hover' | {set: value} | {type: text} | {key: k}, wait: ms after } */
+    function play(f) {
+      var my = ++run, steps = DEMOS[ch.dataset.w](f.dataset.fix, fix);
+      if (!steps) { ringing = true; moveRing(); card.classList.add('is-spot'); return; }
+      w.reset();
+      var MOVE = reduce.matches ? 0 : 520;
+      var total = steps.reduce(function (t, st) {
+        return t + MOVE + (st.wait || (st.act && st.act.type ? 400 : 500)) + (st.act && st.act.type ? st.act.type.length * (reduce.matches ? 0 : 70) : 0);
+      }, 0);
+      var bar = playBar, fill = bar.firstChild;
+      bar.classList.toggle('is-fixed', !!fix[f.dataset.fix]);
+      fill.style.transition = 'none'; fill.style.width = '0'; void fill.offsetWidth;
+      bar.classList.add('is-on');
+      fill.style.transition = 'width ' + total + 'ms linear'; fill.style.width = '100%';
+      var sr = stage.getBoundingClientRect();
+      cursor.classList.add('is-jump');
+      cursor.style.transform = 'translate(' + Math.round(sr.width - 48) + 'px,' + Math.round(sr.height - 24) + 'px)';
+      void cursor.offsetWidth;
+      cursor.classList.add('is-on');
+      (function next(i) {
+        if (my !== run) return;
+        if (i >= steps.length) { setTimeout(function () { if (my === run) { cursor.classList.remove('is-on'); playBar.classList.remove('is-on'); } }, 900); return; }
+        var st = steps[i], el = root.querySelector(st.at);
+        if (!el) { next(i + 1); return; }
+        aim(el);
+        setTimeout(function () {
+          if (my !== run) return;
+          el = root.querySelector(st.at) || el;
+          var act = st.act;
+          if (act === 'click') { restart(cursor, 'is-click'); el.click(); }
+          else if (act && act.set != null) { restart(cursor, 'is-click'); el.value = act.set; el.dispatchEvent(new Event('change', { bubbles: true })); }
+          else if (act && act.key) { el.dispatchEvent(new KeyboardEvent('keydown', { key: act.key, bubbles: true })); }
+          else if (act && act.type) {
+            restart(cursor, 'is-click');
+            var chars = act.type.split(''), n = 0;
+            (function key() {
+              if (my !== run) return;
+              var input = root.querySelector(st.at); if (!input) return;
+              input.value += chars[n++]; input.dispatchEvent(new Event('input', { bubbles: true }));
+              if (n < chars.length) setTimeout(key, reduce.matches ? 0 : 70); else setTimeout(function () { next(i + 1); }, st.wait || 400);
+            })();
+            return;
+          }
+          setTimeout(function () { next(i + 1); }, st.wait || 500);
+        }, MOVE);
+      })(0);
+    }
+    function stop() {
+      run++; clearTimeout(hoverTimer); ringing = false;
+      card.classList.remove('is-spot'); cursor.classList.remove('is-on');
+      if (playBar) playBar.classList.remove('is-on');
+    }
+    function spotOn(f) {
+      stop(); active = f;
+      faults.forEach(function (o) { o.classList.toggle('is-hover', o === f); o._pin.classList.toggle('is-hover', o === f); });
+      hoverTimer = setTimeout(function () { play(f); }, 250);   /* a pointer passing through doesn't start anything */
+    }
+    /* the demo can grow the card and move things under a still pointer, which makes the browser report a leave.
+       So only a real pointer move ends it: when the pointer is no longer over the fault or its pin */
+    document.addEventListener('pointermove', function (e) {
+      if (!active || e.pointerType !== 'mouse') return;
+      if (active.contains(e.target) || active._pin.contains(e.target)) return;
+      if (document.activeElement === active && active.matches(':focus-visible')) return;   /* a keyboard user's demo */
+      spotOff();
+    }, { passive: true });
+    function spotOff() {
+      stop(); active = null;
+      faults.forEach(function (o) { o.classList.remove('is-hover'); o._pin.classList.remove('is-hover'); });
+    }
+    var w = W[ch.dataset.w](root, fix, place);
+
+    faults.forEach(function (f, i) {
+      var label = '<span>' + (i + 1) + '</span>' + CHECK;
+      f.insertAdjacentHTML('afterbegin', '<span class="pin" aria-hidden="true">' + label + '</span>');
+      var text = document.createElement('span'); text.className = 'uh-fault-text';
+      while (f.childNodes.length > 1) text.appendChild(f.childNodes[1]);
+      f.appendChild(text);
+      /* the card's pin is a pointer shortcut for the same toggle. Keyboard and screen-reader users have
+         the list button, so the pin stays out of the tab order and the accessibility tree */
+      var pin = document.createElement('button');
+      pin.type = 'button'; pin.className = 'pin card-pin'; pin.tabIndex = -1; pin.setAttribute('aria-hidden', 'true'); pin.innerHTML = label;
+      pin.addEventListener('click', function () { f.click(); });
+      [pin, f].forEach(function (el) {
+        el.addEventListener('mouseenter', function () { if (active !== f) spotOn(f); });
+      });
+      f.addEventListener('focus', function () { if (f.matches(':focus-visible')) spotOn(f); });   /* keyboard users get it too */
+      f.addEventListener('blur', spotOff);
+      stage.appendChild(pin);
+      f._pin = pin;
+    });
+
+    var foot = document.createElement('div');
+    foot.className = 'uh-card-foot';
+    foot.innerHTML = '<span class="uh-play" aria-hidden="true"><i></i></span><span class="uh-count" aria-live="polite"></span><button type="button" class="ui-link" data-do="over">Start over</button>';
+    stage.parentNode.appendChild(foot);
+    var count = foot.querySelector('.uh-count'), playBar = foot.querySelector('.uh-play');
+    function sync() {
+      var n = faults.filter(function (f) { return fix[f.dataset.fix]; }).length;
+      count.textContent = n === faults.length ? 'All ' + n + ' repaired' : n + ' of ' + faults.length + ' repaired';
+      count.classList.toggle('is-all', n === faults.length);
+    }
+    function set(f, val) {
+      fix[f.dataset.fix] = val;
+      f.setAttribute('aria-pressed', String(val));
+      f.classList.toggle('is-fixed', val);
+      f._pin.classList.toggle('is-fixed', val);
+    }
+    faults.forEach(function (f) {
+      f.addEventListener('click', function () {
+        set(f, !fix[f.dataset.fix]);
+        w.reset();
+        restart(w.target(f.dataset.fix)[0], 'is-flash');
+        restart(f._pin, 'is-pop'); restart(f.querySelector('.pin'), 'is-pop');
+        sync();
+        if (active === f) { stop(); hoverTimer = setTimeout(function () { play(f); }, 700); }   /* now show it repaired (or broken again) */
+      });
+    });
+    foot.querySelector('[data-do="over"]').addEventListener('click', function () { w.reset(); });
+
+    ready = true;
+    w.reset();
+    sync();
+    placers.push(place);
+  });
+  function placeAll() { placers.forEach(function (p) { p(); }); }
+
+  /* ---------- hold each chapter's top line ----------
+     Chapters centre their content. Measured once (and again on resize), that centred top becomes fixed padding,
+     so a card that grows while you use it extends downward instead of re-centring and moving the faults above it */
+  var chapters = Array.prototype.slice.call(document.querySelectorAll('.uh-ch'));
+  function holdTops() {
+    chapters.forEach(function (ch) { ch.style.removeProperty('padding-top'); ch.classList.remove('is-held'); });
+    /* on laptop-height screens the cards need room to grow downward, so the content sits nearer the top:
+       a quarter of the spare space above it instead of half */
+    var bias = innerHeight <= 900 ? .5 : 1;
+    var tops = chapters.map(function (ch) {
+      var base = parseFloat(getComputedStyle(ch).paddingTop);
+      var centred = ch.querySelector('.uh-rule').getBoundingClientRect().top - ch.getBoundingClientRect().top;
+      return base + Math.max(0, centred - base) * bias;
+    });
+    chapters.forEach(function (ch, i) { ch.style.paddingTop = Math.round(tops[i]) + 'px'; ch.classList.add('is-held'); });
+  }
+  var holdTimer;
+  addEventListener('resize', function () { clearTimeout(holdTimer); holdTimer = setTimeout(holdTops, 150); });
+  holdTops();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(holdTops);
+  addEventListener('resize', placeAll);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(placeAll);
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(placeAll);
+    document.querySelectorAll('.uh-stage').forEach(function (s) { ro.observe(s); });
+  }
+})();
+
+/* ---------- chapters rise in once, as they scroll into view ---------- */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('is-out'); io.unobserve(e.target); } });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.uh-ch, .uh-sum').forEach(function (c) {
+    if (c.getBoundingClientRect().top > innerHeight * 0.8) { c.classList.add('is-out'); io.observe(c); }
+  });
+})();
+
+/* ---------- snap backstop: when scrolling stops with a chapter part-way in, finish the move ----------
+   Half or more on screen: it rises to the top. Less: it drops back and the chapter under it shows whole. */
+(function () {
+  var stack = matchMedia('(min-width: 992px) and (min-height: 780px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.uh-snap, .uh-sum, .uh-cta'));
+  var timer = null, settling = false;
+  function settle() {
+    if (!stack.matches) return;
+    if (settling) { settling = false; return; }          /* this scroll was our own */
+    var vh = innerHeight;
+    for (var i = 0; i < marks.length; i++) {
+      var t = marks[i].getBoundingClientRect().top;
+      if (t > 2 && t < vh - 2) {
+        var by = t <= vh / 2 + 1 ? t : Math.max(-scrollY, t - vh);
+        settling = true;
+        scrollBy({ top: by, behavior: reduce.matches ? 'auto' : 'smooth' });
+        return;
+      }
+    }
+  }
+  if ('onscrollend' in window) addEventListener('scrollend', settle);
+  else addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(settle, 160); }, { passive: true });
+})();
+
+/* ---------- arrow keys: one tap moves a whole chapter ----------
+   Not while focus is in an interface: the task list and the radio buttons use the arrows themselves. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.uh-snap, .uh-sum, .uh-cta'));
+  var pending = null, timer = null;
+  function stops() {
+    var max = document.documentElement.scrollHeight - innerHeight;
+    var list = [0].concat(marks.map(function (m) { return Math.min(max, Math.round(m.getBoundingClientRect().top + scrollY)); }), max);
+    return list.sort(function (a, b) { return a - b; }).filter(function (y, i, a) { return i === 0 || y - a[i - 1] > 2; });
+  }
+  addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var el = document.activeElement;
+    if (el && (el.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.closest('.uh-card'))) return;
+    var from = pending !== null ? pending : scrollY, list = stops(), to = null, i;
+    if (e.key === 'ArrowDown') { for (i = 0; i < list.length; i++) if (list[i] > from + 2) { to = list[i]; break; } }
+    else { for (i = list.length - 1; i >= 0; i--) if (list[i] < from - 2) { to = list[i]; break; } }
+    if (to === null) return;
+    e.preventDefault();
+    pending = reduce.matches ? null : to;
+    scrollTo({ top: to, behavior: reduce.matches ? 'auto' : 'smooth' });
+  });
+  if ('onscrollend' in window) addEventListener('scrollend', function () { pending = null; });
+  else addEventListener('scroll', function () { clearTimeout(timer); timer = setTimeout(function () { pending = null; }, 160); }, { passive: true });
+})();
+
+/* ---------- chapter heights, for the sticky offset of chapters taller than the screen ---------- */
+(function () {
+  var chapters = document.querySelectorAll('.uh-ch');
+  function measure(c) { c.style.setProperty('--h', c.offsetHeight + 'px'); }
+  if ('ResizeObserver' in window) {
+    var ro = new ResizeObserver(function (entries) { entries.forEach(function (e) { measure(e.target); }); });
+    chapters.forEach(function (c) { ro.observe(c); });
+  } else {
+    chapters.forEach(measure);
+    addEventListener('resize', function () { chapters.forEach(measure); });
+  }
+})();
+
+/* ---------- links to a chapter: go to its snap marker ----------
+   A stuck chapter already reports itself at the top of the screen, so the browser's own jump to #id does nothing. */
+(function () {
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  document.addEventListener('click', function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest('a[href^="#"]');
+    var ch = a && a.hash.length > 1 && document.getElementById(a.hash.slice(1));
+    if (!ch || !ch.classList.contains('uh-ch')) return;
+    var mark = ch.previousElementSibling;
+    if (!mark || !mark.classList.contains('uh-snap')) return;
+    e.preventDefault();
+    history.pushState(null, '', a.hash);
+    scrollTo({ top: mark.getBoundingClientRect().top + scrollY, behavior: reduce.matches ? 'auto' : 'smooth' });
+    var h = ch.querySelector('.uh-name');
+    if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); }
+  });
+})();
+
+/* ---------- back to top ---------- */
+(function () {
+  var btn = document.querySelector('.back-to-top'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  function toggle() { btn.classList.toggle('is-shown', scrollY > innerHeight / 2); }
+  addEventListener('scroll', toggle, { passive: true });
+  toggle();
+  function go(e) {
+    if (e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: reduce.matches ? 'auto' : 'smooth' });
+    var h = document.getElementById('uh-title'); h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true });
+  }
+  btn.addEventListener('click', go);
+  btn.addEventListener('keydown', go);
+})();
+</script>
+</body>
+</html>
