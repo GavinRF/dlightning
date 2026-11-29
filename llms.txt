@@ -81,6 +81,14 @@ Alongside the project process, Dlightning publishes the practice it holds itself
 
 The fourth pass returns to the first, which makes the practice a cycle rather than a checklist. Dlightning frames its research as decomposition — breaking down assumptions, failed launches, and raw notes into what the next thing can grow from — and its commercial aim as proving a business can pay for itself and pay back what it takes.
 
+## Design Guides
+
+Interactive reference pages Dlightning publishes on how it judges a design:
+
+- **Design Principles** — eleven principles a design has to hold to (simplicity, strength, flexibility, reliability, economy, predictability, performance, security, maintainability, accessibility, overall quality), with the question each one asks and the principle it trades against. https://dlightning.org/design-principles.html
+- **The 10 Usability Heuristics, Broken and Repaired** — the ten usability heuristics, each shown as a small working interface that breaks it; the reader uses it, then repairs it one fault at a time. https://dlightning.org/usability-heuristics.html
+- **The Ethical Design Pyramid** — human rights at the base, human effort in the middle and delight at the top, and why the lower layers hold up the rest. https://dlightning.org/ethical-design.html
+
 ## The Dlightning Collective
 
 The Dlightning Collective is an open community of designers and builders from every discipline. We share ideas, tools, and methods to help each other build better products. We believe great design happens when people work together — and that the design community grows stronger when knowledge flows freely.

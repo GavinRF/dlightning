@@ -12,6 +12,17 @@
 <meta property="og:title" content="Design principles">
 <meta property="og:description" content="Eleven principles a design has to hold to, from simplicity to overall quality.">
 <meta property="og:url" content="https://dlightning.org/design-principles.html">
+<meta property="og:image" content="https://dlightning.org/img/opengraph/design-principles.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="The words Design principles beside a numbered list of eleven: simplicity, strength, flexibility, reliability, economy, predictability, performance, security, maintainability, accessibility and overall quality.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Design principles">
+<meta name="twitter:description" content="Eleven principles a design has to hold to, from simplicity to overall quality.">
+<meta name="twitter:image" content="https://dlightning.org/img/opengraph/design-principles.png">
+<meta name="twitter:image:alt" content="The words Design principles beside a numbered list of eleven: simplicity, strength, flexibility, reliability, economy, predictability, performance, security, maintainability, accessibility and overall quality.">
 
 <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
@@ -120,6 +131,12 @@
     font-size: var(--t-lede); line-height: var(--line); font-weight: 500; color: inherit; text-wrap: pretty;
   }
   .dp-text b { font-weight: 900; color: inherit; }
+  .dp-text a {
+    color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px;
+    text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); transition: text-decoration-color .2s ease;
+  }
+  .dp-text a:hover { color: inherit; text-decoration-color: currentColor; }
+  .dp-text a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
 
   /* ---------- the nav: two columns in the introduction, one column beside each name once you scroll ---------- */
   @media (min-width: 992px) {
@@ -377,7 +394,7 @@
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-paper" id="predictability" aria-labelledby="predictability-h">
     <h2 class="dp-name" id="predictability-h" style="--w: 549.1">Predi<span class="k-ct">c</span>tabil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
-    <p class="dp-text"><b>Predictability</b> is the capability of the design to perform consistently over time. Predictability is also related to intuitiveness. The more predictable the design, the more likely it is that the design will perform as people&nbsp;expect.</p>
+    <p class="dp-text"><b>Predictability</b> is the capability of the design to perform consistently over time. Predictability is also related to intuitiveness. The more predictable the design, the more likely it is that the design will <a href="/usability-heuristics.html#consistency">perform as people&nbsp;expect</a>.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Would someone using this for the first time guess what it does&nbsp;next?</span></p>
     <p class="dp-tension"><span class="dp-label">Tension</span> <span class="dp-tn"><a href="#flexibility">Flexibility</a></span><span class="dp-sep"> &mdash; </span><span class="dp-tl">Every behaviour that changes with context is one more thing a person has to&nbsp;learn.</span></p>
     <a class="dp-back" href="#contents">Back to contents</a>

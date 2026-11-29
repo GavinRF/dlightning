@@ -76,7 +76,7 @@ blog-pipeline/
 brag-output*/
 
 # Project-local Claude Code skills (installed via npx skills)
-.claude/skills/
+.claude/
 skills-lock.json
 
 # Design-skill working files (impeccable, taste-skill): briefs, direction, review shots.
