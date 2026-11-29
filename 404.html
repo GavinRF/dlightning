@@ -26,6 +26,16 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
     <link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico">
     <link rel="manifest" href="/site.webmanifest">
+
+    <script>
+        // Screen Builder named share link (/screen-builder/<Name>/?proto=<token>) with the Cloudflare
+        // Worker not running: open the plain link instead (cloudflare/README.md in Screen Builder)
+        (function () {
+            var m = location.pathname.match(/^\/screen-builder\/[^\/.]+\/?$/);
+            var t = new URLSearchParams(location.search).get('proto');
+            if (m && t) location.replace('/screen-builder/?proto=' + encodeURIComponent(t));
+        })();
+    </script>
 </head>
 
 <body>
