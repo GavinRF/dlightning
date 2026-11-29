@@ -122,8 +122,8 @@ window.Components.keyboard = (() => {
                 btn.innerHTML = '<i class="fa-regular fa-keyboard"></i><span>Keyboard</span>';
                 wrapper.appendChild(btn);
             }
-            // Zoomed out far enough that the label would crowd the row under the screen (in
-            // Connect mode: after the in / out chip, which drops its words at the same width)
+            // Zoomed out far enough that the label would crowd the row under the screen (hidden in
+            // Connect mode)
             btn.classList.toggle('kb-reveal-compact', canvas.getBoundingClientRect().width < COMPACT_BELOW);
             const open = !!kb && !kb.hasAttribute(MIN_ATTR);
             btn.classList.toggle('reveal-open', open);
