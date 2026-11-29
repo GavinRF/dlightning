@@ -493,7 +493,7 @@ h3 {
 }
 
 .boxed-btn4 {
-  background: var(--color-primary);
+  background: #006ad6;   /* --color-primary (#0181F5) gives white text 3.8:1; this is 5.2:1 */
   color: #fff;
   display: inline-block;
   padding: 14px 27px;
@@ -521,9 +521,8 @@ h3 {
   cursor: pointer;
 }
 
-.boxed-btn4:focus {
-  outline: none;
-}
+.boxed-btn4:focus { outline: none; }
+.boxed-btn4:focus-visible { outline: 3px solid #010a22; outline-offset: 3px; }   /* keyboard users still see where they are */
 
 /* Text link after the homepage Screen Builder paragraphs */
 .sb-guide-p {
@@ -971,7 +970,6 @@ h3 {
 .header-area .main-header-area .Appointment .book_btn a:hover {
   background: linear-gradient(to bottom, rgb(255, 223, 40) 20%,rgb(255, 216, 77) 100%);;
   color: #020c26;
-  box-shadow: 0px 0px 6px #FFD35A;
   /* border: 1px solid #4BA8FD; */
   display: inline;
 }

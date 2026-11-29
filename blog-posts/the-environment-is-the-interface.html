@@ -174,7 +174,7 @@
     box-shadow: 0 12px 34px rgba(15, 23, 42, 0.2);
   }
   .ei-card-title { font-weight: 700; font-size: 0.95rem; color: #0f172a; margin-bottom: 4px; }
-  .ei-card-text { font-size: 0.76rem; color: #64748b; margin-bottom: 16px; }
+  .ei-card-text { font-size: 0.76rem; color: #556377; margin-bottom: 16px; }
   .ei-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
   .ei-opt {
     flex: 1 1 45%;
@@ -245,13 +245,13 @@
     background: none;
     font-size: 1.1rem;
     line-height: 1;
-    color: #94a3b8;
+    color: #5f6c80;
     cursor: pointer;
   }
   .ei-modal-text { font-size: 0.82rem; color: #334155; margin-bottom: 14px; }
   .ei-modal-go {
     border: none;
-    background: #16a34a;
+    background: #15803d;   /* white on #16a34a was 3.3:1; 5.0:1 now */
     color: #fff;
     font-size: 0.8rem;
     font-weight: 600;
@@ -286,7 +286,7 @@
     transition: background 0.15s ease;
   }
   .ei-run:hover { background: #f1f5f9; }
-  .ei-run-chaos { border-color: #dc2626; color: #dc2626; }
+  .ei-run-chaos { border-color: #dc2626; color: #b91c1c; }
   .ei-run-chaos:hover { background: #fef2f2; }
   .ei-run:disabled { opacity: 0.5; cursor: default; }
   .ei-results { margin-top: 12px; }
@@ -301,7 +301,7 @@
   .ei-caption {
     margin: 14px 0 0;
     font-size: 0.82rem;
-    color: #64748b;
+    color: #556377;
     text-align: center;
     line-height: 1.5;
   }
@@ -518,7 +518,7 @@
             </div>
 
             <section id="recentPosts" class="mt-4 mt-lg-0">
-                <h4 class="mb-3" style="margin-top: -4px;">Recent Posts</h4>
+                <h3 class="h4 mb-3" style="margin-top: -4px;">Recent Posts</h3>
                 <div class="recent-posts-container">
                     <!-- populated client-side by blog-post.js from blog-posts-metadata.json -->
                 </div>
@@ -527,7 +527,7 @@
 
             <div class="col-lg-12">
                 <section id="moreRelatedPosts" class="mt-5">
-                    <h4 class="mb-3">Related Posts</h4>
+                    <h3 class="h4 mb-3">Related Posts</h3>
                     <div class="row">
                         <div class="col-md-6 col-lg-4 mb-4">
                             <div class="related-post">

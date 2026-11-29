@@ -23,7 +23,7 @@ body {
         }
         .post-meta {
             font-size: 0.9rem;
-            color: #6c757d;
+            color: #565e64;   /* #6c757d was 4.4:1 on the page's #f8f9fa */
             margin-bottom: 1rem;
             display: flex;
             justify-content: space-between;
@@ -132,6 +132,13 @@ body {
         .social-sharing button {
             margin-right: 0.5rem;
             margin-bottom: 0.5rem;
+        }
+        /* Bootstrap's primary and info gave white text 4.0:1 and 3.0:1. All three share the site navy */
+        .social-sharing .btn {
+            background: #0a1430; border-color: #0a1430; color: #fff;
+        }
+        .social-sharing .btn:hover, .social-sharing .btn:focus-visible {
+            background: #003dc1; border-color: #003dc1; color: #fff;
         }
         #relatedPosts {
             margin-top: 3rem;
@@ -337,7 +344,7 @@ body {
     text-decoration: underline;
 }
 .date {
-    color: #6c757d;
+    color: #565e64;   /* #6c757d was 4.4:1 on the post page's #f8f9fa */
     font-size: 0.875rem;
 }
 .tag {
