@@ -15,15 +15,46 @@ window.Components.columns = {
     if (columnContainer._isSetup) return;
     columnContainer._isSetup = true;
 
-    const controls = columnContainer.querySelector('.columns-controls');
-    const gapRange = controls.querySelector('input[type="range"]');
-    const decrementBtn = controls.querySelector('button:first-child');
-    decrementBtn.setAttribute('title', 'remove column');
-    const incrementBtn = controls.querySelector('button:nth-child(3)');
-    incrementBtn.setAttribute('title', 'add column');
-    const columnCount = controls.querySelector('span:nth-child(2)');
-    columnCount.setAttribute('title', 'column count');
-    const gapValue = controls.querySelector('span:last-child');
+    // Toolbar (− count + and the gap slider): editor chrome, never saved — built fresh here (a
+    // saved / cloned copy dropped first). The gap itself is the wrapper's inline gap.
+    columnContainer.querySelectorAll(':scope > .columns-controls').forEach(el => el.remove());
+    const startGap = Math.round(parseFloat(columnContainer.style.gap)) || 6;
+    const controls = document.createElement('div');
+    controls.className = 'columns-controls';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Columns');
+    const countButton = (icon, label) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'column-count-btn';
+        b.title = label;
+        b.setAttribute('aria-label', label);
+        b.innerHTML = `<i class="fas fa-${icon}" aria-hidden="true"></i>`;
+        return b;
+    };
+    const decrementBtn = countButton('minus', 'Remove a column');
+    const incrementBtn = countButton('plus', 'Add a column');
+    const columnCount = document.createElement('span');
+    columnCount.className = 'column-count-value';
+    columnCount.title = 'Column count';
+    columnCount.setAttribute('aria-live', 'polite');
+    columnCount.textContent = String(columnContainer.querySelectorAll(':scope > .column-container').length || 2);
+    const gapControl = document.createElement('div');
+    gapControl.className = 'columns-gap-control';
+    const gapRange = document.createElement('input');
+    gapRange.type = 'range';
+    gapRange.className = 'columns-gap-range';
+    gapRange.min = '0';
+    gapRange.max = '46';
+    gapRange.value = String(startGap);
+    gapRange.title = 'Gap between columns';
+    gapRange.setAttribute('aria-label', 'Gap between columns');
+    const gapValue = document.createElement('span');
+    gapValue.className = 'columns-gap-value';
+    gapValue.textContent = String(startGap);
+    gapControl.append(gapRange, gapValue);
+    controls.append(decrementBtn, columnCount, incrementBtn, gapControl);
+    columnContainer.insertBefore(controls, columnContainer.firstChild);
 
     const parentContainer = columnContainer.closest('.component-container');
     if (parentContainer) {
@@ -68,7 +99,10 @@ window.Components.columns = {
         
         // Add a resize handle after each column except the last one
         Array.from(columns).slice(0, -1).forEach((column, index) => {
-            const handle = document.createElement('div');
+            // A <button>: ← → move the split between this column and the next, Enter types it
+            // (js/resize-keys.js); the value is this column's share of the two, in %
+            const handle = document.createElement('button');
+            handle.type = 'button';
             handle.className = 'column-resize-handle';
             handle.style.cssText = `
                 width: ${HANDLE_W}px;
@@ -93,7 +127,35 @@ window.Components.columns = {
                 border-radius: 1.5px;
                 transition: background 0.2s ease;
             `;
+            handleIndicator.setAttribute('aria-hidden', 'true');
             handle.appendChild(handleIndicator);
+
+            const markChanged = () => {
+                const canvasId = columnContainer.closest('.canvas-wrapper')?.getAttribute('data-canvas-id');
+                if (canvasId && typeof projectManager !== 'undefined' && projectManager?.addCanvasToChanged) {
+                    projectManager.addCanvasToChanged(canvasId, 'Column resize');
+                }
+            };
+            const flexOf = col => parseFloat(col.style.flexGrow) || 1;
+            window.resizeKeys?.bind(handle, {
+                label: `Column ${index + 1} width (of columns ${index + 1} and ${index + 2})`,
+                axis: 'x', unit: '%', min: 5, max: 95, step: 1, big: 10,
+                get: () => {
+                    const next = columns[index + 1];
+                    return next ? 100 * flexOf(column) / (flexOf(column) + flexOf(next)) : 50;
+                },
+                set: (pct) => {
+                    const next = columns[index + 1];
+                    if (!next) return;
+                    const total = flexOf(column) + flexOf(next);
+                    const a = Math.round(total * pct) / 100, b = Math.round((total - a) * 100) / 100;
+                    column.style.flex = `${a} 1 min-content`;
+                    next.style.flex = `${b} 1 min-content`;
+                    column.style.flexGrow = a;
+                    next.style.flexGrow = b;
+                },
+                done: markChanged
+            });
             
             // Add hover effect
             handle.addEventListener('mouseenter', () => {
@@ -388,6 +450,10 @@ window.Components.columns = {
         });
         
         createResizeHandles();
+        const n = existingColumns.length;
+        columnCount.textContent = String(n);
+        decrementBtn.style.opacity = n <= 1 ? '0.5' : '1';
+        incrementBtn.style.opacity = n >= 6 ? '0.5' : '1';
     }
 
     // Initialize sortable for each column with nested column handling

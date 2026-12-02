@@ -195,9 +195,10 @@
 
     // ---- rendering ---------------------------------------------------------------------------
 
-    function render(canvas) {
+    // bg: what to paint instead of the saved one (the popover's hover preview); not stored
+    function render(canvas, bg) {
         if (!canvas) return;
-        const bg = read(canvas);
+        if (!bg || typeof bg !== 'object') bg = read(canvas);
         const css = cssFor(bg);
         const tone = toneFor(bg);
         if (css) {
@@ -319,7 +320,7 @@
     }
 
     function renderAll() {
-        document.querySelectorAll(`.canvas[${ATTR}]`).forEach(render);
+        document.querySelectorAll(`.canvas[${ATTR}]`).forEach(c => render(c));
     }
 
     // A thumbnail (template picker): paint `el` with a background's fill and tone
@@ -368,6 +369,7 @@
 
     function close() {
         if (!pop) return;
+        endPreview();
         pop.remove();
         pop = null;
         popCanvas = null;
@@ -377,7 +379,22 @@
         iroPicker = null;
     }
 
-    // anchor: the element to open under (the screen's ⋯ button)
+    // Hovering a choice shows it on the screen (paint only: the attribute, save, undo and live
+    // sync never see it — history compares saved html, where the fill isn't); leaving it, or
+    // closing the popover, puts the screen's own background back
+    let previewing = false;
+    function preview(bg) {
+        if (!popCanvas) return;
+        previewing = true;
+        render(popCanvas, bg);
+    }
+    function endPreview() {
+        if (!previewing) return;
+        previewing = false;
+        if (popCanvas?.isConnected) render(popCanvas);
+    }
+
+    // anchor: the element to open beside (the screen's ⋯ button)
     function open(canvas, anchor) {
         close();
         if (!canvas) return;
@@ -393,14 +410,31 @@
         place();
     }
 
-    // Under the anchor, kept inside the window (again when the picker opens / closes)
+    // Beside the screen, so it doesn't cover what it's changing: to its right, else (no room
+    // there, e.g. scrolled to the far right) to its left, clear of the sidebar; with room on
+    // neither side (a phone) centered in the window. Again when the picker opens / closes.
+    const GAP = 12, EDGE = 8;
     function place() {
         if (!pop) return;
-        const r = (popAnchor?.isConnected ? popAnchor : popCanvas).getBoundingClientRect();
         const w = pop.offsetWidth, h = pop.offsetHeight;
-        const left = Math.min(Math.max(8, r.right - w), window.innerWidth - w - 8);
-        let top = r.bottom + 6;
-        if (top + h > window.innerHeight - 8) top = Math.max(8, window.innerHeight - h - 8);
+        const viewW = window.innerWidth, viewH = window.visualViewport?.height || window.innerHeight;
+        const screen = (popCanvas?.isConnected ? popCanvas : popAnchor)?.getBoundingClientRect();
+        const anchor = popAnchor?.isConnected ? popAnchor.getBoundingClientRect() : screen;
+        const sidebar = document.querySelector('.sidebar')?.getBoundingClientRect();
+        const minLeft = (sidebar && sidebar.width > 0 && sidebar.right > 0 ? sidebar.right : 0) + EDGE;
+        let left = null;
+        if (screen) {
+            if (screen.right + GAP + w <= viewW - EDGE) left = screen.right + GAP;
+            else if (screen.left - GAP - w >= minLeft) left = screen.left - GAP - w;
+        }
+        let top;
+        if (left == null) {
+            left = Math.max(EDGE, (viewW - w) / 2);
+            top = (viewH - h) / 2;
+        } else {
+            top = anchor.top;   // level with the screen's header (the ⋯ button)
+        }
+        top = Math.min(Math.max(EDGE, top), Math.max(EDGE, viewH - h - EDGE));
         pop.style.left = `${left}px`;
         pop.style.top = `${top}px`;
     }
@@ -456,14 +490,30 @@
         `;
         const name = () => (typeof editor !== 'undefined' && editor.getScreenName)
             ? editor.getScreenName(canvas.closest('.canvas-wrapper')) : 'Screen';
-        pop.querySelector('[data-none]').addEventListener('click', () => {
-            update(canvas, null, `${name()}: background removed`);
-            fill();
+        // Each choice: what it sets (from the saved background, not a preview) and the save note.
+        // Clicked it's applied; hovered with a mouse it's previewed
+        const choice = b => {
+            const cur = read(canvas);
+            if (b.hasAttribute('data-none')) return [null, 'background removed'];
+            if (b.dataset.color) return [{ color: b.dataset.color, tone: cur.tone }, 'background color'];
+            if (b.dataset.gradient) return [{ gradient: b.dataset.gradient, angle: cur.angle, tone: cur.tone }, 'background gradient'];
+            if (b.dataset.angle) return [{ ...cur, angle: +b.dataset.angle }, 'gradient direction'];
+            const t = b.dataset.tone;
+            return [{ ...cur, tone: t === 'auto' ? undefined : t }, 'background text color'];
+        };
+        pop.querySelectorAll('[data-none], [data-color], [data-gradient], [data-angle], [data-tone]').forEach(b => {
+            b.addEventListener('click', () => {
+                const [bg, why] = choice(b);
+                previewing = false;
+                update(canvas, bg, `${name()}: ${why}`);   // repaints the saved one
+                fill();
+            });
+            b.addEventListener('pointerenter', e => {
+                if (e.pointerType !== 'mouse' || b.disabled) return;
+                preview(clean(choice(b)[0]));
+            });
+            b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') endPreview(); });
         });
-        pop.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => {
-            update(canvas, { color: b.dataset.color, tone: read(canvas).tone }, `${name()}: background color`);
-            fill();
-        }));
         const pickColor = hex => update(canvas, { color: hex.toLowerCase(), tone: read(canvas).tone }, `${name()}: background color`);
         const input = pop.querySelector('input[type="color"]');
         if (input) {
@@ -475,22 +525,14 @@
             pickerOpen = !pickerOpen;
             fill();
             place();
+            // Grows in from the swatch, so it's clear the wheel was added to this popover
+            if (pickerOpen && pickerEl) {
+                pickerEl.classList.remove('bg-pop-picker-in');
+                void pickerEl.offsetWidth;   // restart the animation when reopened
+                pickerEl.classList.add('bg-pop-picker-in');
+            }
         });
         if (pickerOpen) mountPicker(canvas, bg, custom, pickColor);
-        pop.querySelectorAll('[data-gradient]').forEach(b => b.addEventListener('click', () => {
-            const cur = read(canvas);
-            update(canvas, { gradient: b.dataset.gradient, angle: cur.angle, tone: cur.tone }, `${name()}: background gradient`);
-            fill();
-        }));
-        pop.querySelectorAll('[data-angle]').forEach(b => b.addEventListener('click', () => {
-            update(canvas, { ...read(canvas), angle: +b.dataset.angle }, `${name()}: gradient direction`);
-            fill();
-        }));
-        pop.querySelectorAll('[data-tone]').forEach(b => b.addEventListener('click', () => {
-            const t = b.dataset.tone;
-            update(canvas, { ...read(canvas), tone: t === 'auto' ? undefined : t }, `${name()}: background text color`);
-            fill();
-        }));
         pop.querySelector('.sb-pop-all').addEventListener('click', e => {
             const json = canvas.getAttribute(ATTR) || null;
             const others = Array.from(document.querySelectorAll('#mockZone .canvas'))

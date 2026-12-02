@@ -37,25 +37,34 @@ window.Components.divider = (() => {
     const findRule = (root) =>
         root?.classList?.contains('hzRule') ? root : root?.querySelector?.('.hzRule');
 
-    // Toolbar markup (same classes/look as the original factory's).
-    const ensureControls = (rule) => {
-        let controls = rule.querySelector(':scope > .hzRuleControls');
-        if (controls) return controls;
-        controls = document.createElement('div');
+    // Toolbar (editor chrome, never saved): built fresh on every setup, a saved / cloned copy
+    // dropped first. Same classes / look as the original factory's.
+    const buildControls = (rule) => {
+        rule.querySelectorAll(':scope > .hzRuleControls').forEach(el => el.remove());
+        const controls = document.createElement('div');
         controls.className = 'hzRuleControls';
         const wrap = document.createElement('div');
         wrap.className = 'hzRule-controls-container';
         const btns = document.createElement('div');
         btns.className = 'hzRule-btns-container';
-        STYLE_BUTTONS.forEach(({ icon, title }) => {
-            const b = document.createElement('i');
-            b.className = `fas fa-${icon} hzRule-control-btn`;
+        btns.setAttribute('role', 'group');
+        btns.setAttribute('aria-label', 'Line style');
+        const current = rule.querySelector('.divider-line')?.style.borderStyle || 'solid';
+        STYLE_BUTTONS.forEach(({ icon, title, style }) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'hzRule-control-btn';
+            b.dataset.style = style;
             b.title = title;
+            b.setAttribute('aria-label', title);
+            b.setAttribute('aria-pressed', String(style === current));
+            b.innerHTML = `<i class="fas fa-${icon}" aria-hidden="true"></i>`;
             btns.appendChild(b);
         });
         const range = document.createElement('input');
         range.type = 'range';
-        range.title = 'thickness';
+        range.title = 'Thickness';
+        range.setAttribute('aria-label', 'Line thickness');
         range.className = 'hzRule-thickness-control';
         range.min = '1';
         range.max = '8';
@@ -92,29 +101,19 @@ window.Components.divider = (() => {
         setup(root) {
             const rule = findRule(root);
             if (!rule) return;
-            const controls = ensureControls(rule);
+            const controls = buildControls(rule);
             const range = controls.querySelector('input[type="range"]');
-
-            // Older saved dividers have the slider loose in the toolbar; give it its pill
-            if (range && !range.parentElement.classList.contains('hzRule-thickness-container')) {
-                const rangeWrap = document.createElement('div');
-                rangeWrap.className = 'hzRule-thickness-container';
-                range.replaceWith(rangeWrap);
-                rangeWrap.appendChild(range);
-            }
 
             // Reflect the current thickness in the range (input values aren't saved)
             const first = rule.querySelector('.divider-line');
             const width = first && parseInt(first.style.borderTopWidth, 10);
             if (range && width) range.value = String(width);
 
-            if (controls._dividerBound) return;
-            controls._dividerBound = true;
-
             controls.addEventListener('click', (e) => {
                 const btn = e.target.closest('.hzRule-control-btn');
                 if (!btn) return;
-                const def = STYLE_BUTTONS.find(s => s.title === btn.title) || STYLE_BUTTONS[0];
+                const def = STYLE_BUTTONS.find(s => s.style === btn.dataset.style) || STYLE_BUTTONS[0];
+                controls.querySelectorAll('.hzRule-control-btn').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
                 lines(rule).forEach(l => {
                     l.style.borderStyle = def.style;
                     l.style.borderWidth = `${range?.value || 2}px 0 0 0`;

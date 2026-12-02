@@ -225,6 +225,7 @@ window.Components = window.Components || {};
     };
 
     const bindActionIcon = (icon) => {
+        window.EDITOR_CHROME?.kbdClick(icon, 'Icon: Enter to change');
         if (icon._dtBound) return;
         icon._dtBound = true;
         icon.addEventListener('click', (e) => {
@@ -429,19 +430,9 @@ window.Components = window.Components || {};
         host.querySelectorAll(':scope > .dt-style-controls').forEach(el => el.remove());
         const n = TABLE_STYLES.length;
 
-        const controls = document.createElement('div');
-        controls.className = 'variant-controls dt-style-controls';
+        const { controls, prev: prevBtn, next: nextBtn, number } = EDITOR_CHROME.styleBar('dt-style-controls', 'table style');
         controls.title = 'Table style';
-        const prevBtn = document.createElement('button');
-        prevBtn.className = 'nav-control prev-nav';
-        prevBtn.innerHTML = '<i class="fas fa-circle-left"></i>';
-        const number = document.createElement('span');
-        number.className = 'variant-number';
         number.textContent = `${styleIndex(wrapper) + 1}/${n}`;
-        const nextBtn = document.createElement('button');
-        nextBtn.className = 'nav-control next-nav';
-        nextBtn.innerHTML = '<i class="fas fa-circle-right"></i>';
-        controls.append(prevBtn, number, nextBtn);
         controls.addEventListener('click', (e) => e.stopPropagation());
         prevBtn.addEventListener('click', () => applyStyle(wrapper, styleIndex(wrapper) - 1));
         nextBtn.addEventListener('click', () => applyStyle(wrapper, styleIndex(wrapper) + 1));
@@ -604,12 +595,14 @@ window.Components = window.Components || {};
                 buttonContainer.className = 'data-table-button-container';
 
                 const addColumnBtn = document.createElement('button');
+                addColumnBtn.type = 'button';
                 addColumnBtn.className = 'data-table-add-column-btn';
-                addColumnBtn.innerHTML = '<i class="fas fa-plus"></i><span>Column</span>';
+                addColumnBtn.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i><span>Column</span>';
 
                 const addRowBtn = document.createElement('button');
+                addRowBtn.type = 'button';
                 addRowBtn.className = 'data-table-add-row-btn';
-                addRowBtn.innerHTML = '<i class="fas fa-plus"></i><span>Row</span>';
+                addRowBtn.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i><span>Row</span>';
 
                 buttonContainer.appendChild(addRowBtn);
                 buttonContainer.appendChild(addColumnBtn);
@@ -665,6 +658,7 @@ window.Components = window.Components || {};
 
                 const typeSelector = document.createElement('select');
                 typeSelector.className = 'dt-col-type-selector';
+                typeSelector.setAttribute('aria-label', 'Column type');
                 Object.values(ColumnTypes).forEach(t => {
                     const option = document.createElement('option');
                     option.value = t;
@@ -673,15 +667,20 @@ window.Components = window.Components || {};
                 });
                 controls.appendChild(typeSelector);
 
-                const deleteDTCol = document.createElement('i');
-                deleteDTCol.className = 'fas fa-trash delete-dt-col-btn';
-                deleteDTCol.setAttribute('title', 'delete column');
+                const deleteDTCol = document.createElement('button');
+                deleteDTCol.type = 'button';
+                deleteDTCol.className = 'delete-dt-col-btn';
+                deleteDTCol.title = 'Delete column';
+                deleteDTCol.setAttribute('aria-label', 'Delete column');
+                deleteDTCol.innerHTML = '<i class="fas fa-trash" aria-hidden="true"></i>';
                 controls.appendChild(deleteDTCol);
                 return controls;
             };
 
+            // A <button>: ← → resize the column, Enter types its width (js/resize-keys.js)
             const buildResizer = () => {
-                const resizer = document.createElement('div');
+                const resizer = document.createElement('button');
+                resizer.type = 'button';
                 resizer.className = 'td-column-resizer';
                 return resizer;
             };
@@ -722,6 +721,11 @@ window.Components = window.Components || {};
                 });
                 // The grip's click mustn't reach the header (sorting / menus)
                 resizer.addEventListener('click', (e) => e.stopPropagation());
+                window.resizeKeys?.bind(resizer, {
+                    label: 'Column width', axis: 'x', min: MIN_COL_WIDTH, max: 1200,
+                    get: () => th.offsetWidth,
+                    set: (w) => { th.style.width = `${w}px`; }
+                });
                 // Double-click: back to the default width
                 resizer.addEventListener('dblclick', (e) => {
                     e.stopPropagation();
@@ -742,10 +746,10 @@ window.Components = window.Components || {};
                 }
                 controls.style.display = 'none';
                 let resizer = th.querySelector(':scope > .td-column-resizer');
-                if (!resizer) {
-                    resizer = buildResizer();
-                    th.appendChild(resizer);
-                }
+                // A copy (duplicate, or an older build's <div>) has no listeners: build it fresh
+                if (resizer) resizer.remove();
+                resizer = buildResizer();
+                th.appendChild(resizer);
 
                 const typeSelector = controls.querySelector('.dt-col-type-selector');
                 const deleteBtn = controls.querySelector('.delete-dt-col-btn');
@@ -830,9 +834,12 @@ window.Components = window.Components || {};
 
                 let deleteBtn = tr.querySelector(':scope > .row-controls');
                 if (!deleteBtn) {
-                    deleteBtn = document.createElement('i');
-                    deleteBtn.className = 'fas fa-trash row-controls';
-                    deleteBtn.setAttribute('title', 'delete row');
+                    deleteBtn = document.createElement('button');
+                    deleteBtn.type = 'button';
+                    deleteBtn.className = 'row-controls';
+                    deleteBtn.title = 'Delete row';
+                    deleteBtn.setAttribute('aria-label', 'Delete row');
+                    deleteBtn.innerHTML = '<i class="fas fa-trash" aria-hidden="true"></i>';
                     tr.appendChild(deleteBtn);
                 }
                 deleteBtn.style.display = 'none';

@@ -5,11 +5,12 @@
 //
 // Variant hooks setup() looks for (any variant may omit them):
 //   .notification-action-btn  — the action button (data-always-visible + display)
-//   .noti-visibility-toggle   — the eye toggle, positioned by its variant's root
+//   .noti-visibility-toggle   — the eye toggle: editor chrome, built by setup() as the last child
+//                               of the variant's root when it has an action button (never saved)
 window.Components = window.Components || {};
 
 window.Components.notificationBanner = (() => {
-    const EYE = '<div class="noti-visibility-toggle"><i class="fas fa-eye"></i></div>';
+    const ROOT = '.notification-banner, .noti-push, .noti-toast, .noti-card';
 
     const VARIANTS = [
         // 1 — Classic banner (matches what the JS factory used to build, so banners
@@ -24,7 +25,6 @@ window.Components.notificationBanner = (() => {
                 <div class="usa" contenteditable="true" style="font-size: 14px; color: #666;">Additional details can go here.</div>
                 <div class="notification-action-btn usa" contenteditable="true" data-always-visible="true" style="background-color: var(--color-primary);">Action</div>
             </div>
-            ${EYE}
         </div>`,
 
         // 2 — Push notification (lock-screen style)
@@ -49,7 +49,6 @@ window.Components.notificationBanner = (() => {
             </div>
             <div class="noti-title usa" contenteditable="true" style="flex-grow: 1;">Changes saved</div>
             <div class="notification-action-btn noti-toast-action usa" contenteditable="true" data-always-visible="true">Undo</div>
-            ${EYE}
         </div>`,
 
         // 4 — Card with actions
@@ -69,7 +68,6 @@ window.Components.notificationBanner = (() => {
                 <div class="noti-btn-secondary usa" contenteditable="true">Dismiss</div>
                 <div class="notification-action-btn usa" contenteditable="true" data-always-visible="true" style="background-color: var(--color-primary);">View</div>
             </div>
-            ${EYE}
         </div>`
     ];
 
@@ -156,29 +154,35 @@ window.Components.notificationBanner = (() => {
 
         setup(content) {
             if (!content) return;
-            const actionButton = content.querySelector('.notification-action-btn');
-            const toggleButton = content.querySelector('.noti-visibility-toggle');
+            const banner = content.matches?.(ROOT) ? content : content.querySelector(ROOT);
+            // Saved / cloned copies (and older saves' <div> eye) go: rebuilt fresh every time
+            content.querySelectorAll('.noti-visibility-toggle').forEach(el => el.remove());
+            const actionButton = banner?.querySelector('.notification-action-btn');
+            if (!actionButton) return;
 
-            if (actionButton && toggleButton) {
-                // Remove any existing listeners first
-                toggleButton.replaceWith(toggleButton.cloneNode(true));
-                const newToggleButton = content.querySelector('.noti-visibility-toggle');
+            const toggle = document.createElement('button');
+            toggle.type = 'button';
+            toggle.className = 'noti-visibility-toggle';
+            toggle.setAttribute('aria-label', 'Show the action button');
+            const render = () => {
+                const shown = actionButton.dataset.alwaysVisible !== 'false';
+                toggle.setAttribute('aria-pressed', String(shown));
+                toggle.title = shown ? 'Hide the action button' : 'Show the action button';
+                toggle.innerHTML = `<i class="fas fa-${shown ? 'eye' : 'eye-slash'}" aria-hidden="true"></i>`;
+            };
+            render();
+            banner.appendChild(toggle);
 
-                // Add fresh event listener
-                newToggleButton.addEventListener('click', () => {
-                    const isVisible = actionButton.dataset.alwaysVisible === 'true';
-                    actionButton.dataset.alwaysVisible = (!isVisible).toString();
-                    actionButton.style.display = !isVisible ? 'block' : 'none';
-                    newToggleButton.innerHTML = !isVisible ?
-                        '<i class="fas fa-eye"></i>' :
-                        '<i class="fas fa-eye-slash"></i>';
-
-                    // Mark the screen dirty right away: change detection ignores `display`
-                    // changes and debounces 3.5s, so a quick save could otherwise skip this screen.
-                    const canvasId = newToggleButton.closest('.canvas-wrapper')?.getAttribute('data-canvas-id');
-                    window.projectManager?.addCanvasToChanged(canvasId, 'Notification button visibility toggled');
-                });
-            }
+            toggle.addEventListener('click', () => {
+                const show = actionButton.dataset.alwaysVisible === 'false';
+                actionButton.dataset.alwaysVisible = String(show);
+                actionButton.style.display = show ? 'block' : 'none';
+                render();
+                // Mark the screen dirty right away: change detection ignores `display`
+                // changes and debounces 3.5s, so a quick save could otherwise skip this screen.
+                const canvasId = toggle.closest('.canvas-wrapper')?.getAttribute('data-canvas-id');
+                window.projectManager?.addCanvasToChanged(canvasId, 'Notification button visibility toggled');
+            });
         }
     };
 })();

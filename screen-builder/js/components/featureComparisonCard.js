@@ -17,15 +17,14 @@ const FC_CLASSIC = (() => {
     const headerCell = (text, i) =>
         `<div class="usa" contenteditable="true" style="font-weight: bold; color: #777; padding: 8px 0;${i > 0 ? ' text-align: center;' : ''}">${text}</div>`;
     const check = '<div class="comparison-card-value" style="text-align: center; cursor: pointer;"><i class="fas fa-check" style="color: green;"></i></div>';
-    const row = (name) => `<div class="comparison-card-row"><div style="display: flex; align-items: center; gap: 8px; width: 100%;"><span class="usa" contenteditable="true">${name}</span><button class="delete-fc-row"><i class="fas fa-trash"></i></button></div></div>${check}${check}`;
+    const row = (name) => `<div class="comparison-card-row"><div style="display: flex; align-items: center; gap: 8px; width: 100%;"><span class="usa" contenteditable="true">${name}</span></div></div>${check}${check}`;
     return `<div class="feature-comparison-card" style="border: .12rem solid var(--color-primary);">`
         + `<div contenteditable="true" class="comparison-card-header usa" style="background-color: var(--color-primary);">Feature Comparison</div>`
         + `<div class="comparison-card-content"><div class="comparison-card-grid" data-columns="3">`
         + ['Features', 'Basic', 'Pro'].map(headerCell).join('')
         + ['Feature 1', 'Feature 2', 'Feature 3'].map(row).join('')
         + `</div></div>`
-        + `<button class="comparison-add-row-btn"><i class="fas fa-plus"></i> Feature</button>`
-        + `</div>`;
+        + `</div>`;   // row / column × and the add buttons are chrome: setup() builds them
 })();
 
 const fcFeature = (text, on = true) =>
@@ -202,7 +201,6 @@ window.Components.featureComparisonCard = {
       : container.querySelector('.feature-comparison-card') || container;
     const header = card.querySelector('.comparison-card-header');
     const grid = card.querySelector('.comparison-card-grid');
-    const addRowBtnOld = card.querySelector('.comparison-add-row-btn');
 
     // Pricing variants have no grid; the single plan's billing tabs switch panels
     if (!grid) {
@@ -210,11 +208,18 @@ window.Components.featureComparisonCard = {
       return;
     }
 
-    // If the container doesn't have the necessary structure, stop
-    if (!grid || !addRowBtnOld) {
-      console.warn('Feature comparison card is missing required elements', { grid, addRowBtn: addRowBtnOld });
-      return;
-    }
+    // Editor chrome (row / column ×, the add buttons and their toolbar) is never saved: built
+    // fresh here every time, a saved / cloned copy dropped first so old saves get these buttons
+    card.querySelectorAll('.delete-fc-row, .delete-fc-col, .comparison-add-row-btn, .comparison-add-col-btn, .comparison-card-actions')
+      .forEach(el => el.remove());
+    const chromeButton = (cls, html, label) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = cls;
+      if (label) { b.setAttribute('aria-label', label); b.title = label; }
+      b.innerHTML = html;
+      return b;
+    };
 
     // ---- Column count -------------------------------------------------------
     const detectColumns = () => {
@@ -243,11 +248,22 @@ window.Components.featureComparisonCard = {
     const featureRowCount = () => Math.max(0, getRows().length - 1); // minus header row
 
     // ---- Cell factories -----------------------------------------------------
+    // ✓ / ✗ cells are design markup toggled by a click; for the keyboard each is a checkbox
+    // (session-only attributes, EDITOR_CHROME.kbdStop: never saved, not in Play)
+    const isChecked = (cell) => cell.querySelector('.fa-check') !== null;
+    const markValueCell = (cell) => {
+      window.EDITOR_CHROME?.kbdStop(cell, { role: 'checkbox', 'aria-checked': String(isChecked(cell)) });
+    };
+    const toggleCell = (cell) => {
+      cell.innerHTML = isChecked(cell) ? self.TIMES_HTML : self.CHECK_HTML;
+      if (cell.hasAttribute('role')) cell.setAttribute('aria-checked', String(isChecked(cell)));
+    };
     const makeValueCell = (checked) => {
       const cell = document.createElement('div');
       cell.className = 'comparison-card-value';
       cell.innerHTML = checked ? self.CHECK_HTML : self.TIMES_HTML;
       cell.style.cssText = 'text-align: center; cursor: pointer;';
+      markValueCell(cell);
       return cell;
     };
 
@@ -266,13 +282,13 @@ window.Components.featureComparisonCard = {
       const colLabel = cell.querySelector('.comparison-col-label');
       colLabel.setAttribute('contenteditable', 'true');
       colLabel.classList.add('usa');
-      if (!cell.querySelector('.delete-fc-col')) {
-        const del = document.createElement('button');
-        del.className = 'delete-fc-col';
-        del.title = 'Delete column';
-        del.innerHTML = '<i class="fas fa-times"></i>';
-        cell.appendChild(del);
-      }
+      cell.appendChild(chromeButton('delete-fc-col', '<i class="fas fa-times" aria-hidden="true"></i>', 'Delete column'));
+    };
+
+    // A feature row's name cell gets its delete button (inside the cell's flex wrapper)
+    const decorateRowName = (nameCell) => {
+      const into = nameCell.querySelector(':scope > div') || nameCell;
+      into.appendChild(chromeButton('delete-fc-row', '<i class="fas fa-trash" aria-hidden="true"></i>', 'Delete row'));
     };
 
     const makeColumnHeader = (text) => {
@@ -288,10 +304,6 @@ window.Components.featureComparisonCard = {
       const nameCell = document.createElement('div');
       nameCell.className = 'comparison-card-row';
 
-      const deleteFCRow = document.createElement('button');
-      deleteFCRow.innerHTML = '<i class="fas fa-trash"></i>';
-      deleteFCRow.className = 'delete-fc-row';
-
       const wrapper = document.createElement('div');
       wrapper.style.cssText = 'display: flex; align-items: center; gap: 8px; width: 100%;';
 
@@ -300,8 +312,8 @@ window.Components.featureComparisonCard = {
       textSpan.setAttribute('contenteditable', 'true'); textSpan.classList.add('usa');
 
       wrapper.appendChild(textSpan);
-      wrapper.appendChild(deleteFCRow);
       nameCell.appendChild(wrapper);
+      decorateRowName(nameCell);
 
       // New rows: every plan ✗ except the top tier (last column) ✓
       const cells = [nameCell];
@@ -362,37 +374,25 @@ window.Components.featureComparisonCard = {
       if (c === 0) { cell.setAttribute('contenteditable', 'true'); cell.classList.add('usa'); }
       else decorateColumnHeader(cell);
     });
-    // Mark value cells so delegation/styling can find them
-    getRows().slice(1).forEach(row => row.slice(1).forEach(cell => {
-      cell.classList.add('comparison-card-value');
-      cell.style.cursor = 'pointer';
-    }));
+    // Mark value cells so delegation/styling can find them; feature rows get their ×
+    getRows().slice(1).forEach(row => {
+      if (row[0]?.classList.contains('comparison-card-row')) decorateRowName(row[0]);
+      row.slice(1).forEach(cell => {
+        cell.classList.add('comparison-card-value');
+        cell.style.cursor = 'pointer';
+        markValueCell(cell);
+      });
+    });
 
-    // Hover visibility is CSS-driven; clear inline display saved by older versions
-    card.querySelectorAll('.delete-fc-row, .delete-fc-col').forEach(b => b.style.removeProperty('display'));
-
-    // Replace the add-row button to drop any stale listeners from clones
-    addRowBtn = addRowBtnOld.cloneNode(true);
-    addRowBtn.style.removeProperty('display');
-    addRowBtn.innerHTML = '<i class="fas fa-plus"></i> Feature'; // normalizes older saved labels
-    addRowBtnOld.replaceWith(addRowBtn);
-
-    // Add-column button (created for cards saved before columns were addable)
-    const addColBtnOld = card.querySelector('.comparison-add-col-btn');
-    if (addColBtnOld) addColBtnOld.remove();
-    addColBtn = document.createElement('button');
-    addColBtn.className = 'comparison-add-col-btn';
-    addColBtn.innerHTML = '<i class="fas fa-plus"></i> Column';
+    addRowBtn = chromeButton('comparison-add-row-btn', '<i class="fas fa-plus" aria-hidden="true"></i> Feature');
+    addColBtn = chromeButton('comparison-add-col-btn', '<i class="fas fa-plus" aria-hidden="true"></i> Column');
 
     // Both add buttons share a toolbar on the card's top edge, split left/right
     // (CSS) so the variant switcher fits between them, clear of every
     // row/column delete button regardless of the card's size.
-    let actions = card.querySelector(':scope > .comparison-card-actions');
-    if (!actions) {
-      actions = document.createElement('div');
-      actions.className = 'comparison-card-actions';
-      card.appendChild(actions);
-    }
+    const actions = document.createElement('div');
+    actions.className = 'comparison-card-actions';
+    card.appendChild(actions);
     actions.appendChild(addRowBtn);
     actions.appendChild(addColBtn);
 
@@ -429,11 +429,48 @@ window.Components.featureComparisonCard = {
         deleteColumn(col);
         return;
       }
-      if (row > 0 && col > 0) {
-        const isCheck = cell.querySelector('.fa-check') !== null;
-        cell.innerHTML = isCheck ? self.TIMES_HTML : self.CHECK_HTML;
-      }
+      if (row > 0 && col > 0) toggleCell(cell);
     };
+
+    // Keyboard: Enter / Space toggles the focused cell, arrows move between ✓ / ✗ cells. Its
+    // name ("Feature 1, Pro") is read from the row / column text on focus, so renames show.
+    const cellAt = (cell) => {
+      const index = Array.prototype.indexOf.call(grid.children, cell);
+      return { row: Math.floor(index / columns), col: index % columns };
+    };
+    grid.onkeydown = (e) => {
+      const cell = e.target;
+      if (cell.parentElement !== grid || !cell.classList.contains('comparison-card-value')) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const { row, col } = cellAt(cell);
+      let next = null;
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (!e.repeat) toggleCell(cell);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        const c = col + (e.key === 'ArrowLeft' ? -1 : 1);
+        if (c >= 1 && c < columns) next = getRows()[row]?.[c];
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+        next = getRows()[row + (e.key === 'ArrowUp' ? -1 : 1)]?.[col];
+        if (next && cellAt(next).row < 1) next = null;
+      } else return;
+      e.preventDefault();
+      e.stopPropagation();   // not the app's shortcuts (↑ ↓ step components, Enter edits text)
+      next?.focus();
+    };
+    // (browsers have no onfocusin property: a listener, the previous setup's one dropped first)
+    if (grid._fcFocusIn) grid.removeEventListener('focusin', grid._fcFocusIn);
+    grid._fcFocusIn = (e) => {
+      const cell = e.target;
+      if (cell.parentElement !== grid || !cell.hasAttribute('role')) return;
+      const { row, col } = cellAt(cell);
+      const rows = getRows();
+      const text = (el) => (el?.textContent || '').replace(/\s+/g, ' ').trim();
+      const label = [text(rows[row]?.[0]), text(rows[0]?.[col])].filter(Boolean).join(', ');
+      if (label && cell.getAttribute('aria-label') !== label) cell.setAttribute('aria-label', label);
+      // templates set icons straight after setup (Go Pro's ✗ cells): read the state again
+      if (cell.getAttribute('aria-checked') !== String(isChecked(cell))) cell.setAttribute('aria-checked', String(isChecked(cell)));
+    };
+    grid.addEventListener('focusin', grid._fcFocusIn);
 
     // Make the header editable if it exists
     if (header) {

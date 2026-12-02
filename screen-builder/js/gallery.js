@@ -64,15 +64,19 @@ window.initGalleryControls = function initGalleryControls({ defaultScale = 0.85,
     let savedColors = {};
     try { savedColors = JSON.parse(localStorage.getItem(COLOR_KEY)) || {}; } catch (e) { /* ignore bad data */ }
     applyColors(savedColors);
-    colorInputs.forEach(inp => inp.addEventListener('input', () => {
-        savedColors[inp.dataset.colorVar] = inp.value;
+    const setColor = (v, hex) => {
+        savedColors[v] = hex;
         localStorage.setItem(COLOR_KEY, JSON.stringify(savedColors));
         applyColors(savedColors);
-    }));
+    };
+    const colorPop = initColorPopover(colorInputs, setColor);
+    // No iro (CDN didn't load): the browser's own picker in each swatch
+    if (!colorPop) colorInputs.forEach(inp => inp.addEventListener('input', () => setColor(inp.dataset.colorVar, inp.value)));
     document.getElementById('gColorReset').addEventListener('click', () => {
         savedColors = {};
         localStorage.removeItem(COLOR_KEY);
         applyColors(savedColors);
+        colorPop?.sync();
     });
     dark.addEventListener('change', updateContrast);
 
@@ -142,3 +146,115 @@ window.initGalleryControls = function initGalleryControls({ defaultScale = 0.85,
         empty.style.display = shown ? 'none' : 'block';
     });
 };
+
+// Theme colors popover: one iro wheel with all three colors on it (primary / secondary / accent),
+// same settings as the builder's Theme tab picker (index.html #theme-color-picker). A header
+// swatch opens it with its color active; the strip under the wheel picks the active one, the hex
+// field types it. The swatches' <input type=color> stay as the fallback when iro didn't load
+// (returns null then). Returns { sync() } to redraw the wheel after the colors change elsewhere.
+function initColorPopover(colorInputs, setColor) {
+    if (typeof iro === 'undefined' || !iro.ColorPicker || !colorInputs.length) return null;
+    const inputs = [...colorInputs];
+    const NAMES = { '--color-primary': 'Primary', '--color-secondary': 'Secondary', '--color-accent': 'Accent' };
+    const HEX = /^#[0-9a-f]{6}$/i;
+    const hexOf = (inp) => inp.value.toLowerCase();
+
+    const pop = document.createElement('div');
+    pop.className = 'g-color-pop';
+    pop.id = 'gColorPop';
+    pop.hidden = true;
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', 'Theme colors');
+    pop.innerHTML = '<div class="g-color-wheel"></div><ul class="g-color-list"></ul>'
+        + '<label class="g-color-hex"><span></span><input type="text" maxlength="7" spellcheck="false" aria-label="Hex color"></label>';
+    document.body.appendChild(pop);
+    const list = pop.querySelector('.g-color-list');
+    const hexLabel = pop.querySelector('.g-color-hex span');
+    const hex = pop.querySelector('.g-color-hex input');
+
+    const picker = new iro.ColorPicker(pop.querySelector('.g-color-wheel'), {
+        width: 190,
+        colors: inputs.map(hexOf),
+        handleRadius: 7, borderWidth: 1, activeHandleRadius: 11,
+        borderColor: '#fff', wheelAngle: 90, sliderSize: 22,
+    });
+
+    list.innerHTML = inputs.map((inp, i) => `<li><button type="button" data-index="${i}" title="${NAMES[inp.dataset.colorVar] || ''} color">`
+        + `<span class="g-color-chip"></span><span class="g-color-code"></span></button></li>`).join('');
+    const redraw = () => {
+        const active = picker.color.index;
+        picker.colors.forEach((c, i) => {
+            const b = list.children[i]?.firstElementChild;
+            if (!b) return;
+            b.querySelector('.g-color-chip').style.background = c.hexString;
+            b.querySelector('.g-color-code').textContent = c.hexString;
+            b.classList.toggle('active', i === active);
+            b.setAttribute('aria-pressed', i === active ? 'true' : 'false');
+        });
+        hexLabel.textContent = NAMES[inputs[active].dataset.colorVar] || '';
+        if (document.activeElement !== hex) hex.value = picker.color.hexString;
+        inputs.forEach((inp, i) => inp.closest('.g-swatch').classList.toggle('g-swatch-active', !pop.hidden && i === active));
+    };
+    picker.on('input:change', c => { setColor(inputs[c.index].dataset.colorVar, c.hexString); redraw(); });
+    picker.on('color:setActive', redraw);
+    list.addEventListener('click', e => {
+        const b = e.target.closest('button[data-index]');
+        if (b) picker.setActiveColor(+b.dataset.index);
+    });
+    hex.addEventListener('change', () => {
+        let v = hex.value.trim();
+        if (!v.startsWith('#')) v = '#' + v;
+        if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(ch => ch + ch).join('');
+        if (!HEX.test(v)) { hex.value = picker.color.hexString; return; }
+        picker.color.hexString = v;
+        setColor(inputs[picker.color.index].dataset.colorVar, picker.color.hexString);
+        redraw();
+    });
+    hex.addEventListener('keydown', e => { if (e.key === 'Enter') hex.blur(); });
+
+    const sync = () => {
+        inputs.forEach((inp, i) => { if (picker.colors[i] && picker.colors[i].hexString !== hexOf(inp)) picker.colors[i].hexString = hexOf(inp); });
+        redraw();
+    };
+    const place = () => {
+        const r = inputs[0].closest('.g-colors').getBoundingClientRect();
+        const w = pop.offsetWidth;
+        pop.style.top = (r.bottom + 8) + 'px';
+        pop.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    };
+    const open = (index) => {
+        pop.hidden = false;
+        sync();
+        picker.setActiveColor(index);
+        place();
+        redraw();
+    };
+    const close = () => {
+        if (pop.hidden) return;
+        pop.hidden = true;
+        redraw();
+    };
+
+    inputs.forEach((inp, i) => {
+        const sw = inp.closest('.g-swatch');
+        // The swatch becomes a button: its native input is only the no-iro fallback
+        inp.disabled = true;
+        inp.tabIndex = -1;
+        sw.tabIndex = 0;
+        sw.setAttribute('role', 'button');
+        sw.setAttribute('aria-haspopup', 'dialog');
+        sw.classList.add('g-swatch-iro');
+        const toggle = (e) => {
+            e.preventDefault();
+            if (!pop.hidden && picker.color.index === i) close(); else open(i);
+        };
+        sw.addEventListener('click', toggle);
+        sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') toggle(e); });
+    });
+    document.addEventListener('pointerdown', e => {
+        if (!pop.hidden && !pop.contains(e.target) && !e.target.closest('.g-swatch')) close();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { close(); inputs[picker.color.index].closest('.g-swatch').focus(); } });
+    addEventListener('resize', () => { if (!pop.hidden) place(); });
+    return { sync };
+}

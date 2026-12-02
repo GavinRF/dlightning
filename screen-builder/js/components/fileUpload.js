@@ -51,12 +51,27 @@ window.Components.fileUpload = (() => {
         fileSize.style.cssText = 'font-size: 9px; color: #666;';
         content.appendChild(fileSize);
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'file-upload-preview-delete-btn';
-        deleteBtn.innerHTML = '×';
-
-        card.append(content, deleteBtn);
+        card.append(content, createDeleteBtn(file.name));
         return card;
+    }
+
+    // The card's × is editor chrome (EDITOR_CHROME.ALL): save, live sync and undo strip it,
+    // so setup() / play() put one back on every card that came back without it.
+    function createDeleteBtn(name) {
+        const deleteBtn = document.createElement('button');
+        deleteBtn.type = 'button';
+        deleteBtn.className = 'file-upload-preview-delete-btn';
+        deleteBtn.setAttribute('aria-label', `Remove ${name || 'file'}`);
+        deleteBtn.innerHTML = '×';
+        return deleteBtn;
+    }
+
+    function ensureDeleteBtns(container) {
+        container.querySelectorAll('.file-upload-preview-card').forEach(card => {
+            if (card.querySelector(':scope > .file-upload-preview-delete-btn')) return;
+            const name = card.querySelector('.file-upload-preview-filename')?.textContent.trim();
+            card.appendChild(createDeleteBtn(name));
+        });
     }
 
     function showPreviews(container, files) {
@@ -182,6 +197,7 @@ window.Components.fileUpload = (() => {
                 delete label.dataset.dragActive;
                 resetLabel(label);
             }
+            ensureDeleteBtns(container);
             bind(container);
             return container;
         },
@@ -190,7 +206,9 @@ window.Components.fileUpload = (() => {
         // or drop files, see their preview cards, remove them. Nothing is saved.
         play(root) {
             const container = findContainer(root);
-            if (container) bind(container);
+            if (!container) return;
+            ensureDeleteBtns(container); // the player's clone has its chrome stripped
+            bind(container);
         }
     };
 })();

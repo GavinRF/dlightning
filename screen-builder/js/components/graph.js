@@ -148,8 +148,8 @@ window.Components.graph = (() => {
             controls = document.createElement('div');
             controls.className = 'bar-graph-controls';
             controls.innerHTML =
-                '<button class="bar-graph-add-btn" data-graph-action="remove"><i class="fas fa-minus"></i></button>' +
-                '<button class="bar-graph-add-btn" data-graph-action="add"><i class="fas fa-plus"></i></button>';
+                '<button type="button" class="bar-graph-add-btn" data-graph-action="remove" aria-label="Remove a bar"><i class="fas fa-minus" aria-hidden="true"></i></button>' +
+                '<button type="button" class="bar-graph-add-btn" data-graph-action="add" aria-label="Add a bar"><i class="fas fa-plus" aria-hidden="true"></i></button>';
             wrapper.appendChild(controls);
         }
     }

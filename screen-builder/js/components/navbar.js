@@ -32,6 +32,7 @@ window.Components.navbar = {
 
         window.Components.navbar.setupPills(topNavbarContainer);
 
+        editor.ensureSpecialChrome(topNavbarContainer);
         editor.setupDeleteHandler(topNavbarContainer);
         // update text contrast
         window.TextContrastAdjuster.updateElementContrast(navbarElement);

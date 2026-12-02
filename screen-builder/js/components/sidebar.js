@@ -215,17 +215,7 @@ window.Components.sidebar = {
         container.querySelectorAll(':scope > .sidebar-style-controls').forEach(el => el.remove());
         const currentIndex = () => Math.max(0, STYLES.findIndex(s => s.id === this.styleOf(container)));
 
-        const controls = document.createElement('div');
-        controls.className = 'variant-controls sidebar-style-controls';
-        const prevBtn = document.createElement('button');
-        prevBtn.className = 'nav-control prev-nav';
-        prevBtn.innerHTML = '<i class="fas fa-circle-left"></i>';
-        const number = document.createElement('span');
-        number.className = 'variant-number';
-        const nextBtn = document.createElement('button');
-        nextBtn.className = 'nav-control next-nav';
-        nextBtn.innerHTML = '<i class="fas fa-circle-right"></i>';
-        controls.append(prevBtn, number, nextBtn);
+        const { controls, prev: prevBtn, next: nextBtn, number } = EDITOR_CHROME.styleBar('sidebar-style-controls', 'sidebar style');
 
         const render = () => {
             const i = currentIndex();
@@ -283,15 +273,18 @@ window.Components.sidebar = {
 
     itemDeleteButton() {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'nav-item-delete';
+        btn.setAttribute('aria-label', 'Remove this item');
         btn.textContent = '×';
         return btn;
     },
 
     addButton() {
-        const btn = document.createElement('div');
+        const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'sidebar-add-btn';
-        btn.innerHTML = '<i class="fas fa-plus"></i> Add Item';
+        btn.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i> Add Item';
         return btn;
     },
 
@@ -382,6 +375,7 @@ window.Components.sidebar = {
 
         // Delete (×): bound here, not only by the factory, so a sidebar rebuilt from saved html
         // (load, local draft, live sync, undo) can be deleted too. Idempotent.
+        editor.ensureSpecialChrome(container);
         editor.setupDeleteHandler(container);
 
         // Item grip + × and "Add item" (shown on hover by CSS)
@@ -392,9 +386,9 @@ window.Components.sidebar = {
         // Add Item + the Rail switch share a row under the items (.sidebar-add-row)
         let addRow = panel.querySelector(':scope > .sidebar-add-row');
         if (!addRow) { addRow = document.createElement('div'); addRow.className = 'sidebar-add-row'; nav.after(addRow); }
-        let addBtn = panel.querySelector('.sidebar-add-btn');
-        if (!addBtn) addBtn = this.addButton();
-        addBtn.style.display = '';   // older builds toggled it inline on hover (and saved that)
+        // A saved / cloned copy (older builds saved a <div>, displayed inline) goes: built fresh
+        panel.querySelectorAll('.sidebar-add-btn').forEach(el => el.remove());
+        const addBtn = this.addButton();
         let railOpt = addRow.querySelector('.sidebar-rail-opt') || this.railOption();
         addRow.append(addBtn, railOpt);
         if (!railOpt._sbBound) {
@@ -428,11 +422,17 @@ window.Components.sidebar = {
                 }
             });
         }
+        // Keyboard stops on the item icons (Enter / Space click them into the listener above)
+        const iconStops = () => nav.querySelectorAll('.sidebar-nav-item > i')
+            .forEach(i => window.EDITOR_CHROME?.kbdClick(i, 'Item icon: Enter to change'));
+        iconStops();
         if (!addBtn._sbBound) {
             addBtn._sbBound = true;
             addBtn.addEventListener('click', () => {
                 const row = this.createNavItem();
                 nav.appendChild(row);
+                row.querySelectorAll('.sidebar-nav-item > i')
+                    .forEach(i => window.EDITOR_CHROME?.kbdClick(i, 'Item icon: Enter to change'));
                 row.querySelector('.sidebar-nav-item > span')?.focus();
             });
         }

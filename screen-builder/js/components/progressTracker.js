@@ -6,8 +6,9 @@ window.Components = window.Components || {};
 
 // Layouts: horizontal (default) / vertical, as `data-tracker-layout` on
 // .progress-tracker-container, read by CSS — the steps (count, labels, selection) are
-// untouched. Toggled from a button in the hover toolbar. It's a <span>, not a <button>:
-// the −/+ buttons are found by their .pt-remove-step / .pt-add-step icons.
+// untouched. Toggled from a button in the hover toolbar (layout, −, +): editor chrome, never
+// saved, rebuilt by ptBuildControls on every setup. Templates find − / + by their
+// .pt-remove-step / .pt-add-step icons.
 const PT_LAYOUTS = {
     horizontal: { icon: 'fa-grip-lines-vertical', title: 'Switch to vertical layout' },
     vertical: { icon: 'fa-grip-lines', title: 'Switch to horizontal layout' }
@@ -21,29 +22,37 @@ function ptTracker(root) {
 
 function ptRenderLayoutBtn(tracker, btn) {
     const layout = tracker.dataset.trackerLayout === 'vertical' ? 'vertical' : 'horizontal';
-    btn.innerHTML = `<i class="fas ${PT_LAYOUTS[layout].icon}"></i>`;
+    btn.innerHTML = `<i class="fas ${PT_LAYOUTS[layout].icon}" aria-hidden="true"></i>`;
     btn.title = PT_LAYOUTS[layout].title;
+    btn.setAttribute('aria-label', PT_LAYOUTS[layout].title);
 }
 
-function ptEnsureLayoutToggle(root) {
+// The toolbar, fresh (a saved / cloned copy is dropped first). setup() binds − / +.
+function ptBuildControls(root) {
     const tracker = ptTracker(root);
-    const controls = tracker?.querySelector('.progress-tracker-controls');
-    if (!controls) return;
-    let btn = controls.querySelector('.pt-layout-btn');
-    if (!btn) {
-        btn = document.createElement('span');
-        btn.className = 'pt-count-btn pt-layout-btn non-editable';
-        btn.setAttribute('role', 'button');
-        controls.prepend(btn);
-    }
-    ptRenderLayoutBtn(tracker, btn);
-    if (btn._ptBound) return;
-    btn._ptBound = true;
-    btn.addEventListener('click', (e) => {
+    if (!tracker) return;
+    tracker.querySelectorAll('.progress-tracker-controls').forEach(el => el.remove());
+    const controls = document.createElement('div');
+    controls.className = 'progress-tracker-controls';
+    const button = (cls, html, label) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = cls;
+        if (label) b.setAttribute('aria-label', label);
+        b.innerHTML = html;
+        return b;
+    };
+    const layoutBtn = button('pt-count-btn pt-layout-btn non-editable', '');
+    ptRenderLayoutBtn(tracker, layoutBtn);
+    layoutBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         window.Components.progressTracker.setLayout(tracker,
             tracker.dataset.trackerLayout === 'vertical' ? 'horizontal' : 'vertical');
     });
+    controls.append(layoutBtn,
+        button('pt-count-btn', '<i class="fas fa-minus pt-remove-step" aria-hidden="true"></i>', 'Remove the last step'),
+        button('pt-count-btn', '<i class="fas fa-plus pt-add-step" aria-hidden="true"></i>', 'Add a step'));
+    tracker.appendChild(controls);
 }
 
 window.Components.progressTracker = {
@@ -90,7 +99,7 @@ window.Components.progressTracker = {
 
     setup(container) {
     if (!container) return;
-    ptEnsureLayoutToggle(container);
+    ptBuildControls(container);
 
     // First, clean up any existing color swatches to prevent duplicates
     const existingSwatches = container.querySelectorAll('.color-swatch-container');
@@ -276,14 +285,7 @@ window.Components.progressTracker = {
         const removeButton = controls.querySelector('.pt-remove-step')?.closest('button');
 
         if (addButton) {
-            // Remove existing listener by cloning
-            const newAddButton = addButton.cloneNode(true);
-            if (addButton.parentNode) {
-                addButton.parentNode.replaceChild(newAddButton, addButton);
-            }
-            
-            // Add new listener
-            newAddButton.onclick = () => {
+            addButton.onclick = () => {
                 const steps = stepsContainer.querySelectorAll('[data-step]');
                 if (steps.length < 7) {
                     const newStep = createStep(steps.length);
@@ -294,14 +296,7 @@ window.Components.progressTracker = {
         }
 
         if (removeButton) {
-            // Remove existing listener by cloning
-            const newRemoveButton = removeButton.cloneNode(true);
-            if (removeButton.parentNode) {
-                removeButton.parentNode.replaceChild(newRemoveButton, removeButton);
-            }
-            
-            // Add new listener
-            newRemoveButton.onclick = () => {
+            removeButton.onclick = () => {
                 const steps = stepsContainer.querySelectorAll('[data-step]');
                 if (steps.length > 1) {
                     const lastStep = steps[steps.length - 1];
@@ -335,6 +330,8 @@ window.Components.progressTracker = {
             setSelectedStep(stepContainer);
         });
     });
+
+    updateButtonStates();   // − dimmed at one step, + at the most
 
     // If no step is found to be selected, select the first one
     // if (!selectedStep && steps.length > 0) {

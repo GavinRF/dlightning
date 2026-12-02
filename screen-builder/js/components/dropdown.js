@@ -25,50 +25,77 @@ window.Components.dropdown = {
         });
     },
 
+    // Editing controls (each option's ×, "Add option") are chrome: never saved, rebuilt here on
+    // every setup — a saved / cloned copy is dropped first, so old saves get the current buttons.
     setup(container) {
         const header = container.querySelector('.dropdown-header');
         const selectedText = container.querySelector('.selected-text');
         const chevron = container.querySelector('.fa-chevron-down, .fa-chevron-up');
         const optionsContainer = container.querySelector('.options-container');
-        const addOptionWrapper = container.querySelector('.add-option-wrapper');
-        const addButton = addOptionWrapper.querySelector('.add-button');
+        if (!header || !optionsContainer) return;
 
-        header.addEventListener('click', () => {
-            optionsContainer.classList.toggle('active');
-            chevron.classList.toggle('fa-chevron-up');
-            chevron.classList.toggle('fa-chevron-down');
-        });
+        // The header opens the list: a button for the keyboard and screen readers too (design
+        // markup, so it's saved and works for testers in Play)
+        const setOpen = (open) => {
+            optionsContainer.classList.toggle('active', open);
+            chevron?.classList.toggle('fa-chevron-up', open);
+            chevron?.classList.toggle('fa-chevron-down', !open);
+            header.setAttribute('aria-expanded', String(open));
+        };
+        if (!header.hasAttribute('role')) header.setAttribute('role', 'button');
+        if (!header.hasAttribute('tabindex')) header.setAttribute('tabindex', '0');
+        if (header.getAttribute('aria-expanded') !== String(optionsContainer.classList.contains('active'))) {
+            header.setAttribute('aria-expanded', String(optionsContainer.classList.contains('active')));
+        }
+        if (!header._dropdownBound) {
+            header._dropdownBound = true;
+            header.addEventListener('click', () => setOpen(!optionsContainer.classList.contains('active')));
+            header.addEventListener('keydown', (e) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault();
+                setOpen(!optionsContainer.classList.contains('active'));
+            });
+            optionsContainer.addEventListener('click', (e) => {
+                const option = e.target.closest('.option');
+                if (option && selectedText) selectedText.textContent = option.textContent;
+            });
+        }
+
+        optionsContainer.querySelectorAll('.delete-button, .add-option-wrapper').forEach(el => el.remove());
+        const addDelete = (optionWrapper) => {
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'delete-button';
+            del.setAttribute('aria-label', 'Delete option');
+            del.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+            del.addEventListener('click', (e) => {
+                e.stopPropagation();
+                optionWrapper.remove();
+            });
+            optionWrapper.appendChild(del);
+        };
+        optionsContainer.querySelectorAll(':scope > .option-wrapper').forEach(addDelete);
+
+        const addOptionWrapper = document.createElement('div');
+        addOptionWrapper.className = 'add-option-wrapper';
+        const addButton = document.createElement('button');
+        addButton.type = 'button';
+        addButton.className = 'add-button';
+        addButton.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i> Add Option';
+        addOptionWrapper.appendChild(addButton);
+        optionsContainer.appendChild(addOptionWrapper);
 
         addButton.addEventListener('click', () => {
             const optionWrapper = document.createElement('div');
             optionWrapper.className = 'option-wrapper';
-
             const option = document.createElement('div');
-            option.className = 'option';
-            option.setAttribute('contenteditable', 'true'); option.classList.add('usa');
+            option.className = 'option usa';
+            option.setAttribute('contenteditable', 'true');
             option.textContent = 'New Option';
-
-            const deleteButton = document.createElement('button');
-            deleteButton.className = 'delete-button';
-            deleteButton.innerHTML = '<i class="fas fa-times"></i>';
-
             optionWrapper.appendChild(option);
-            optionWrapper.appendChild(deleteButton);
-
+            addDelete(optionWrapper);
             optionsContainer.insertBefore(optionWrapper, addOptionWrapper);
             option.focus();
-
-            deleteButton.addEventListener('click', (e) => {
-                e.stopPropagation();
-                optionWrapper.remove();
-            });
-        });
-
-        optionsContainer.addEventListener('click', (e) => {
-            const option = e.target.closest('.option');
-            if (option) {
-                selectedText.textContent = option.textContent;
-            }
         });
     }
 };

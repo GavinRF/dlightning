@@ -72,19 +72,9 @@ function accordionSetupStyleControls(container, retried = false) {
     const n = ACCORDION_STYLES.length;
     const current = () => Math.max(0, ACCORDION_STYLES.findIndex(s => s.id === (container.dataset.accordionStyle || 'classic')));
 
-    const controls = document.createElement('div');
-    controls.className = 'variant-controls acc-style-controls';
+    const { controls, prev: prevBtn, next: nextBtn, number } = EDITOR_CHROME.styleBar('acc-style-controls', 'accordion style');
     controls.title = 'Accordion style';
-    const prevBtn = document.createElement('button');
-    prevBtn.className = 'nav-control prev-nav';
-    prevBtn.innerHTML = '<i class="fas fa-circle-left"></i>';
-    const number = document.createElement('span');
-    number.className = 'variant-number';
     number.textContent = `${current() + 1}/${n}`;
-    const nextBtn = document.createElement('button');
-    nextBtn.className = 'nav-control next-nav';
-    nextBtn.innerHTML = '<i class="fas fa-circle-right"></i>';
-    controls.append(prevBtn, number, nextBtn);
     controls.addEventListener('click', (e) => e.stopPropagation());
     prevBtn.addEventListener('click', () => accordionApplyStyle(container, current() - 1));
     nextBtn.addEventListener('click', () => accordionApplyStyle(container, current() + 1));
@@ -161,6 +151,15 @@ window.Components.accordion = {
       }
     });
   
+    // The placeholder is chrome (never saved): an empty accordion gets it back on load too.
+    // Before the observer starts, which would answer it by writing a padding (saved)
+    // Appended, not innerHTML: the content's own whitespace stays, so the stripped save and a save
+    // that kept the placeholder load to the same html
+    if (!content.querySelector(':scope > .component-container, :scope > .placeholder')) {
+      const t = document.createElement('template');
+      t.innerHTML = placeholderHTML.trim();
+      content.appendChild(t.content.firstElementChild);
+    }
     observer.observe(content, {
       childList: true,
       subtree: true,

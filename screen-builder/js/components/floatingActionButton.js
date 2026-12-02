@@ -12,6 +12,7 @@ window.Components.floatingActionButton = {
 
         // Delete (×): bound here too, so a FAB rebuilt from saved html (load, local draft, live
         // sync, undo) can be deleted, not just a freshly inserted one. Idempotent.
+        editor.ensureSpecialChrome(fabContainer);
         editor.setupDeleteHandler(fabContainer);
 
 
