@@ -9,7 +9,7 @@
     "logs": "firebase functions:log"
   },
   "engines": {
-    "node": "20"
+    "node": "22"
   },
   "main": "index.js",
   "dependencies": {
@@ -18,7 +18,8 @@
   },
   "overrides": {
     "protobufjs": "^7.5.9",
-    "@grpc/grpc-js": "^1.14.4"
+    "@grpc/grpc-js": "^1.14.4",
+    "uuid": "^11.1.1"
   },
   "private": true
 }
