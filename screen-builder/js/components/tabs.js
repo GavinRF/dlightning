@@ -8,7 +8,8 @@
 // tab survives the switch. The style arrows are a regular variant bar (.variant-controls
 // .tabs-style-controls, top center, rebuilt by setup, never saved). The − / + toolbar
 // (.tabs-controls) sits on the left, the end-of-tab-content toggle (.tabs-end-controls,
-// rebuilt by setup, never saved) on the right.
+// rebuilt by setup, never saved) on the right. Both rebuilt by setup, never saved (a saved /
+// cloned copy is dropped first, so old saves get the current buttons).
 //
 // Selected-tab color:
 //   inline styles (Classic / Segmented / Pills): the selected tab gets an inline
@@ -209,12 +210,15 @@ window.Components.tabs = (() => {
             const container = governingTabs(comp);
             joinTab(comp, container, container && selectedTab(container));
         }
+        describeScope(e);
     }, true);
 
-    document.addEventListener('pointerover', (e) => {
+    // Its tooltip / state, read when it's pointed at or focused from the keyboard
+    const describeScope = (e) => {
         const btn = e.target.closest?.('.tab-scope-btn');
         if (!btn) return;
         const comp = btn.closest('.component-container');
+        btn.setAttribute('aria-pressed', String(!comp?.hasAttribute(PANEL)));
         if (comp?.hasAttribute(PANEL)) {
             const [g, t] = comp.getAttribute(PANEL).split(':');
             const tab = document.querySelector(`.tabs-container[data-tabs-group="${CSS.escape(g)}"] .ui-tab[data-tab-id="${CSS.escape(t || '')}"]`);
@@ -222,7 +226,9 @@ window.Components.tabs = (() => {
         } else {
             btn.title = 'Shown on all tabs — click to keep it on the selected tab only';
         }
-    });
+    };
+    document.addEventListener('pointerover', describeScope);
+    document.addEventListener('focusin', describeScope);
 
     const rebuildSwatches = (container) => {
         container.querySelectorAll('.color-swatch-container').forEach(el => el.remove());
@@ -304,22 +310,12 @@ window.Components.tabs = (() => {
             return;
         }
         host.querySelectorAll(':scope > .tabs-style-controls').forEach(el => el.remove());
-        const bar = document.createElement('div');
-        bar.className = 'variant-controls tabs-style-controls';
-        const prev = document.createElement('button');
-        prev.className = 'nav-control prev-nav';
+        const { controls: bar, prev, next, number } = EDITOR_CHROME.styleBar('tabs-style-controls', 'tab style');
         prev.title = 'Previous tab style';
-        prev.innerHTML = '<i class="fas fa-circle-left"></i>';
-        const number = document.createElement('span');
-        number.className = 'variant-number';
         const index = styleIndex(container);
         number.textContent = `${index + 1}/${STYLES.length}`;
         number.title = STYLES[index].label;
-        const next = document.createElement('button');
-        next.className = 'nav-control next-nav';
         next.title = 'Next tab style';
-        next.innerHTML = '<i class="fas fa-circle-right"></i>';
-        bar.append(prev, number, next);
         bar.addEventListener('click', (e) => e.stopPropagation());
         prev.addEventListener('click', () => applyStyle(container, styleIndex(container) - 1));
         next.addEventListener('click', () => applyStyle(container, styleIndex(container) + 1));
@@ -591,80 +587,81 @@ window.Components.tabs = (() => {
             const container = findContainer(root);
             if (!container) return;
             const tabs = container.querySelector('.tabs-wrapper');
-            const controls = container.querySelector('.tabs-controls');
-            const addButton = controls?.querySelector('.tabs-add-btn');
-            const removeButton = controls?.querySelector('.tabs-remove-btn');
-            if (!tabs || !controls || !addButton || !removeButton) return;
+            if (!tabs) return;
 
-            // Older saves carry the style arrows inside the − / + toolbar
-            controls.querySelectorAll('.tabs-style-prev, .tabs-style-label, .tabs-style-next')
-                .forEach(el => el.remove());
             setupStyleControls(container);
             ensureIds(container);
-            // Older saves carry the end toggle inside the − / + toolbar
-            controls.querySelectorAll('.tabs-end-btn').forEach(el => el.remove());
-            let endControls = container.querySelector(':scope > .tabs-end-controls');
-            if (!endControls) {
-                endControls = document.createElement('div');
-                endControls.className = 'tabs-end-controls';
-                const endBtn = document.createElement('button');
-                endBtn.className = 'tabs-end-btn non-editable';
-                endBtn.title = 'End of tab content: things below the line show on every tab';
-                endBtn.innerHTML = '<i class="fas fa-grip-lines"></i>';
-                endControls.appendChild(endBtn);
-                container.appendChild(endControls);
-            }
-            if (!endControls._tabsBound) {
-                endControls._tabsBound = true;
-                endControls.addEventListener('click', (e) => {
-                    if (!e.target.closest('.tabs-end-btn')) return;
-                    const end = findEnd(container);
-                    if (end) {
-                        end.remove();
-                        markChanged(container, 'Tab content end removed');
-                    } else {
-                        addEnd(container);
-                    }
-                });
-            }
+
+            // − / + toolbar (left) and end-of-tab-content toggle (right): chrome, built fresh
+            container.querySelectorAll(':scope > :is(.tabs-controls, .tabs-end-controls)').forEach(el => el.remove());
+            const button = (cls, html, label, title = label) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.className = cls;
+                b.setAttribute('aria-label', label);
+                b.title = title;
+                b.innerHTML = html;
+                return b;
+            };
+            const controls = document.createElement('div');
+            controls.className = 'tabs-controls';
+            controls.setAttribute('role', 'group');
+            controls.setAttribute('aria-label', 'Tabs');
+            controls.append(button('tabs-remove-btn', '-', 'Remove the last tab'), button('tabs-add-btn', '+', 'Add a tab'));
+            container.appendChild(controls);
+            const endControls = document.createElement('div');
+            endControls.className = 'tabs-end-controls';
+            endControls.appendChild(button('tabs-end-btn non-editable', '<i class="fas fa-grip-lines" aria-hidden="true"></i>',
+                'End of tab content', 'End of tab content: things below the line show on every tab'));
+            container.appendChild(endControls);
+            endControls.addEventListener('click', (e) => {
+                if (!e.target.closest('.tabs-end-btn')) return;
+                const end = findEnd(container);
+                if (end) {
+                    end.remove();
+                    markChanged(container, 'Tab content end removed');
+                } else {
+                    addEnd(container);
+                }
+            });
 
             if (!tabs._tabsBound) {
                 tabs._tabsBound = true;
-                tabs.addEventListener('click', (e) => {
+                // A click, or keyboard focus arriving in a tab's text, selects that tab
+                const pick = (e) => {
                     const tab = e.target.closest('.ui-tab');
-                    if (tab && tabs.contains(tab)) {
+                    if (tab && tabs.contains(tab) && !tab.classList.contains('selected')) {
                         selectTab(container, tab);
                         dropHiddenSelection();
                     }
-                });
+                };
+                tabs.addEventListener('click', pick);
+                tabs.addEventListener('focusin', pick);
             }
 
-            if (!controls._tabsBound) {
-                controls._tabsBound = true;
-                controls.addEventListener('click', (e) => {
-                    const btn = e.target.closest('button');
-                    if (!btn) return;
-                    if (btn.classList.contains('tabs-add-btn')) {
-                        if (tabs.children.length < 5) {
-                            const newTab = createTab(tabs.children.length + 1);
-                            tabs.appendChild(newTab);
-                            ensureIds(container);
-                            selectTab(container, newTab);
-                            dropHiddenSelection();
-                        }
-                    } else if (btn.classList.contains('tabs-remove-btn')) {
-                        if (tabs.children.length > 1) {
-                            const removed = tabs.lastElementChild;
-                            tabs.removeChild(removed);
-                            releaseTab(container, removed.dataset.tabId);
-                            if (!tabs.querySelector('.ui-tab.selected')) {
-                                selectTab(container, tabs.lastElementChild);
-                            }
-                            scheduleRules();
-                        }
+            controls.addEventListener('click', (e) => {
+                const btn = e.target.closest('button');
+                if (!btn) return;
+                if (btn.classList.contains('tabs-add-btn')) {
+                    if (tabs.children.length < 5) {
+                        const newTab = createTab(tabs.children.length + 1);
+                        tabs.appendChild(newTab);
+                        ensureIds(container);
+                        selectTab(container, newTab);
+                        dropHiddenSelection();
                     }
-                });
-            }
+                } else if (btn.classList.contains('tabs-remove-btn')) {
+                    if (tabs.children.length > 1) {
+                        const removed = tabs.lastElementChild;
+                        tabs.removeChild(removed);
+                        releaseTab(container, removed.dataset.tabId);
+                        if (!tabs.querySelector('.ui-tab.selected')) {
+                            selectTab(container, tabs.lastElementChild);
+                        }
+                        scheduleRules();
+                    }
+                }
+            });
 
             // Restyle the current selection (also rebuilds swatches)
             const selected = tabs.querySelector('.ui-tab.selected');

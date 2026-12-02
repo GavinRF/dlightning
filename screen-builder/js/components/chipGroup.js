@@ -61,17 +61,22 @@ window.Components.chipGroup = {
     setup(container) {
         if (!container) return;
 
-        // Get container and button
         const chipContainer = container.querySelector('.chip-group-container');
-        const addButton = container.querySelector('.add-chip-btn');
-        if (!chipContainer || !addButton) return;
+        if (!chipContainer) return;
 
-        // Clean up existing event listeners
-        addButton.replaceWith(addButton.cloneNode(true));
-        const freshAddButton = container.querySelector('.add-chip-btn');
+        // Editor chrome — "add pill", the lock, each pill's × — is never saved: rebuilt here on
+        // every setup (a saved / cloned copy is dropped first, so old saves get these buttons)
+        container.querySelectorAll('.add-chip-btn, .chip-lock-btn, .remove-chip').forEach(b => b.remove());
+        const freshAddButton = document.createElement('button');
+        freshAddButton.type = 'button';
+        freshAddButton.className = 'add-chip-btn';
+        freshAddButton.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i>&nbsp; add pill';
+        // Into the group's wrapper (setup gets the wrapper, or on load the content around it):
+        // the hover CSS shows it from .chip-group-wrapper
+        const wrapper = chipContainer.closest('.chip-group-wrapper') || container;
+        wrapper.insertBefore(freshAddButton, wrapper.firstChild);
 
-        // Lock toggle (editor chrome, rebuilt here: never saved), right after "add pill"
-        container.querySelectorAll('.chip-lock-btn').forEach(b => b.remove());
+        // Lock toggle, right after "add pill"
         const lockButton = document.createElement('button');
         lockButton.type = 'button';
         lockButton.className = 'chip-lock-btn';
@@ -107,7 +112,12 @@ window.Components.chipGroup = {
             chip.replaceWith(freshChip);
 
             const chipText = freshChip.querySelector('span');
-            const closeButton = freshChip.querySelector('.remove-chip');
+            const closeButton = document.createElement('button');
+            closeButton.type = 'button';
+            closeButton.className = 'remove-chip';
+            closeButton.setAttribute('aria-label', 'Remove pill');
+            closeButton.innerHTML = '<i class="fas fa-times" aria-hidden="true"></i>';
+            freshChip.appendChild(closeButton);
 
             // Make text editable
             if (chipText) {
@@ -117,25 +127,22 @@ window.Components.chipGroup = {
 
             // Selection handler
             freshChip.addEventListener('click', (e) => {
-                if (e.target !== closeButton && e.target !== chipText) chipToggle(freshChip, chipContainer);
+                if (!closeButton.contains(e.target) && e.target !== chipText) chipToggle(freshChip, chipContainer);
             });
 
             // Remove chip handler
-            if (closeButton) {
-                closeButton.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    freshChip.remove();
-                });
-            }
+            closeButton.addEventListener('click', (e) => {
+                e.stopPropagation();
+                freshChip.remove();
+            });
 
             freshChip.setAttribute('tabindex', '0');
 
+            // Enter / Space on the pill itself (not while typing in its text) selects it
             freshChip.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') {
-                    // Toggle selection on Enter or Space
-                    freshChip.click();
-                    e.preventDefault();
-                }
+                if (e.target !== freshChip || (e.key !== 'Enter' && e.key !== ' ')) return;
+                e.preventDefault();
+                chipToggle(freshChip, chipContainer);
             });
         };
 
@@ -170,11 +177,7 @@ window.Components.chipGroup = {
                 chipText.setAttribute('contentEditable', 'true');
                 chip.setAttribute('data-selected', 'false');
 
-                const closeButton = document.createElement('i');
-                closeButton.className = 'fas fa-times remove-chip';
-
                 chip.appendChild(chipText);
-                chip.appendChild(closeButton);
                 chipContainer.appendChild(chip);
 
                 // Setup the new chip

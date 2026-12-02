@@ -1658,17 +1658,25 @@ case 'blankCard':
                     <span class="non-editable">Click to add image</span>
                 </div>
             </div>`,
-            // TRIPLE IMAGE
+            // BEFORE / AFTER: two images on top of each other, a handle drags the split
+            // between them (editor: the handle only, so clicks still pick images; Play: drag
+            // anywhere — js/components/image.js). The split is the root's inline --split.
+            // Replaced the Triple image (three-up row = the gallery's Grid); saved triples
+            // keep their markup and CSS.
             /*html*/
-            `<div class="ui-image-triple resizeable">
-                <div class="card-image ui-image-triple-item">
-                    <i class="fa-solid fa-image image-ph non-editable"></i>
-                </div>
-                <div class="card-image ui-image-triple-item">
-                    <i class="fa-solid fa-image image-ph non-editable"></i>
-                </div>
-                <div class="card-image ui-image-triple-item">
-                    <i class="fa-solid fa-image image-ph non-editable"></i>
+            `<div class="fw">
+                <div class="ui-image-compare resizeable" style="--split: 50%;">
+                    <div class="card-image ui-image-compare-before">
+                        <i class="fa-solid fa-image image-ph non-editable"></i>
+                        <span class="non-editable">Before image</span>
+                    </div>
+                    <div class="card-image ui-image-compare-after">
+                        <i class="fa-solid fa-image image-ph non-editable"></i>
+                        <span class="non-editable">After image</span>
+                    </div>
+                    <div class="ui-image-compare-tag ui-image-compare-tag-before"><span contenteditable="true" class="usa">Before</span></div>
+                    <div class="ui-image-compare-tag ui-image-compare-tag-after"><span contenteditable="true" class="usa">After</span></div>
+                    <div class="ui-image-compare-handle non-editable"><i class="fas fa-arrows-left-right non-editable"></i></div>
                 </div>
             </div>`,
             // TEXT ON IMAGE OVERLAY
@@ -1687,17 +1695,6 @@ case 'blankCard':
                 </div>
             </div>`,
 
-            // POLAROID STYLE
-            // /*html*/
-            // `<div class="fw">
-            //     <div class="polaroid">
-            //         <div class="card-image polaroid-inner">
-            //             <i class="fa-solid fa-image image-ph non-editable"></i>
-            //         </div>
-            //         <div class="polaroid-caption" contenteditable="true">Add a caption</div>
-            //     </div>
-            // </div>`,
-
             // CIRCLE CROP
             /*html*/
             `<div class="ui-image-circle-con resizeable hero" data-aspect-ratio="1">
@@ -1707,24 +1704,6 @@ case 'blankCard':
                     </div>
                 </div>
             </div>`,
-
-            // IMAGE COMPARISON SLIDER
-            // /*html*/
-            // `<div class="fw">
-            //     <div class="ui-image-compare">
-            //         <div class="card-image resizeable" style="height: 100%">
-            //             <i class="fa-solid fa-image image-ph non-editable"></i>
-            //         </div>
-            //         <div class="ui-image-compare-overlay">
-            //             <div class="card-image resizeable" style="height: 100%">
-            //                 <i class="fa-solid fa-image image-ph non-editable"></i>
-            //             </div>
-            //         </div>
-            //         <div class="ui-image-compare-handle">
-            //             <i class="fas fa-arrows-left-right"></i>
-            //         </div>
-            //     </div>
-            // </div>`,
 
         ];
 
@@ -1763,7 +1742,6 @@ case 'blankCard':
                         </div>
                     </div>
                 </div>
-                <button class="fa fa-plus ig-add-btn" style="display: none;"></button>
             </div>`,
             // Slider Gallery
             /*html*/
@@ -1815,24 +1793,15 @@ case 'blankCard':
                 </div>
             </div>`,
 
-            // Preview Strip
+            // Preview Strip. Each thumbnail sits in an item so it can have a label below
+            // (options: Circles / Labels, js/imgGallerySetup.js stripOptions)
             /*html*/
             `<div class="img-gallery-strip resizeable">
-                <div class="card-image img-gallery-strip-thumb">
-                    <i class="fa fa-image img-gallery-ph"></i>
-                </div>
-                <div class="card-image img-gallery-strip-thumb">
-                    <i class="fa fa-image img-gallery-ph"></i>
-                </div>
-                <div class="card-image img-gallery-strip-thumb">
-                    <i class="fa fa-image img-gallery-ph"></i>
-                </div>
-                <div class="card-image img-gallery-strip-thumb">
-                    <i class="fa fa-image img-gallery-ph"></i>
-                </div>
-                <div class="card-image img-gallery-strip-thumb">
-                    <i class="fa fa-image img-gallery-ph"></i>
-                </div>
+                <div class="img-gallery-strip-item"><div class="card-image img-gallery-strip-thumb"><i class="fa fa-image img-gallery-ph"></i></div></div>
+                <div class="img-gallery-strip-item"><div class="card-image img-gallery-strip-thumb"><i class="fa fa-image img-gallery-ph"></i></div></div>
+                <div class="img-gallery-strip-item"><div class="card-image img-gallery-strip-thumb"><i class="fa fa-image img-gallery-ph"></i></div></div>
+                <div class="img-gallery-strip-item"><div class="card-image img-gallery-strip-thumb"><i class="fa fa-image img-gallery-ph"></i></div></div>
+                <div class="img-gallery-strip-item"><div class="card-image img-gallery-strip-thumb"><i class="fa fa-image img-gallery-ph"></i></div></div>
             </div>`,
 
             // Pager: one full-width image at a time, swipe between them, dots below.
@@ -2889,29 +2858,29 @@ case 'blankCard':
                 `<div class="keyboard-layout keyboard-layout-qwerty">
                     <div class="keyboard-row">
                     ${['q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
                     </div>
                     
                     <div class="keyboard-row" style="width: calc(100% - 24px); padding-left: 12px; padding-right: 12px;">
                     ${['a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
                     </div>
 
                     <div class="keyboard-row">
-                    <div class="keyboard-key key-shift" style="flex: 1.2; min-width: 26px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-arrow-up"></i></div>
+                    <div class="keyboard-key non-editable key-shift" style="flex: 1.2; min-width: 26px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-arrow-up"></i></div>
                     ${['z', 'x', 'c', 'v', 'b', 'n', 'm'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
-                    <div class="keyboard-key key-delete" style="flex: 1.2; min-width: 26px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-backspace"></i></div>
+                    <div class="keyboard-key non-editable key-delete" style="flex: 1.2; min-width: 26px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-backspace"></i></div>
                     </div>
     
                     <div class="keyboard-row">
-                    <div class="keyboard-key key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
-                    <div class="keyboard-key key-globe" style="flex: 1; min-width: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-globe"></i></div>
-                    <div class="keyboard-key key-space" style="flex: 5; min-width: 110px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
-                    <div class="keyboard-key key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
+                    <div class="keyboard-key non-editable key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
+                    <div class="keyboard-key non-editable key-globe" style="flex: 1; min-width: 22px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);"><i class="fas fa-globe"></i></div>
+                    <div class="keyboard-key non-editable key-space" style="flex: 5; min-width: 110px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
+                    <div class="keyboard-key non-editable key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
                     </div>
 
                 </div>`,
@@ -2922,131 +2891,128 @@ case 'blankCard':
 
                     <div class="keyboard-row">
                     ${['1', '2', '3', '4', '5', '6', '7', '8', '9', '0'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
                     </div>
                     
                     <div class="keyboard-row">
                     ${['-', '/', ':', ';', '(', ')', '$', '&', '@', '"'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
                     </div>
                     
                     <div class="keyboard-row">
-                    <div class="keyboard-key key-symbols" style="flex: 1.5; background-color: var(--color-background); min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">#+=</div>
+                    <div class="keyboard-key non-editable key-symbols" style="flex: 1.5; background-color: var(--color-background); min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">#+=</div>
                     ${['.', ',', '?', '!', "'", '`'].map(key => 
-                        `<div class="keyboard-key">${key}</div>`
+                        `<div class="keyboard-key non-editable">${key}</div>`
                     ).join('')}
-                    <div class="keyboard-key key-delete" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;"><i class="fas fa-backspace"></i></div>
+                    <div class="keyboard-key non-editable key-delete" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;"><i class="fas fa-backspace"></i></div>
                     </div>
                     
                     <div class="keyboard-row">
-                    <div class="keyboard-key key-abc" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;">ABC</div>
-                    <div class="keyboard-key key-emoji" style="flex: 1; background-color: var(--color-background); min-width: 22px;"><i class="far fa-smile"></i></div>
-                    <div class="keyboard-key key-space" style="flex: 5; background-color: var(--color-background); min-width: 110px;">space</div>
-                    <div class="keyboard-key key-return" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;">return</div>
+                    <div class="keyboard-key non-editable key-abc" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;">ABC</div>
+                    <div class="keyboard-key non-editable key-emoji" style="flex: 1; background-color: var(--color-background); min-width: 22px;"><i class="far fa-smile"></i></div>
+                    <div class="keyboard-key non-editable key-space" style="flex: 5; background-color: var(--color-background); min-width: 110px;">space</div>
+                    <div class="keyboard-key non-editable key-return" style="flex: 1.5; background-color: var(--color-background); min-width: 33px;">return</div>
                     </div>
 
-                    <button class="delete-btn" contenteditable="true">×</button>
                 </div>`,
                 
                 // Variant 3: Compact numeric keypad (e.g., for PIN entry)
                 /*html*/
                 `<div class="keyboard-layout keyboard-layout-compact-numeric">
                     <div class="keyboard-row">
-                    <div class="keyboard-key">1</div>
-                    <div class="keyboard-key">2</div>
-                    <div class="keyboard-key">3</div>
+                    <div class="keyboard-key non-editable">1</div>
+                    <div class="keyboard-key non-editable">2</div>
+                    <div class="keyboard-key non-editable">3</div>
                     </div>
                     <div class="keyboard-row">
-                    <div class="keyboard-key">4</div>
-                    <div class="keyboard-key">5</div>
-                    <div class="keyboard-key">6</div>
+                    <div class="keyboard-key non-editable">4</div>
+                    <div class="keyboard-key non-editable">5</div>
+                    <div class="keyboard-key non-editable">6</div>
                     </div>
                     <div class="keyboard-row">
-                    <div class="keyboard-key">7</div>
-                    <div class="keyboard-key">8</div>
-                    <div class="keyboard-key">9</div>
+                    <div class="keyboard-key non-editable">7</div>
+                    <div class="keyboard-key non-editable">8</div>
+                    <div class="keyboard-key non-editable">9</div>
                     </div>
                     <div class="keyboard-row">
-                    <div class="keyboard-key">.</div>
-                    <div class="keyboard-key">0</div>
-                    <div class="keyboard-key key-delete" ><i class="fas fa-backspace"></i></div>
+                    <div class="keyboard-key non-editable">.</div>
+                    <div class="keyboard-key non-editable">0</div>
+                    <div class="keyboard-key non-editable key-delete" ><i class="fas fa-backspace"></i></div>
                     </div>
-                    <button class="delete-btn" contenteditable="true">×</button>
                 </div>`,
             //Emoji Keyboard
             /*html*/
             `<div class="keyboard-layout keyboard-layout-emoji">
                 <!-- Tabs for emoji categories -->
                 <div class="emoji-categories">
-                    <div class="emoji-category active">
+                    <div class="emoji-category active non-editable">
                         <i class="far fa-smile" style="color: var(--color-primary);"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-paw"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-hamburger"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-futbol"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-car"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-lightbulb"></i>
                     </div>
-                    <div class="emoji-category">
+                    <div class="emoji-category non-editable">
                         <i class="fas fa-flag"></i>
                     </div>
                 </div>
                 <!-- Emoji grid - Faces/Emotions -->
                 <div class="emoji-grid">
-                    <div class="emoji-item">😀</div>
-                    <div class="emoji-item">😂</div>
-                    <div class="emoji-item">😊</div>
-                    <div class="emoji-item">🥰</div>
-                    <div class="emoji-item">😍</div>
-                    <div class="emoji-item">🤩</div>
-                    <div class="emoji-item">🙄</div>
-                    <div class="emoji-item">😮</div>
-                    <div class="emoji-item">🥳</div>
-                    <div class="emoji-item">😭</div>
-                    <div class="emoji-item">😡</div>
-                    <div class="emoji-item">🥺</div>
-                    <div class="emoji-item">😴</div>
-                    <div class="emoji-item">🤔</div>
-                    <div class="emoji-item">😑</div>
-                    <div class="emoji-item">🤗</div>
-                    <div class="emoji-item">😎</div>
-                    <div class="emoji-item">🤯</div>
-                    <div class="emoji-item">😘</div>
-                    <div class="emoji-item">😏</div>
-                    <div class="emoji-item">🙂</div>
-                    <div class="emoji-item">🤪</div>
-                    <div class="emoji-item">😋</div>
-                    <div class="emoji-item">🤮</div>
+                    <div class="emoji-item non-editable">😀</div>
+                    <div class="emoji-item non-editable">😂</div>
+                    <div class="emoji-item non-editable">😊</div>
+                    <div class="emoji-item non-editable">🥰</div>
+                    <div class="emoji-item non-editable">😍</div>
+                    <div class="emoji-item non-editable">🤩</div>
+                    <div class="emoji-item non-editable">🙄</div>
+                    <div class="emoji-item non-editable">😮</div>
+                    <div class="emoji-item non-editable">🥳</div>
+                    <div class="emoji-item non-editable">😭</div>
+                    <div class="emoji-item non-editable">😡</div>
+                    <div class="emoji-item non-editable">🥺</div>
+                    <div class="emoji-item non-editable">😴</div>
+                    <div class="emoji-item non-editable">🤔</div>
+                    <div class="emoji-item non-editable">😑</div>
+                    <div class="emoji-item non-editable">🤗</div>
+                    <div class="emoji-item non-editable">😎</div>
+                    <div class="emoji-item non-editable">🤯</div>
+                    <div class="emoji-item non-editable">😘</div>
+                    <div class="emoji-item non-editable">😏</div>
+                    <div class="emoji-item non-editable">🙂</div>
+                    <div class="emoji-item non-editable">🤪</div>
+                    <div class="emoji-item non-editable">😋</div>
+                    <div class="emoji-item non-editable">🤮</div>
                 </div>
                 <!-- Search and navigation row -->
                 <div style="display: flex; gap: 8px; margin-bottom: 8px;">
-                    <div class="keyboard-key emoji-search">
+                    <div class="keyboard-key non-editable emoji-search">
                         <i class="fas fa-search" style="font-size: 12px;"></i>
-                        <span>Search emoji</span>
+                        <span class="non-editable">Search emoji</span>
                     </div>
-                    <div class="keyboard-key emoji-recent" style="flex: 1; background-color: var(--color-background); color: var(--basic-txt-color); border-radius: 6px; padding: 8px 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    <div class="keyboard-key non-editable emoji-recent" style="flex: 1; background-color: var(--color-background); color: var(--basic-txt-color); border-radius: 6px; padding: 8px 4px; display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
                         <i class="fas fa-clock"></i>
                     </div>
                 </div>
                 <!-- Keyboard Controls -->
                 <div class="keyboard-row">
-                    <div class="keyboard-key key-abc" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">ABC</div>
-                    <div class="keyboard-key key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
-                    <div class="keyboard-key key-space" style="flex: 4; min-width: 100px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
-                    <div class="keyboard-key key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
+                    <div class="keyboard-key non-editable key-abc" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">ABC</div>
+                    <div class="keyboard-key non-editable key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
+                    <div class="keyboard-key non-editable key-space" style="flex: 4; min-width: 100px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
+                    <div class="keyboard-key non-editable key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
                 </div>
-                <button class="delete-btn" contenteditable="true">×</button>
             </div>`,
 
             // Voice Input Keyboard (with minimalist design)
@@ -3065,46 +3031,44 @@ case 'blankCard':
                 </div>
                 <!-- Keyboard Controls -->
                 <div class="keyboard-row">
-                    <div class="keyboard-key key-abc" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">ABC</div>
-                    <div class="keyboard-key key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
-                    <div class="keyboard-key key-space" style="flex: 4; min-width: 100px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
-                    <div class="keyboard-key key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
+                    <div class="keyboard-key non-editable key-abc" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">ABC</div>
+                    <div class="keyboard-key non-editable key-numbers" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">123</div>
+                    <div class="keyboard-key non-editable key-space" style="flex: 4; min-width: 100px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">space</div>
+                    <div class="keyboard-key non-editable key-return" style="flex: 1.5; min-width: 33px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">return</div>
                 </div>
-                <button class="delete-btn" contenteditable="true">×</button>
             </div>`,
             //Calculator layout
             /*html*/
             `<div class="keyboard-layout keyboard-layout-calculator">
                 <div class="keyboard-row">
-                <div class="keyboard-key">C</div>
-                <div class="keyboard-key">±</div>
-                <div class="keyboard-key">%</div>
-                <div class="keyboard-key calc-key" style="background-color: var(--color-primary);">÷</div>
+                <div class="keyboard-key non-editable">C</div>
+                <div class="keyboard-key non-editable">±</div>
+                <div class="keyboard-key non-editable">%</div>
+                <div class="keyboard-key non-editable calc-key" style="background-color: var(--color-primary);">÷</div>
                 </div>
                 <div class="keyboard-row">
-                <div class="keyboard-key">7</div>
-                <div class="keyboard-key">8</div>
-                <div class="keyboard-key">9</div>
-                <div class="keyboard-key calc-key" style="background-color: var(--color-primary);">×</div>
+                <div class="keyboard-key non-editable">7</div>
+                <div class="keyboard-key non-editable">8</div>
+                <div class="keyboard-key non-editable">9</div>
+                <div class="keyboard-key non-editable calc-key" style="background-color: var(--color-primary);">×</div>
                 </div>
                 <div class="keyboard-row">
-                <div class="keyboard-key">4</div>
-                <div class="keyboard-key">5</div>
-                <div class="keyboard-key">6</div>
-                <div class="keyboard-key calc-key" style="background-color: var(--color-primary);">−</div>
+                <div class="keyboard-key non-editable">4</div>
+                <div class="keyboard-key non-editable">5</div>
+                <div class="keyboard-key non-editable">6</div>
+                <div class="keyboard-key non-editable calc-key" style="background-color: var(--color-primary);">−</div>
                 </div>
                 <div class="keyboard-row">
-                <div class="keyboard-key">1</div>
-                <div class="keyboard-key">2</div>
-                <div class="keyboard-key">3</div>
-                <div class="keyboard-key calc-key" style="background-color: var(--color-primary);">+</div>
+                <div class="keyboard-key non-editable">1</div>
+                <div class="keyboard-key non-editable">2</div>
+                <div class="keyboard-key non-editable">3</div>
+                <div class="keyboard-key non-editable calc-key" style="background-color: var(--color-primary);">+</div>
                 </div>
                 <div class="keyboard-row">
-                <div class="keyboard-key" style="flex: 2; color: var(--basic-txt-color); border-radius: 6px; padding: 12px 8px; margin: 4px; text-align: center; font-weight: 500; user-select: none; cursor: pointer;">0</div>
-                <div class="keyboard-key">.</div>
-                <div class="keyboard-key calc-key" style="background-color: var(--color-primary);">=</div>
+                <div class="keyboard-key non-editable" style="flex: 2; color: var(--basic-txt-color); border-radius: 6px; padding: 12px 8px; margin: 4px; text-align: center; font-weight: 500; user-select: none; cursor: pointer;">0</div>
+                <div class="keyboard-key non-editable">.</div>
+                <div class="keyboard-key non-editable calc-key" style="background-color: var(--color-primary);">=</div>
                 </div>
-                <button class="delete-btn" contenteditable="true">×</button>
             </div>`,
             //Phone Dialer Keyboard
             /*html*/
@@ -3120,62 +3084,61 @@ case 'blankCard':
                 <div class="dialer-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;">
                     <!-- Row 1 -->
                     <div class="dialer-key">
-                        <div class="dialer-num">1</div>
-                        <div class="dialer-letters"></div>
+                        <div class="dialer-num non-editable">1</div>
+                        <div class="dialer-letters non-editable"></div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">2</div>
-                        <div class="dialer-letters">ABC</div>
+                        <div class="dialer-num non-editable">2</div>
+                        <div class="dialer-letters non-editable">ABC</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">3</div>
-                        <div class="dialer-letters">DEF</div>
+                        <div class="dialer-num non-editable">3</div>
+                        <div class="dialer-letters non-editable">DEF</div>
                     </div>
                     <!-- Row 2 -->
                     <div class="dialer-key">
-                        <div class="dialer-num">4</div>
-                        <div class="dialer-letters">GHI</div>
+                        <div class="dialer-num non-editable">4</div>
+                        <div class="dialer-letters non-editable">GHI</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">5</div>
-                        <div class="dialer-letters">JKL</div>
+                        <div class="dialer-num non-editable">5</div>
+                        <div class="dialer-letters non-editable">JKL</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">6</div>
-                        <div class="dialer-letters">MNO</div>
+                        <div class="dialer-num non-editable">6</div>
+                        <div class="dialer-letters non-editable">MNO</div>
                     </div>
                     <!-- Row 3 -->
                     <div class="dialer-key">
-                        <div class="dialer-num">7</div>
-                        <div class="dialer-letters">PQRS</div>
+                        <div class="dialer-num non-editable">7</div>
+                        <div class="dialer-letters non-editable">PQRS</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">8</div>
-                        <div class="dialer-letters">TUV</div>
+                        <div class="dialer-num non-editable">8</div>
+                        <div class="dialer-letters non-editable">TUV</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">9</div>
-                        <div class="dialer-letters">WXYZ</div>
+                        <div class="dialer-num non-editable">9</div>
+                        <div class="dialer-letters non-editable">WXYZ</div>
                     </div>
                     <!-- Row 4 -->
                     <div class="dialer-key">
-                        <div class="dialer-num">*</div>
-                        <div class="dialer-letters"></div>
+                        <div class="dialer-num non-editable">*</div>
+                        <div class="dialer-letters non-editable"></div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">0</div>
-                        <div class="dialer-letters">+</div>
+                        <div class="dialer-num non-editable">0</div>
+                        <div class="dialer-letters non-editable">+</div>
                     </div>
                     <div class="dialer-key">
-                        <div class="dialer-num">#</div>
-                        <div class="dialer-letters"></div>
+                        <div class="dialer-num non-editable">#</div>
+                        <div class="dialer-letters non-editable"></div>
                     </div>
                 </div>
                 <!-- Call button -->
                 <div class="call-button icon-container" style="background-color: var(--color-primary); border-radius: 8px; padding: 12px 0; text-align: center; cursor: pointer; box-shadow: 0 2px 4px rgba(0,0,0,0.2);">
                     <i class="fas fa-phone-alt" style="font-size: 24px; color: var(--basic-txt-color);"></i>
                 </div>
-                <button class="delete-btn" contenteditable="true">×</button>
             </div>`,
         ];
 

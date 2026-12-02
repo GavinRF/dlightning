@@ -31,7 +31,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
 <link id="google-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700|Roboto+Condensed:ital,wght@0,600;1,600|Open+Sans:400,700|Lato:400,700|Montserrat:400,700|Poppins:400,700|Raleway:400,700|Nunito:400,700|Playfair+Display:ital,wght@400,700|Source+Sans+Pro:400,700|Rubik:400,700&display=swap">
-<link rel="stylesheet" href="css/styles.min.css?v=6d9120beb0">
+<link rel="stylesheet" href="css/styles.min.css?v=05c367b303">
 
 <script src=" https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js "></script>
 <!-- <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> -->
@@ -61,7 +61,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <h2>My Projects</h2>
-                <button class="close-modal">&times;</button>
+                <button type="button" class="close-modal" aria-label="Close">&times;</button>
             </div>
             <br>
             <div id="projects-container">
@@ -132,8 +132,8 @@
         <div id="search-container">
             <div class="search-wrapper">
                 <i class="fas fa-search ui-search-icon" aria-hidden="true"></i>
-                <input type="text" id="componentSearch" placeholder="Search...   ( / )" title="Search components (/ or Ctrl/Cmd+K) · Enter adds the top result" >
-                <i class="fas fa-times clear-icon" id="clearSearch" title="clear search"></i>
+                <input type="text" id="componentSearch" aria-label="Search components" placeholder="Search...   ( / )" title="Search components (/ or Ctrl/Cmd+K) · Enter adds the top result" >
+                <button type="button" class="clear-icon" id="clearSearch" title="Clear search" aria-label="Clear search"><i class="fas fa-times" aria-hidden="true"></i></button>
             </div>
         </div>
 </div>
@@ -1576,11 +1576,17 @@
 <!--+ ++ +++ ++++ +++ 📱 PHONE MOCK AREA 📱 +++ ++++ +++ ++ + -->
 <div class="container" id="bounding">
     <div class="content" id="mockZone">
-        <!-- MOBILE MOCK INJECTED HERE  -->
-    <div id="addScreenBtnCon" class="add-screen-btn-con">
-        <button id="addCanvasBtn" class="add-canvas-btn" title="Add new screen">+</button>
-        <button id="addTemplateBtn" class="add-template-btn" title="pre-built layouts">template</button>
-    </div>
+        <!-- Screens live in named rows (js/screen-rows.js builds each row's header and the
+             "Add row" button; this first row is there from the start, so screens can be built
+             before that script runs). MOBILE MOCK INJECTED HERE, into a row's track. -->
+        <div class="screen-row" data-row-id="main">
+            <div class="screen-row-track">
+                <div id="addScreenBtnCon" class="add-screen-btn-con">
+                    <button id="addCanvasBtn" class="add-canvas-btn" title="Add new screen">+</button>
+                    <button id="addTemplateBtn" class="add-template-btn" title="pre-built layouts">template</button>
+                </div>
+            </div>
+        </div>
 </div>
 </div>
 
@@ -1601,7 +1607,8 @@
     <button id="zoom-fit" title="Fit selected screens, press again for all">
         <i class="fa-solid fa-expand"></i>
     </button>
-    <span id="zoom-level" title="Reset to 100%">100%</span>
+    <button type="button" id="zoom-level" title="Reset to 100% · click again or double-click to type a zoom" aria-label="Zoom 100%. Reset to 100%, press again to type a zoom">100%</button>
+    <input type="text" id="zoom-level-input" inputmode="numeric" aria-label="Zoom percent" autocomplete="off" spellcheck="false" hidden>
 </div>
 
 <!-- ICON PICKER ////////////////// -->
@@ -1623,8 +1630,8 @@
 
 <!-- CUSTOM CODE EDITOR ////////////////// -->
 <div class="code-editor-container">
-    <button class="code-editor-toggle">
-        <i class="fas fa-code"></i>
+    <button type="button" class="code-editor-toggle" aria-label="Custom component editor" title="Custom component editor">
+        <i class="fas fa-code" aria-hidden="true"></i>
     </button>
     <h3>Custom Component Editor</h3>
     <textarea class="code-editor" placeholder="Enter your HTML here... (styles must be inline)"></textarea>
@@ -1670,7 +1677,7 @@
         const index = color.index;
         const hexString = color.hexString;
         colorList.innerHTML += `
-        <li onClick="setColor(${index})">
+        <li onClick="setColor(${index})" role="button" tabindex="0" aria-label="Edit ${['primary', 'secondary', 'accent'][index] || 'color'} color, ${hexString}" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setColor(${index}); }">
             <div class="swatch" style="background: ${hexString}"></div>
             <span style="color: gray; font-size: smaller; user-select:all;">${hexString}</span>
         </li>
@@ -1855,7 +1862,7 @@ $(document).on('mouseenter', '.previewInnerCon', function() {
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <!-- Collaboration flags (kept in dev + prod). Off by default; flip to true to test. See docs/*-spec.md -->
 <script>window.COLLAB_PRESENCE_ENABLED = true; window.COLLAB_SYNC_ENABLED = true; window.COLLAB_ACCESS_ENABLED = true; window.COLLAB_CURSORS_ENABLED = true;</script>
-<script src="js/bundle.min.js?v=a9c7bc00ac"></script>
+<script src="js/bundle.min.js?v=b9f0c5a2cb"></script>
 
 <!-- <script src="js/collab-sys.js"></script> -->
 </body>

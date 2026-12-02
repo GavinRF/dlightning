@@ -357,7 +357,7 @@ window.Components.map = (() => {
             const mapView = marker.closest('.map-view');
             // Only on real screens — not template/sidebar previews or the prototype player
             if (!mapView || !marker.closest('.canvas-content, .canvas') || marker.closest('.proto-frame')) return;
-            if (e.target.closest('.color-swatch-container, .iconControls')) return;
+            if (e.target.closest('.color-swatch-container')) return;
 
             const startX = e.clientX, startY = e.clientY;
             let dragging = false;

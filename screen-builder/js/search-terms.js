@@ -3,7 +3,7 @@
 // component gallery's filter (components.html). Keys are data-component types.
 window.COMPONENT_SEARCH_TERMS = {
     adjustableSpace:        "blank empty padding margin gap spacer whitespace",
-    icon:                   "svg symbol glyph emoji",
+    icon:                   "svg symbol glyph emoji badge circle halo",
     image:                  "picture photo img banner illustration",
     blankCard:              "group empty container box panel surface",
     button:                 "ghost group cta call to action submit link",

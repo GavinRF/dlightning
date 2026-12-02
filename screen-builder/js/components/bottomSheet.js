@@ -7,7 +7,8 @@ window.Components = window.Components || {};
 // components into, so a variant must not replace its contents. A preset is one
 // .bottom-sheet-preset block at the top of .bottom-sheet-content; switching presets
 // swaps only that block — dropped components below it are untouched. Preset 1 is the
-// plain drop zone (no block). Arrows sit inside the handle bar (the sheet clips overflow).
+// plain drop zone (no block). Arrows sit above the sheet, top center (inside the handle bar
+// when there's no room above).
 const BOTTOM_SHEET_PRESETS = [
     { label: 'Empty', html: '' },
 
@@ -86,25 +87,29 @@ window.Components.bottomSheet = {
         const n = BOTTOM_SHEET_PRESETS.length;
         const current = () => parseInt(container.dataset.preset, 10) || 0;
 
-        const controls = document.createElement('div');
-        controls.className = 'variant-controls bs-preset-controls';
+        const { controls, prev: prevBtn, next: nextBtn, number } = EDITOR_CHROME.styleBar('bs-preset-controls', 'preset');
         controls.title = 'Bottom sheet preset';
-        const prevBtn = document.createElement('button');
-        prevBtn.className = 'nav-control prev-nav';
-        prevBtn.innerHTML = '<i class="fas fa-circle-left"></i>';
-        const number = document.createElement('span');
-        number.className = 'variant-number';
         number.textContent = `${current() + 1}/${n}`;
-        const nextBtn = document.createElement('button');
-        nextBtn.className = 'nav-control next-nav';
-        nextBtn.innerHTML = '<i class="fas fa-circle-right"></i>';
-        controls.append(prevBtn, number, nextBtn);
 
         prevBtn.addEventListener('click', (e) => { e.stopPropagation(); this.setPreset(container, current() - 1); });
         nextBtn.addEventListener('click', (e) => { e.stopPropagation(); this.setPreset(container, current() + 1); });
         container.setVariant = (index) => this.setPreset(container, index);
 
         container.insertBefore(controls, container.firstChild);
+
+        // The bar sits 22px above the sheet; an expanded sheet near the top of the screen leaves
+        // no room there, so it drops inside the handle bar (.vc-inside: session class, CSS)
+        if (!container._bsBarFit) {
+            container._bsBarFit = true;
+            container.addEventListener('mouseenter', () => {
+                const bar = container.querySelector(':scope > .bs-preset-controls');
+                const canvas = container.closest('.canvas');
+                if (!bar || !canvas) return;
+                const top = container.getBoundingClientRect().top;
+                const scale = container.getBoundingClientRect().height / (container.offsetHeight || 1);
+                bar.classList.toggle('vc-inside', top - 24 * scale < canvas.getBoundingClientRect().top);
+            });
+        }
     },
 
     // Prototype player (js/prototype.js). `root` = the .bottomSheet-container in the clone.
@@ -252,6 +257,7 @@ window.Components.bottomSheet = {
     });
     
     resizeObserver.observe(content);
+    editor.ensureSpecialChrome(container);
     editor.setupDeleteHandler(container);
     
     return container;

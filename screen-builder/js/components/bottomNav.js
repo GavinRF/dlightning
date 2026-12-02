@@ -64,28 +64,38 @@ window.Components.bottomNav = {
         requestAnimationFrame(() => window.accentContrast?.update(navEl));   // once a fresh insert is in the page
         window.Components.bottomNav.setupAutoLink(bottomNavContainer);
         // Loaded / synced bottom navs come back with their × but no click handler
+        editor.ensureSpecialChrome(bottomNavContainer);
         editor.setupDeleteHandler(bottomNavContainer);
 
-        // Setup delete buttons for nav items
+        // Tab × buttons and the "+ Nav Item" button are editor chrome, never saved: built fresh
+        // here every time (a saved / cloned copy dropped first, so old saves get these buttons)
+        const MAX_ITEMS = 5;
+        const itemCount = () => bottomNav.querySelectorAll('.nav-item-container').length;
+        // .max-items hides "+" (CSS) — never an inline display, which kept it hidden for good
+        const updateAddButtonVisibility = () => {
+            bottomNavContainer.classList.toggle('max-items', itemCount() >= MAX_ITEMS);
+        };
+        const addItemDelete = (item) => {
+            item.querySelectorAll(':scope > .nav-delete-btn').forEach(el => el.remove());
+            const del = document.createElement('button');
+            del.type = 'button';
+            del.className = 'nav-delete-btn';
+            del.setAttribute('aria-label', 'Remove this tab');
+            del.textContent = '×';
+            del.addEventListener('click', () => {
+                if (itemCount() > 1) {
+                    item.remove();
+                    updateAddButtonVisibility();
+                }
+            });
+            item.insertBefore(del, item.firstChild);
+        };
+
         navItems.forEach(item => {
             // Delete-hover outline is CSS now; strip inline outlines left in saved HTML
             // by the old JS hover handlers (inline styles would override the CSS).
             item.style.removeProperty('outline');
-
-            const deleteBtn = item.querySelector('.nav-delete-btn');
-            if (deleteBtn) {
-                // Remove any existing event listeners by cloning
-                const newDeleteBtn = deleteBtn.cloneNode(true);
-                deleteBtn.parentNode.replaceChild(newDeleteBtn, deleteBtn);
-
-                // Add fresh event listener
-                newDeleteBtn.addEventListener('click', function() {
-                    if (bottomNav.querySelectorAll('.nav-item-container').length > 1) {
-                        this.closest('.nav-item-container').remove();
-                        updateAddButtonVisibility(bottomNavContainer);
-                    }
-                });
-            }
+            addItemDelete(item);
 
             // Setup icon click handlers
             // The nav icon itself — not item.querySelector('i'): setupActiveToggle /
@@ -100,158 +110,38 @@ window.Components.bottomNav = {
                     showIconPicker(icon);
                 });
             }
+            window.EDITOR_CHROME?.kbdClick(icon, 'Tab icon: Enter to change');
         });
 
-        // Setup add button
-        const addButton = bottomNav.querySelector('.nav-add-btn');
-        if (addButton) {
-            // Remove any existing event listeners by cloning
-            const newAddButton = addButton.cloneNode(true);
-
-            // Make sure we're only replacing if the parent still exists and contains the original button
-            if (addButton.parentNode && addButton.parentNode.contains(addButton)) {
-                addButton.parentNode.replaceChild(newAddButton, addButton);
-
-                // Add fresh event listener
-                newAddButton.addEventListener('click', () => {
-                    if (bottomNav.querySelectorAll('.nav-item-container').length < 5) {
-                        const newItem = document.createElement('div');
-                        newItem.className = 'nav-item-container';
-                        newItem.innerHTML = `
-                            <button class="nav-delete-btn">×</button>
-                            <a href="#" class="bottom-nav-item">
-                                <i class="fa-solid fa-bolt-lightning" ></i>
-                                <span class="usa" contenteditable="true">New</span>
-                            </a>
-                        `;
-
-                        // Add delete handler to new item
-                        newItem.querySelector('.nav-delete-btn').addEventListener('click', function() {
-                            if (bottomNav.querySelectorAll('.nav-item-container').length > 1) {
-                                this.closest('.nav-item-container').remove();
-                                updateAddButtonVisibility(bottomNavContainer);
-                            }
-                        });
-
-                        // Add icon click handler
-                        newItem.querySelector('i').addEventListener('click', (e) => {
-                            e.preventDefault();
-                            showIconPicker(e.target);
-                        });
-
-                        // Check if addButton is still in bottomNav before using insertBefore
-                        if (bottomNav.contains(newAddButton)) {
-                            bottomNav.insertBefore(newItem, newAddButton);
-                        } else {
-                            // Fallback: Just append the item to bottomNav
-                            bottomNav.appendChild(newItem);
-                        }
-
-                        updateAddButtonVisibility(bottomNavContainer);
-                    }
-                });
-            } else {
-                // If parent-child relationship is broken, just append the new button
-                if (bottomNav) {
-                    bottomNav.appendChild(newAddButton);
-
-                    // Add fresh event listener (same as above but append instead of insertBefore)
-                    newAddButton.addEventListener('click', () => {
-                        if (bottomNav.querySelectorAll('.nav-item-container').length < 5) {
-                            const newItem = document.createElement('div');
-                            newItem.className = 'nav-item-container';
-                            newItem.innerHTML = `
-                                <button class="nav-delete-btn">×</button>
-                                <a href="#" class="bottom-nav-item">
-                                    <i class="fa-solid fa-bolt-lightning" ></i>
-                                    <span class="usa" contenteditable="true">New</span>
-                                </a>
-                            `;
-
-                            // Add delete handler to new item
-                            newItem.querySelector('.nav-delete-btn').addEventListener('click', function() {
-                                if (bottomNav.querySelectorAll('.nav-item-container').length > 1) {
-                                    this.closest('.nav-item-container').remove();
-                                    updateAddButtonVisibility(bottomNavContainer);
-                                }
-                            });
-
-                            // Add icon click handler
-                            newItem.querySelector('i').addEventListener('click', (e) => {
-                                e.preventDefault();
-                                showIconPicker(e.target);
-                            });
-
-                            // Just append to bottomNav
-                            bottomNav.appendChild(newItem);
-                            updateAddButtonVisibility(bottomNavContainer);
-                        }
-                    });
-                }
-            }
-        } else {
-            // Create a new add button if it doesn't exist
-            const newAddButton = document.createElement('button');
-            newAddButton.className = 'nav-add-btn';
-            newAddButton.innerHTML = '<i class="fas fa-plus"></i>';
-
-            newAddButton.addEventListener('click', () => {
-                if (bottomNav.querySelectorAll('.nav-item-container').length < 5) {
-                    const newItem = document.createElement('div');
-                    newItem.className = 'nav-item-container';
-                    newItem.innerHTML = `
-                        <button class="nav-delete-btn">×</button>
-                        <a href="#" class="bottom-nav-item">
-                            <i class="fa-solid fa-bolt-lightning" ></i>
-                            <span class="usa" contenteditable="true">New</span>
-                        </a>
-                    `;
-
-                    // Add handlers
-                    newItem.querySelector('.nav-delete-btn').addEventListener('click', function() {
-                        if (bottomNav.querySelectorAll('.nav-item-container').length > 1) {
-                            this.closest('.nav-item-container').remove();
-                            updateAddButtonVisibility(bottomNavContainer);
-                        }
-                    });
-
-                    newItem.querySelector('i').addEventListener('click', (e) => {
-                        e.preventDefault();
-                        showIconPicker(e.target);
-                    });
-
-                    bottomNav.appendChild(newItem);
-                    updateAddButtonVisibility(bottomNavContainer);
-                }
+        bottomNav.querySelectorAll('.nav-add-btn').forEach(el => el.remove());
+        const addButton = document.createElement('button');
+        addButton.type = 'button';
+        addButton.className = 'nav-add-btn';
+        addButton.setAttribute('aria-label', 'Add a tab');
+        addButton.innerHTML = '<i class="fas fa-plus" aria-hidden="true"></i>&nbsp; Nav Item';
+        bottomNav.appendChild(addButton);
+        addButton.addEventListener('click', () => {
+            if (itemCount() >= MAX_ITEMS) return;
+            const newItem = document.createElement('div');
+            newItem.className = 'nav-item-container';
+            newItem.innerHTML = `
+                <div class="bottom-nav-item">
+                    <i class="fa-solid fa-bolt-lightning"></i>
+                    <span class="usa" contenteditable="true">New</span>
+                </div>
+            `;
+            addItemDelete(newItem);
+            const icon = newItem.querySelector('.bottom-nav-item > i');
+            icon._iconPickerBound = true;
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                showIconPicker(icon);
             });
-
-            bottomNav.appendChild(newAddButton);
-        }
-
-        // Define updateAddButtonVisibility here to avoid referencing an undefined function
-        function updateAddButtonVisibility(nav) {
-            try {
-                if (!nav) return;
-
-                const bottomNav = nav.querySelector('.bottomNav');
-                if (!bottomNav) return;
-
-                const itemCount = bottomNav.querySelectorAll('.nav-item-container').length;
-                const addBtn = bottomNav.querySelector('.nav-add-btn');
-
-                if (addBtn) {
-                    if (itemCount >= 5) {
-                        nav.classList.add('max-items');
-                        addBtn.style.display = 'none';
-                    } else {
-                        nav.classList.remove('max-items');
-                        addBtn.style.display = 'none'; // Hide by default, will show on hover
-                    }
-                }
-            } catch (err) {
-                console.error('Error in updateAddButtonVisibility:', err);
-            }
-        }
+            window.EDITOR_CHROME?.kbdClick(icon, 'Tab icon: Enter to change');
+            bottomNav.insertBefore(newItem, addButton);
+            updateAddButtonVisibility();
+        });
+        updateAddButtonVisibility();
 
         // Add color swatches for elements with color variables
         const elementsWithColor = bottomNavContainer.querySelectorAll('[style*="var(--color"]');
@@ -262,20 +152,18 @@ window.Components.bottomNav = {
             }
         });
 
-        // Add hover behavior to show/hide the add button
-        bottomNavContainer.addEventListener('mouseenter', () => {
-            const addBtn = bottomNav.querySelector('.nav-add-btn');
-            if (addBtn && !bottomNavContainer.classList.contains('max-items')) {
-                addBtn.style.display = 'block';
-            }
-        });
-
-        bottomNavContainer.addEventListener('mouseleave', () => {
-            const addBtn = bottomNav.querySelector('.nav-add-btn');
-            if (addBtn) {
-                addBtn.style.display = 'none';
-            }
-        });
+        // Show / hide the add button on hover (bound once per element: setup re-runs)
+        if (!bottomNavContainer._navAddHoverBound) {
+            bottomNavContainer._navAddHoverBound = true;
+            bottomNavContainer.addEventListener('mouseenter', () => {
+                const addBtn = bottomNav.querySelector('.nav-add-btn');
+                if (addBtn && !bottomNavContainer.classList.contains('max-items')) addBtn.style.display = 'block';
+            });
+            bottomNavContainer.addEventListener('mouseleave', () => {
+                const addBtn = bottomNav.querySelector('.nav-add-btn');
+                if (addBtn) addBtn.style.display = 'none';
+            });
+        }
 
         // Last, so setup's own changes (chrome, swatches) aren't taken for an edit
         window.componentSync?.attach(bottomNavContainer, 'bottomNav');   // Reuse / Synced · N / Detach + sync
@@ -306,17 +194,7 @@ window.Components.bottomNav = {
         // Saved/synced HTML can carry a dead copy of the arrows — replace it
         bottomNavContainer.querySelectorAll(':scope > .nav-style-controls').forEach(el => el.remove());
 
-        const controls = document.createElement('div');
-        controls.className = 'variant-controls nav-style-controls';
-        const prevBtn = document.createElement('button');
-        prevBtn.className = 'nav-control prev-nav';
-        prevBtn.innerHTML = '<i class="fas fa-circle-left"></i>';
-        const number = document.createElement('span');
-        number.className = 'variant-number';
-        const nextBtn = document.createElement('button');
-        nextBtn.className = 'nav-control next-nav';
-        nextBtn.innerHTML = '<i class="fas fa-circle-right"></i>';
-        controls.append(prevBtn, number, nextBtn);
+        const { controls, prev: prevBtn, next: nextBtn, number } = EDITOR_CHROME.styleBar('nav-style-controls', 'bar style');
 
         const render = () => {
             const i = currentIndex();
@@ -358,19 +236,34 @@ window.Components.bottomNav = {
 
         // Button is injected per item so older saved navs and items created by
         // any of the add-button paths all get one.
+        // A saved / cloned copy is dropped and built fresh (keyboard standard: a named
+        // <button type="button">, state in aria-pressed).
         function ensureActiveBtn(item) {
-            if (item.querySelector('.nav-active-btn')) return;
-            const btn = document.createElement('button');
-            btn.className = 'nav-active-btn non-editable';
-            btn.title = 'Set as active page';
-            btn.innerHTML = '<i class="fa-solid fa-check"></i>';
-            item.insertBefore(btn, item.firstChild);
+            let btn = item.querySelector(':scope > .nav-active-btn');
+            if (!btn || !btn._sbBuilt) {
+                item.querySelectorAll(':scope > .nav-active-btn').forEach(el => el.remove());
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'nav-active-btn non-editable';
+                btn.title = 'Set as active page';
+                btn.setAttribute('aria-label', 'Active page');
+                btn.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i>';
+                btn._sbBuilt = true;
+                item.insertBefore(btn, item.firstChild);
+            }
+            btn.setAttribute('aria-pressed', String(item.classList.contains('active')));
         }
 
         // One delegated listener per nav element (setup can run more than once on
         // the same element, so guard against double-binding, which would toggle twice).
         if (!bottomNav._activeHandlerBound) {
             bottomNav._activeHandlerBound = true;
+            // The active tab also changes per screen (synced copies, autoLink): refresh the state
+            // a screen reader hears when the ✓ takes focus
+            bottomNav.addEventListener('focusin', (e) => {
+                const item = e.target.closest?.('.nav-active-btn')?.closest('.nav-item-container');
+                if (item) ensureActiveBtn(item);
+            });
             bottomNav.addEventListener('click', (e) => {
                 const activeBtn = e.target.closest('.nav-active-btn');
                 if (activeBtn) {
@@ -381,6 +274,7 @@ window.Components.bottomNav = {
                     bottomNav.querySelectorAll('.nav-item-container.active')
                         .forEach(el => el.classList.remove('active'));
                     if (!wasActive) item.classList.add('active');
+                    bottomNav.querySelectorAll('.nav-item-container').forEach(ensureActiveBtn);
                     return;
                 }
                 // The add button's own handler (on the button) runs before this bubbles
@@ -406,17 +300,32 @@ window.Components.bottomNav = {
             window.projectManager?.addCanvasToChanged(canvasId, reason);
         };
 
+        // A saved / cloned copy is dropped and built fresh (keyboard standard: a named
+        // <button type="button">, state in aria-pressed).
         function ensureBadgeBtn(item) {
-            if (item.querySelector('.nav-badge-btn')) return;
-            const btn = document.createElement('button');
-            btn.className = 'nav-badge-btn non-editable';
-            btn.title = 'Toggle notification badge';
-            btn.innerHTML = '<i class="fa-solid fa-bell"></i>';
-            item.insertBefore(btn, item.firstChild);
+            let btn = item.querySelector(':scope > .nav-badge-btn');
+            if (!btn || !btn._sbBuilt) {
+                item.querySelectorAll(':scope > .nav-badge-btn').forEach(el => el.remove());
+                btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'nav-badge-btn non-editable';
+                btn.title = 'Toggle notification badge';
+                btn.setAttribute('aria-label', 'Notification badge');
+                btn.innerHTML = '<i class="fa-solid fa-bell" aria-hidden="true"></i>';
+                btn._sbBuilt = true;
+                item.insertBefore(btn, item.firstChild);
+            }
+            btn.setAttribute('aria-pressed', String(!!item.querySelector('.bottom-nav-item .nav-badge')));
         }
 
         if (!bottomNav._badgeHandlerBound) {
             bottomNav._badgeHandlerBound = true;
+            // Undo / live sync / Play's return can change the badge without this button: refresh
+            // its state when it takes focus
+            bottomNav.addEventListener('focusin', (e) => {
+                const item = e.target.closest?.('.nav-badge-btn')?.closest('.nav-item-container');
+                if (item) ensureBadgeBtn(item);
+            });
 
             bottomNav.addEventListener('click', (e) => {
                 const badgeBtn = e.target.closest('.nav-badge-btn');
@@ -437,6 +346,7 @@ window.Components.bottomNav = {
                         badge.textContent = '3';
                         navItem.appendChild(badge);
                     }
+                    ensureBadgeBtn(badgeBtn.closest('.nav-item-container'));
                     markChanged('Bottom nav badge toggled');
                     return;
                 }

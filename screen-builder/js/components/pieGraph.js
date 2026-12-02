@@ -158,6 +158,17 @@ window.Components.pieGraph = (() => {
             handle.setAttribute('cx', HANDLE_RADIUS * Math.cos(rad));
             handle.setAttribute('cy', HANDLE_RADIUS * Math.sin(rad));
             handle.setAttribute('r', 6);
+            // Keyboard: ← → (↓ ↑) move it, Shift 5% (bind's keydown → stepBoundary)
+            const a = state.segments[i], b = state.segments[i + 1];
+            const pct = v => Math.round((v / total) * 100);
+            handle.setAttribute('tabindex', '0');
+            handle.setAttribute('role', 'slider');
+            handle.setAttribute('aria-label', `Split between ${a.label} and ${b.label}`);
+            handle.setAttribute('aria-valuemin', '0');
+            handle.setAttribute('aria-valuemax', '100');
+            handle.setAttribute('aria-valuenow', String(pct(a.value)));
+            handle.setAttribute('aria-valuetext', `${a.label} ${pct(a.value)}%, ${b.label} ${pct(b.value)}%`);
+            handle.setAttribute('aria-keyshortcuts', 'ArrowLeft ArrowRight');
             svg.appendChild(handle);
         });
     }
@@ -210,6 +221,24 @@ window.Components.pieGraph = (() => {
         document.addEventListener('mouseup', onUp);
     }
 
+    // The keyboard twin of a handle drag: move boundary i by `pct` % of the total, between the
+    // same limits as the drag; the focus stays on the (redrawn) handle
+    function stepBoundary(wrapper, i, pct) {
+        const state = readState(wrapper);
+        const a = state.segments[i], b = state.segments[i + 1];
+        if (!a || !b) return;
+        const total = totalOf(state);
+        const min = total * MIN_SLICE_DEG / 360;
+        const pairSum = a.value + b.value;
+        if (pairSum <= 2 * min) return;
+        const round1 = (v) => Math.round(v * 10) / 10;
+        a.value = round1(Math.min(pairSum - min, Math.max(min, a.value + total * pct / 100)));
+        b.value = round1(pairSum - a.value);
+        writeState(wrapper, state);
+        render(wrapper);
+        wrapper.querySelector(`.pie-graph-handle[data-boundary="${i}"]`)?.focus({ preventScroll: true });
+    }
+
     function render(wrapper) {
         const state = readState(wrapper);
         wrapper.querySelectorAll(':scope > .pie-graph-container').forEach(el => el.remove());
@@ -226,8 +255,8 @@ window.Components.pieGraph = (() => {
             controls = document.createElement('div');
             controls.className = 'pie-graph-controls';
             controls.innerHTML =
-                '<button class="pie-graph-add-btn" data-graph-action="remove"><i class="fas fa-minus"></i></button>' +
-                '<button class="pie-graph-add-btn" data-graph-action="add"><i class="fas fa-plus"></i></button>';
+                '<button type="button" class="pie-graph-add-btn" data-graph-action="remove" aria-label="Remove a slice"><i class="fas fa-minus" aria-hidden="true"></i></button>' +
+                '<button type="button" class="pie-graph-add-btn" data-graph-action="add" aria-label="Add a slice"><i class="fas fa-plus" aria-hidden="true"></i></button>';
             wrapper.appendChild(controls);
         }
 
@@ -383,6 +412,16 @@ window.Components.pieGraph = (() => {
         wrapper.addEventListener('mousedown', (e) => {
             const handle = e.target.closest('.pie-graph-handle');
             if (handle && wrapper.contains(handle)) startHandleDrag(wrapper, handle, e);
+        });
+
+        wrapper.addEventListener('keydown', (e) => {
+            const handle = e.target.closest?.('.pie-graph-handle');
+            if (!handle || !wrapper.contains(handle) || e.altKey || e.metaKey || e.ctrlKey) return;
+            const dir = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+            if (!dir) return;
+            e.preventDefault();
+            e.stopPropagation();   // not component-selection's ↑ ↓ / shortcuts.js
+            stepBoundary(wrapper, Number(handle.dataset.boundary), dir * (e.shiftKey ? 5 : 1));
         });
 
         wrapper.addEventListener('click', (e) => {

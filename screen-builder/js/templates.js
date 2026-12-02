@@ -64,7 +64,8 @@
     { key: 'ecommerce',      cat: 'shopping', title: 'Shop',           blurb: 'Promo, categories, and product cards', tags: 'store ecommerce products retail catalog' },
     { key: 'productDetail',  cat: 'shopping', title: 'Product',        blurb: 'Gallery, sizes, reviews, and add to bag', tags: 'item detail pdp sizes reviews ecommerce' },
     { key: 'cart',           cat: 'shopping', title: 'Bag',            blurb: 'Items, promo code, and totals', tags: 'cart basket ecommerce order' },
-    { key: 'checkout',       cat: 'shopping', title: 'Checkout',       blurb: 'Steps, order summary, delivery, and payment', tags: 'cart bag payment order purchase ecommerce shipping' },
+    { key: 'delivery',       cat: 'shopping', title: 'Delivery',       blurb: 'Shipping address and delivery speed', tags: 'shipping address checkout ecommerce order delivery method' },
+    { key: 'checkout',       cat: 'shopping', title: 'Checkout',       blurb: 'Steps, order summary, ship-to, and payment', tags: 'cart bag payment order purchase ecommerce shipping' },
     { key: 'orderPlaced',    cat: 'shopping', title: 'Order Placed',   blurb: 'Thank-you screen with delivery date', tags: 'confirmation receipt success purchase' },
     { key: 'orderTracking',  cat: 'shopping', title: 'Order Tracking', blurb: 'Shipping progress and timeline', tags: 'track shipping delivery status package' },
     { key: 'writeReview',    cat: 'shopping', title: 'Write a Review', blurb: 'Star rating, fit, and written review', tags: 'review rating stars feedback product' },
@@ -151,8 +152,8 @@
       screens: ['splash', 'onboarding', 'login', 'verifyCode', 'permissions', 'success', 'forgotPassword'] },
     { key: 'pack:social',    cat: 'social', title: 'Social App',          blurb: 'Feed, explore, posting, chats, and profile', tags: 'instagram twitter community',
       screens: ['social', 'postDetail', 'explore', 'createPost', 'chatInbox', 'messaging', 'template1', 'userProfile'] },
-    { key: 'pack:shop',      cat: 'shopping', title: 'Shopping App',      blurb: 'Browse, product, bag, checkout, tracking, and review', tags: 'ecommerce store retail',
-      screens: ['ecommerce', 'productDetail', 'cart', 'checkout', 'orderPlaced', 'orderTracking', 'writeReview'] },
+    { key: 'pack:shop',      cat: 'shopping', title: 'Shopping App',      blurb: 'Browse, product, bag, delivery, checkout, tracking, and review', tags: 'ecommerce store retail',
+      screens: ['ecommerce', 'productDetail', 'cart', 'delivery', 'checkout', 'orderPlaced', 'orderTracking', 'writeReview'] },
     { key: 'pack:food',      cat: 'food', title: 'Food Delivery App',     blurb: 'Restaurants, menu, order, live tracking, and rating', tags: 'delivery takeout doordash ubereats',
       screens: ['foodHome', 'restaurant', 'foodCart', 'deliveryTracking', 'rateOrder', 'booking'] },
     { key: 'pack:finance',   cat: 'finance', title: 'Banking App',        blurb: 'Wallet, send money, cards, budget, and investing', tags: 'fintech bank money',
@@ -189,7 +190,7 @@
       ? `<span class="template-pack-meta"><span class="template-pro-badge">PRO</span>${screens.length} screens</span>`
       : '';
     return /*HTML*/`
-          <div class="template-card${screens ? ' template-pack' : ''}" data-template="${key}" data-cat="${cat}" data-search="${search}">
+          <div class="template-card${screens ? ' template-pack' : ''}" data-template="${key}" data-cat="${cat}" data-search="${search}" role="button" tabindex="0" aria-label="${`${title}: ${blurb}${screens ? `. App pack, ${screens.length} screens` : ''}`.replace(/"/g, '&quot;')}">
             <h3>${title}</h3>${badge}
             <p>${blurb}</p>
             <div class="template-preview"><div class="tp-scale"></div></div>
@@ -221,7 +222,7 @@
               <span class="picker-search-count" aria-live="polite"></span>
               <button type="button" class="picker-search-clear" aria-label="Clear search" title="Clear search" hidden><i class="fas fa-times"></i></button>
             </div>
-            <button class="close-modal">&times;</button>
+            <button type="button" class="close-modal" aria-label="Close">&times;</button>
           </div>
           <div class="template-cat-chips" role="toolbar" aria-label="Template categories">${chips}</div>
         </div>
@@ -252,7 +253,9 @@
     paragraph: () => '<div><p class="usa" contenteditable="true">This is a paragraph. Click to edit.</p></div>',
     label: () => '<label class="field-label-element usa" contenteditable="true">Label Text</label>',
     adjustableSpace: () => '<div style="height: 16px;"></div>',
-    icon: e => `<div style="text-align: center;"><i class="${e.icon || 'fas fa-bolt-lightning'}" style="font-size: ${e.size || 24}px; color: var(${e.icon ? '--color-primary' : '--color-accent'});"></i></div>`,
+    icon: e => window.Components.icon.markup(e.variant || 0, {
+      glyph: e.icon || undefined, size: e.size || 24, color: e.color || (e.icon ? 'var(--color-primary)' : undefined),
+    }),
     chipGroup: () => '<div class="chip-group-container">'
       + '<div class="chip" style="background-color: var(--color-primary);"><span class="chip-text usa" contenteditable="true">Pill</span></div>'.repeat(3)
       + '</div>',
@@ -414,6 +417,11 @@
         }
       }
     });
+    // A thumbnail is a picture: no Tab stops (variant markup is contenteditable), nothing read
+    // out (the card's name says what it is)
+    scale.querySelectorAll('[contenteditable]').forEach(n => n.removeAttribute('contenteditable'));
+    scale.querySelectorAll('a[href], button, input, select, textarea, [tabindex]').forEach(n => n.setAttribute('tabindex', '-1'));
+    scale.closest('.template-preview')?.setAttribute('aria-hidden', 'true');
   }
 
   // Mount a standalone thumbnail (.template-preview > .tp-scale) for any entry list into
@@ -486,6 +494,7 @@
   // Initialize the template system
   let openPickerFn = null;   // set by initializeTemplateSystem (no picker on the gallery page)
   let placeAfter = null;     // the screen the open picker builds after (openPickerFn's `after`)
+  let placeRow = null;       // …or the row it builds into (openPickerFn's `row`: js/screen-rows.js)
 
   function initializeTemplateSystem() {
     // Create the modal if it doesn't exist
@@ -522,21 +531,16 @@
     return true;
   }
     
-    // Get reference to the add template button
-    const addTemplateBtn = document.getElementById('addTemplateBtn');
-    if (!addTemplateBtn) {
-      console.error('Add Template button not found');
-      return;
-    }
-    
     // after: a .canvas-wrapper to build the picked template / pack right after (the screen
-    // ⋯ menu's "Add template after"); none = at the end, as the sidebar button does
-    openPickerFn = async ({ after = null } = {}) => {
+    // ⋯ menu's "Add template after"); row: a .screen-row to build it at the end of (a row's
+    // template button, its ⋯ menu); neither = at the end of the last row
+    openPickerFn = async ({ after = null, row = null } = {}) => {
       // Locked screens count too (as in createNewCanvas)
       const currentCanvasCount = document.querySelectorAll('.canvas-wrapper, .locked-screen').length;
       
       const canCreate = await canCreateMoreCanvases(currentCanvasCount);
       placeAfter = canCreate ? after : null;
+      placeRow = canCreate ? row : null;
       if (canCreate) {
         renderTemplatePreviews(templateModal);
         // each open starts with the full gallery
@@ -557,7 +561,11 @@
         // No need to show another modal here
       }
     };
-    addTemplateBtn.addEventListener('click', () => openPickerFn());
+    // Each row's template button (js/screen-rows.js): builds at the end of that row
+    document.getElementById('mockZone')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.add-template-btn');
+      if (btn) openPickerFn({ row: btn.closest('.screen-row') });
+    });
     
     const searchInput = templateModal.querySelector('.template-search');
     const searchClear = templateModal.querySelector('.picker-search-clear');
@@ -619,12 +627,19 @@
     // Handle template selection
     const templateCards = templateModal.querySelectorAll('.template-card');
     templateCards.forEach(card => {
+      // role="button" (cardHtml): Enter / Space use it, like a click
+      card.addEventListener('keydown', (e) => {
+        if (e.target !== card || (e.key !== 'Enter' && e.key !== ' ')) return;
+        e.preventDefault();
+        card.click();
+      });
       card.addEventListener('click', () => {
         const templateType = card.getAttribute('data-template');
         templateModal.style.display = 'none';
         const after = placeAfter?.isConnected ? placeAfter : null;
-        placeAfter = null;
-        const use = () => PACKS_BY_KEY[templateType] ? applyPack(templateType, { after }) : applyTemplate(templateType, { after });
+        const row = placeRow?.isConnected ? placeRow : null;
+        placeAfter = placeRow = null;
+        const use = () => PACKS_BY_KEY[templateType] ? applyPack(templateType, { after, row }) : applyTemplate(templateType, { after, row });
         // The screen(s) it builds, their links and the start screen it sets: one undo step (history.js)
         if (window.historyManager?.screens) historyManager.screens(use, { label: PACKS_BY_KEY[templateType] ? 'Add app pack' : 'Add template' });
         else use();
@@ -767,17 +782,10 @@
 
   // A large centered icon (success / empty states)
   // color: any CSS color (default: the theme's primary); text color for screens with a background
-  const bigIcon = (icon, size = 64, color = 'var(--color-primary)') => ({
-    type: 'icon', icon, size,
-    after: el => {
-      const i = queryOwn(el, '.iconContainerClass i')[0];
-      if (!i) return;
-      i.className = icon;
-      i.style.fontSize = `${size}px`;
-      i.style.color = color;
-      const control = el.querySelector('input.iconControls');
-      if (control) control.value = size;
-    },
+  // variant: the shape (js/components/icon.js SHAPES: 0 plain, 1 soft badge, 2 solid, 3 ring, 4 halo)
+  const bigIcon = (icon, size = 64, color = 'var(--color-primary)', variant = 0) => ({
+    type: 'icon', icon, size, color, ...(variant ? { variant } : {}),
+    after: el => window.Components.icon.set(el, { glyph: icon, size, color }),
   });
 
   // Star rating (js/components/rating.js): variant 1 = score + stars + count
@@ -1038,6 +1046,25 @@
       SHOP_TABS,
     ],
 
+    delivery: [ // the Bag → Delivery → Payment steps' middle one; Order Placed ships to this address
+      { type: 'navbar', variant: 2, text: { '.nav-title-text': 'Delivery' } },
+      { type: 'adjustableSpace' },
+      { type: 'progressTracker', ...tracker(['Bag', 'Delivery', 'Payment'], 1) },
+      { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Shipping address' } },
+      { type: 'input', variant: 4, text: { '.ui-input-label': 'Full name' }, placeholder: { '.ui-input-base': 'Jordan Lee' } },
+      { type: 'input', variant: 4, text: { '.ui-input-label': 'Street address' }, placeholder: { '.ui-input-base': '221 Pine St' } },
+      { type: 'input', variant: 4, text: { '.ui-input-label': 'Apt, suite (optional)' }, placeholder: { '.ui-input-base': 'Apt 4B' } },
+      { type: 'columns' },
+      { type: 'input', variant: 4, column: 0, text: { '.ui-input-label': 'City' }, placeholder: { '.ui-input-base': 'Portland' } },
+      { type: 'input', variant: 4, column: 1, text: { '.ui-input-label': 'ZIP code' }, placeholder: { '.ui-input-base': '97204' } },
+      { type: 'input', variant: 4, text: { '.ui-input-label': 'Phone' }, placeholder: { '.ui-input-base': '(503) 555-0142' } },
+      { type: 'checkbox', text: { 'span': 'Save this address' } },
+      { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Delivery method' } },
+      { type: 'radio', ...radioOn, text: { [RADIO_LABEL]: 'Standard • Free • 3–5 days' } },
+      { type: 'radio', text: { [RADIO_LABEL]: 'Express • $12 • Next day' } },
+      { type: 'button', variant: 0, text: 'CONTINUE TO PAYMENT', go: { [BTN]: 'checkout' } },
+    ],
+
     checkout: [ // pairs with Shop — same products
       { type: 'navbar', variant: 2, text: { '.nav-title-text': 'Checkout' } },
       { type: 'adjustableSpace' },
@@ -1046,8 +1073,7 @@
       { type: 'listItem', variant: 5, text: { '.li-content > span:first-child': 'Canvas Sneakers', '.li-subtitle': 'Size 9 • Qty 1 • $64' } },
       { type: 'listItem', variant: 5, text: { '.li-content > span:first-child': 'Leather Tote', '.li-subtitle': 'Tan • Qty 1 • $129' } },
       { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Delivery' } },
-      { type: 'radio', ...radioOn, text: { [RADIO_LABEL]: 'Standard • Free • 3–5 days' } },
-      { type: 'radio', text: { [RADIO_LABEL]: 'Express • $12 • Next day' } },
+      { type: 'listItem', variant: 2, text: { [LI_TITLE]: '221 Pine St, Portland', '.li-subtitle': 'Standard • Free • 3–5 days · Change' }, go: { [ROOT]: 'delivery' }, after: el => setIcon(el, '.li-icon i', 'fas fa-location-dot') },
       { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Payment' } },
       { type: 'input', variant: 4, text: { '.ui-input-label': 'Card number' }, placeholder: { '.ui-input-base': '1234 5678 9012 3456' } },
       { type: 'columns' },
@@ -1344,11 +1370,7 @@
     deleteAccount: [
       { type: 'navbar', variant: 2, text: { '.nav-title-text': 'Delete Account' } },
       { type: 'adjustableSpace' },
-      { ...bigIcon('fas fa-triangle-exclamation', 52), after: el => {
-          bigIcon('fas fa-triangle-exclamation', 52).after(el);
-          const i = queryOwn(el, '.iconContainerClass i')[0];
-          if (i) i.style.color = '#D92D20';
-        } },
+      bigIcon('fas fa-triangle-exclamation', 52, '#D92D20'),
       { type: 'heading', level: 'h2', text: 'Delete your account?', after: both(center, column()) },
       { type: 'paragraph', text: 'This permanently deletes your profile, posts, and saved items. It can’t be undone.', after: both(center, column()) },
       { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Before you go' } },
@@ -1521,7 +1543,7 @@
       { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Summary' } },
       { type: 'listItem', variant: 4, text: { '.usa': ['Subtotal', '$193'] }, after: el => setIcon(el, '.icon-container i', 'fas fa-bag-shopping') },
       { type: 'listItem', variant: 4, text: { '.usa': ['Shipping', 'Free'] }, after: el => setIcon(el, '.icon-container i', 'fas fa-truck-fast') },
-      { type: 'button', variant: 0, text: 'CHECKOUT · $193', go: { [BTN]: 'checkout' } },
+      { type: 'button', variant: 0, text: 'CHECKOUT · $193', go: { [BTN]: 'delivery' } },
       SHOP_TABS,
     ],
 
@@ -2257,6 +2279,17 @@
     ],
   };
 
+  // Every template ends with an adjustableSpace so its last component isn't cramped against
+  // the screen's bottom edge (or a tab bar / chat input); the designer can delete it. Not
+  // after a footer, which is meant to sit at the bottom. Specials live outside the content,
+  // so the last non-special entry is what counts. Applied to the data, so the build, the
+  // thumbnails and the component-limit check all agree.
+  const SPECIAL_TYPES = new Set(['navbar', 'bottomNav', 'sidebar', 'modal', 'floatingActionButton', 'keyboard', 'bottomSheet', 'chatInput']);
+  Object.values(TEMPLATES).forEach(entries => {
+    const last = entries.filter(e => !SPECIAL_TYPES.has(e.type)).pop();
+    if (last && last.type !== 'adjustableSpace' && last.type !== 'footer') entries.push({ type: 'adjustableSpace' });
+  });
+
   // ── HELPERS ─────────────────────────────────────────────────────────────────
   const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -2316,23 +2349,15 @@
     classNames.forEach((c, i) => { if (icons[i]) icons[i].className = c; });
   }
 
-  // Free accounts are capped at 28 components per project (same rule as
-  // handleComponentAddition). Checked once, up front, for the whole template so a
-  // template never stops half-built.
+  // Component limit (editor.componentLimitReached: free accounts, and no account). Checked
+  // once, up front, for the whole template so a template never stops half-built.
   async function templateFitsComponentLimit(entries) {
-    const user = firebase.auth().currentUser;
-    if (!user) return true;
     const adding = entries
       .filter(e => !editor.isSpecialComponent(e.type))
       .reduce((n, e) => n + (e.repeat || 1), 0);
-    const existing = document.querySelectorAll('.canvas-content .component-container').length;
-    if (existing + adding <= 28) return true;
-    if (await imageManager.checkProAccess(user.uid)) return true;
-    projectManager.showSubscriptionModal(
-      'Upgrade to Add More Components',
-      `This template adds ${adding} components — free accounts are limited to 28 components per project.`
-    );
-    return false;
+    const user = firebase.auth().currentUser;
+    const isPro = user ? await imageManager.checkProAccess(user.uid) : false;
+    return !editor.componentLimitReached(adding, isPro);
   }
 
   // ── BUILDER ─────────────────────────────────────────────────────────────────
@@ -2346,9 +2371,9 @@
   // the entries' `go` requests ({ el, to, transition }) for applyPack to resolve once
   // every screen of a pack exists — or null if the screen couldn't be created.
   // after: a .canvas-wrapper to place the new screen right after (else it goes at the end)
-  async function buildTemplateScreen(templateName, entries, { after = null } = {}) {
+  async function buildTemplateScreen(templateName, entries, { after = null, row = null } = {}) {
     // createNewCanvas runs its own screen-limit checks; undefined means blocked
-    const wrapper = await editor.createNewCanvas({ copyStatusLook: true });
+    const wrapper = await editor.createNewCanvas({ copyStatusLook: true, row: row || window.screenRows?.rowOf(after) || null });
     if (!wrapper) return null;
     if (after?.isConnected && after.nextElementSibling !== wrapper) {
       after.after(wrapper);
@@ -2465,12 +2490,12 @@
     return out;
   }
 
-  async function applyTemplate(templateName, { after = null } = {}) {
+  async function applyTemplate(templateName, { after = null, row = null } = {}) {
     const entries = TEMPLATES[templateName];
     if (!entries) return console.error(`Unknown template type: ${templateName}`);
 
     if (!(await templateFitsComponentLimit(entries))) return;
-    const result = await buildTemplateScreen(templateName, entries, { after });
+    const result = await buildTemplateScreen(templateName, entries, { after, row });
     // A single screen has no pack to link to: its `go` links to screens are dropped (Back,
     // Finish and overlay links were made as it was built), except START / NEXT ones
     if (result) resolveScreenLinks(templateName, result);
@@ -2501,8 +2526,10 @@
     if (!ours.length && !becomesStart && !auto) return;
     const proto = window.prototypeMode;
     const ownId = wrapper.getAttribute('data-canvas-id');
-    const screens = Array.from(document.querySelectorAll('#mockZone .canvas-wrapper[data-canvas-id]')).filter(isScreen);
-    const next = isScreen(wrapper.nextElementSibling) ? wrapper.nextElementSibling : null;
+    const all = Array.from(document.querySelectorAll('#mockZone .canvas-wrapper[data-canvas-id]'));
+    const screens = all.filter(isScreen);
+    // The next screen in the project (rows: the next row's first after a row's last)
+    const next = all[all.indexOf(wrapper) + 1] || null;
     const startId = proto?.getStartScreen?.();
     const start = screens.find(w => w.getAttribute('data-canvas-id') === startId) || next || screens[0] || null;
     const resolve = to => to.split('|').map(k => k === START ? start : k === NEXT ? next : null).find(Boolean);
@@ -2549,21 +2576,31 @@
   // Build every screen of a pack in order, then connect them: each `go` request becomes
   // a prototype link to the pack screen built from that template key (requests for
   // screens the pack doesn't include are dropped).
-  async function applyPack(packKey, { after = null } = {}) {
+  // A pack's row is named after it: "Shopping App" → "Shopping", "Sign-up Flow" stays
+  const packRowName = pack => pack.title.replace(/\s+App$/i, '').trim() || pack.title;
+
+  async function applyPack(packKey, { after = null, row = null } = {}) {
     const pack = PACKS_BY_KEY[packKey];
     if (!pack) return console.error(`Unknown app pack: ${packKey}`);
     if (!(await canUsePacks())) return;
 
+    // The pack's screens go into a row of their own, named after it, below the row it was
+    // added from (js/screen-rows.js); without rows, in order after `after`
+    const rows = window.screenRows;
+    const packRow = rows?.create({ name: packRowName(pack), after: row || after || rows.rows().slice(-1)[0] }) || null;
     const built = [];
     for (const key of pack.screens) {
       const entries = TEMPLATES[key];
       if (!entries) { console.error(`[templates] ${packKey}: unknown template ${key}`); continue; }
-      const result = await buildTemplateScreen(key, entries, { after });
+      const result = await buildTemplateScreen(key, entries, packRow ? { row: packRow } : { after });
       if (!result) break; // blocked or deleted mid-build: connect what was built
       built.push({ key, ...result });
       if (after) after = result.wrapper;   // the pack's screens stay in order
     }
-    if (!built.length) return;
+    if (!built.length) {
+      if (packRow?.isConnected && !rows.screensOf(packRow).length) { packRow.remove(); rows.changed(); }
+      return;
+    }
 
     const screenIds = {};
     built.forEach(({ key, wrapper }) => { screenIds[key] ??= wrapper.getAttribute('data-canvas-id'); });
@@ -2599,7 +2636,7 @@
     // Show the start of the flow
     built[0].wrapper.querySelector('.canvas')?.click();
     editor.scrollSelectedScreenIntoView();
-    window.projectManager?.showNotification?.(`${pack.title}: ${built.length} connected screens added. Press Play to try it.`, 'success');
+    window.projectManager?.showNotification?.(`${pack.title}: ${built.length} connected screens added${packRow ? ` in the row \u201c${rows.nameOf(packRow)}\u201d` : ''}. Press Play to try it.`, 'success');
   }
 
   // Same attributes prototype.js's setLink writes (data-proto-* — see its header)

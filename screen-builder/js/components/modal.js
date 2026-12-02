@@ -30,7 +30,7 @@ window.Components.modal = (() => {
     let revealQueued = false;
     const updateRevealButtons = () => {
         revealQueued = false;
-        document.querySelectorAll('#mockZone > .canvas-wrapper').forEach(wrapper => {
+        document.querySelectorAll('#mockZone .canvas-wrapper').forEach(wrapper => {
             const canvas = wrapper.querySelector(':scope > .canvas');
             const modal = canvas?.querySelector(':scope > .modal-wrapper');
             let btn = wrapper.querySelector(':scope > .modal-reveal-btn');
@@ -58,6 +58,8 @@ window.Components.modal = (() => {
                 ? 'Hide the modal (to edit the screen behind it; it still shows in play)'
                 : 'Show the modal (to edit it, or to have it in PNG exports)';
             btn.classList.toggle('reveal-compact', canvas.getBoundingClientRect().width < COMPACT_BELOW);
+            // Gone with the header's name (zoomed out that far; the ⋯ menu lists it then)
+            btn.classList.toggle('reveal-hidden', !!window.screenMenu?.labelHidden?.(wrapper));
         });
     };
     const scheduleReveal = () => {
@@ -75,7 +77,7 @@ window.Components.modal = (() => {
         });
         // Delegated: a duplicated screen's wrapper can carry a copy of the button
         document.addEventListener('click', (e) => {
-            const btn = e.target.closest?.('#mockZone > .canvas-wrapper > .modal-reveal-btn');
+            const btn = e.target.closest?.('#mockZone .canvas-wrapper > .modal-reveal-btn');
             if (!btn) return;
             e.stopPropagation();
             const modal = btn.parentElement.querySelector(':scope > .canvas > .modal-wrapper');
@@ -305,13 +307,7 @@ window.Components.modal = (() => {
 
             // Delete (×), as on every other component: removes it (editor.deleteComponent).
             // Saved modals from before it existed get one here.
-            let deleteBtn = modalWrapper.querySelector(':scope > .delete-btn');
-            if (!deleteBtn) {
-                deleteBtn = document.createElement('button');
-                deleteBtn.className = 'delete-btn';
-                deleteBtn.textContent = '×';
-                modalWrapper.appendChild(deleteBtn);
-            }
+            const deleteBtn = editor.ensureSpecialChrome(modalWrapper);
             if (!deleteBtn._modalDeleteBound) {
                 deleteBtn._modalDeleteBound = true;
                 deleteBtn.addEventListener('click', () => {

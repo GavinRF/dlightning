@@ -65,6 +65,9 @@ window.Components.keyboard = (() => {
         ':scope > .chatInput-container'
     ].join(', ');
 
+    // Labels on keys (variants.js marks them non-editable): letters, digits, emoji, dialer
+    const KEY_TEXT = '.keyboard-key, .keyboard-key *, .emoji-item, .emoji-category, .dialer-num, .dialer-letters';
+
     const keyboardOf = (canvas) => canvas?.querySelector(':scope > .keyboard-container') || null;
 
     const markChanged = (canvas, why) => {
@@ -106,7 +109,7 @@ window.Components.keyboard = (() => {
     let revealQueued = false;
     const updateRevealButtons = () => {
         revealQueued = false;
-        document.querySelectorAll('#mockZone > .canvas-wrapper').forEach(wrapper => {
+        document.querySelectorAll('#mockZone .canvas-wrapper').forEach(wrapper => {
             const canvas = wrapper.querySelector(':scope > .canvas');
             if (!canvas) return;
             const kb = keyboardOf(canvas);
@@ -125,6 +128,8 @@ window.Components.keyboard = (() => {
             // Zoomed out far enough that the label would crowd the row under the screen (hidden in
             // Connect mode)
             btn.classList.toggle('kb-reveal-compact', canvas.getBoundingClientRect().width < COMPACT_BELOW);
+            // Gone with the header's name (zoomed out that far; the ⋯ menu lists it then)
+            btn.classList.toggle('reveal-hidden', !!window.screenMenu?.labelHidden?.(wrapper));
             const open = !!kb && !kb.hasAttribute(MIN_ATTR);
             btn.classList.toggle('reveal-open', open);
             btn.setAttribute('aria-pressed', String(open));
@@ -150,7 +155,7 @@ window.Components.keyboard = (() => {
         });
         // Delegated: a duplicated screen's wrapper can carry a copy of the button
         document.addEventListener('click', (e) => {
-            const btn = e.target.closest?.('#mockZone > .canvas-wrapper > .kb-reveal-btn');
+            const btn = e.target.closest?.('#mockZone .canvas-wrapper > .kb-reveal-btn');
             if (!btn) return;
             e.stopPropagation();
             const canvas = btn.parentElement.querySelector(':scope > .canvas');
@@ -212,6 +217,14 @@ window.Components.keyboard = (() => {
             // Set the flag to track the component
             editor.keyboardAdded = true;
 
+            // Key labels aren't text to edit. Keyboards saved before variants.js marked them
+            // non-editable (or switched variant then) carry contenteditable on each key;
+            // the dialer's number display stays editable.
+            container.querySelectorAll(KEY_TEXT).forEach(el => {
+                el.removeAttribute('contenteditable');
+                el.classList.add('non-editable');
+            });
+
             // Initial setup of interactive elements
             const controls = editor.setupVariantControls(container, keyboardElement, 'keyboard');
 
@@ -220,6 +233,7 @@ window.Components.keyboard = (() => {
                 container._variantControls = controls;
             }
 
+            editor.ensureSpecialChrome(keyboardElement);
             editor.setupDeleteHandler(keyboardElement);
             setupMinButton(keyboardElement);
 

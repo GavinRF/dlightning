@@ -23,10 +23,8 @@ window.Components.chatInput = {
         const content = document.createElement('div');
         content.className = 'chatInput-content';
         content.innerHTML = variantHTML || setupVariants('chatInput')[0];
-        const deleteBtn = document.createElement('button');
-        deleteBtn.className = 'delete-btn';
-        deleteBtn.textContent = '×';
-        container.append(content, deleteBtn);
+        container.append(content);
+        editor.ensureSpecialChrome(container);   // its × + keyboard stop, before it's on the page
         return container;
     },
 
@@ -37,12 +35,7 @@ window.Components.chatInput = {
 
         // Rehydrated html (load, sync, undo) can carry dead copies of the editor chrome
         container.querySelectorAll('.color-swatch-container').forEach(s => s.remove());
-        if (!container.querySelector(':scope > .delete-btn')) {
-            const deleteBtn = document.createElement('button');
-            deleteBtn.className = 'delete-btn';
-            deleteBtn.textContent = '×';
-            container.appendChild(deleteBtn);
-        }
+        editor.ensureSpecialChrome(container);
 
         editor.setupVariantControls(container, content, 'chatInput');
         // The delete button goes through the normal special-component toggle so the
