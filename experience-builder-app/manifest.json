@@ -1,0 +1,23 @@
+{
+    "name": "Experience Builder",
+    "short_name": "Experience Builder",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#0137a7",
+    "theme_color": "#0137a7",
+    "description": "Capture customer insights and build case studies with your team.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/app_launcher_icon.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/app_launcher_icon.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
