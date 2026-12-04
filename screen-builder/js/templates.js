@@ -58,7 +58,7 @@
     { key: 'createPost',     cat: 'social', title: 'New Post',     blurb: 'Composer with photos and audience', tags: 'compose create write upload share' },
     { key: 'chatInbox',      cat: 'social', title: 'Chats',        blurb: 'Conversation list with stories', tags: 'inbox messages dm conversations' },
     { key: 'messaging',      cat: 'social', title: 'Messaging',    blurb: 'Chat with photos, reactions, and voice notes', tags: 'chat dm conversation inbox text' },
-    { key: 'template1',      cat: 'social', title: 'Profile',      blurb: 'Cover photo, bio, follow buttons, and a photo grid', tags: 'user account bio avatar social portfolio' },
+    { key: 'template1',      cat: 'social', title: 'My Profile',   blurb: 'Your photo, stats, Edit Profile, and Posts / Saved tabs', tags: 'user account bio avatar social portfolio me own' },
     { key: 'userProfile',    cat: 'social', title: 'User Profile', blurb: 'Someone else’s profile: message, follow, and posts', tags: 'user person member friend social follow' },
     // Shopping
     { key: 'ecommerce',      cat: 'shopping', title: 'Shop',           blurb: 'Promo, categories, and product cards', tags: 'store ecommerce products retail catalog' },
@@ -151,7 +151,7 @@
     { key: 'pack:auth',      cat: 'essentials', title: 'Sign-up Flow',     blurb: 'Splash, welcome, sign in, verify, and permissions', tags: 'auth onboarding login register splash',
       screens: ['splash', 'onboarding', 'login', 'verifyCode', 'permissions', 'success', 'forgotPassword'] },
     { key: 'pack:social',    cat: 'social', title: 'Social App',          blurb: 'Feed, explore, posting, chats, and profile', tags: 'instagram twitter community',
-      screens: ['social', 'postDetail', 'explore', 'createPost', 'chatInbox', 'messaging', 'template1', 'userProfile'] },
+      screens: ['social', 'postDetail', 'explore', 'createPost', 'chatInbox', 'messaging', 'template1', 'userProfile', 'editProfile'] },
     { key: 'pack:shop',      cat: 'shopping', title: 'Shopping App',      blurb: 'Browse, product, bag, delivery, checkout, tracking, and review', tags: 'ecommerce store retail',
       screens: ['ecommerce', 'productDetail', 'cart', 'delivery', 'checkout', 'orderPlaced', 'orderTracking', 'writeReview'] },
     { key: 'pack:food',      cat: 'food', title: 'Food Delivery App',     blurb: 'Restaurants, menu, order, live tracking, and rating', tags: 'delivery takeout doordash ubereats',
@@ -475,17 +475,24 @@
       preview.classList.toggle('tp-more', more);
     };
 
-    card.addEventListener('mouseenter', () => {
+    // Keyboard focus on the card glides it too (a11y: the hover-only reveal's twin).
+    const engaged = () => card.matches(':hover') || card.matches(':focus-visible');
+    const start = () => {
       manual = false;
       updateFade();
       // short pause so sweeping the pointer across the grid doesn't set everything moving
       stop();
       const delay = setTimeout(() => {
-        if (!manual && card.matches(':hover')) glideTo(preview.scrollHeight - preview.clientHeight, PREVIEW_SCROLL_PX_PER_SEC);
+        if (!manual && engaged()) glideTo(preview.scrollHeight - preview.clientHeight, PREVIEW_SCROLL_PX_PER_SEC);
       }, 350);
       card.addEventListener('mouseleave', () => clearTimeout(delay), { once: true });
-    });
-    card.addEventListener('mouseleave', () => { if (!manual) glideTo(0, PREVIEW_SCROLL_PX_PER_SEC * 6); });
+      card.addEventListener('blur', () => clearTimeout(delay), { once: true });
+    };
+    const back = () => { if (!manual && !engaged()) glideTo(0, PREVIEW_SCROLL_PX_PER_SEC * 6); };
+    card.addEventListener('mouseenter', start);
+    card.addEventListener('mouseleave', back);
+    card.addEventListener('focus', () => { if (card.matches(':focus-visible')) start(); });
+    card.addEventListener('blur', () => setTimeout(back));
     preview.addEventListener('wheel', () => { manual = true; stop(); }, { passive: true });
     preview.addEventListener('touchstart', () => { manual = true; stop(); }, { passive: true });
     preview.addEventListener('scroll', updateFade, { passive: true });
@@ -505,20 +512,21 @@
 
     //first check if user can create more canvases
   async function canCreateMoreCanvases(currentCanvasCount) {
-    // The editor's limits (ux-mock-bldr.js state: 2 signed out — unlimited on a local dev
-    // server — and 3 free), the same ones createNewCanvas enforces
+    // The editor's limits (ux-mock-bldr.js state: signed out, and free accounts' saved
+    // projects), the same ones createNewCanvas enforces
     const limits = editor.state;
+    if (editor.screenCapReached()) return false;
     if (!firebase.auth().currentUser && currentCanvasCount >= limits.signedOutScreenLimit) {
-      showAuthModal('Sign In to create more screens', 'Signed-in designers can save projects and add more screens!');
+      showAuthModal('Sign In to create more screens', 'It\'s free: build unlimited screens in your browser, and save 2 projects to your account.');
       return false;
     }
     
-    if (firebase.auth().currentUser && currentCanvasCount >= limits.freeScreenLimit) {
+    if (firebase.auth().currentUser && editor.inSavedProject() && currentCanvasCount >= limits.freeScreenLimit) {
       try {
         const isProAccount = await imageManager.checkProAccess(firebase.auth().currentUser.uid);   // cached + live
         
         if (!isProAccount) {
-          projectManager.showSubscriptionModal('Upgrade to Create Unlimited Screens', 'You\'ve reached the limit for free screens.');
+          projectManager.showSubscriptionModal('Upgrade to Create Unlimited Screens', `Free projects can have up to ${limits.freeScreenLimit} screens. To build bigger for free, open your browser project in My Projects.`);
           return false;
         }
       } catch (error) {
@@ -543,6 +551,8 @@
       placeRow = canCreate ? row : null;
       if (canCreate) {
         renderTemplatePreviews(templateModal);
+        // App packs are free in the browser project (canUsePacks): no PRO badges there
+        templateModal.classList.toggle('packs-free', !!firebase.auth().currentUser && !editor.inSavedProject());
         // each open starts with the full gallery
         const search = templateModal.querySelector('.template-search');
         search.value = '';
@@ -787,6 +797,8 @@
     type: 'icon', icon, size, color, ...(variant ? { variant } : {}),
     after: el => window.Components.icon.set(el, { glyph: icon, size, color }),
   });
+  // The icon of a success / confirmation screen: Halo, whose rings are 3.4x the glyph
+  const doneIcon = icon => bigIcon(icon, 40, undefined, 4);
 
   // Star rating (js/components/rating.js): variant 1 = score + stars + count
   const rated = (value, text, variant = 1) => ({
@@ -848,15 +860,21 @@
   };
 
   const TEMPLATES = {
-    template1: [ // Profile
+    // Your own profile (the Profile tab): centered photo, stats, Edit Profile, Posts / Saved tabs.
+    // Someone else's is userProfile (cover photo, Message / Follow)
+    template1: [ // My Profile
       { type: 'navbar', variant: 6, text: { '.nav-brand-text': 'Profile' } },
-      { type: 'image', variant: 1 }, // cover photo
-      { type: 'avatar', variant: 6, text: { '.avatar-text': 'Maya Patel', '.avatar-sub-txt': '@mayadesigns' } },
-      { type: 'paragraph', text: 'Product designer in Portland. Into film cameras, good coffee, and clean interfaces.' },
-      { type: 'chipGroup', text: { '[contenteditable="true"]': ['Design', 'Photography', 'Travel'] } },
-      { type: 'button', variant: 4, text: { [BTN]: ['MESSAGE', 'FOLLOW'] }, go: { [BTN]: ['messaging'] } },
-      { type: 'hzDivider', variant: 2, text: { '.hzRule-text': 'Recent work' } },
-      { type: 'imgGallery', variant: 2, go: { '.img-gallery-grid-item': ['postDetail', 'postDetail', 'postDetail'] } },
+      { type: 'adjustableSpace' },
+      { type: 'image', variant: 5 }, // round profile photo
+      { type: 'heading', level: 'h2', text: 'Maya Patel', after: center },
+      { type: 'paragraph', text: '@mayadesigns · Product designer in Portland', after: center },
+      { type: 'columns' },
+      { type: 'card2', variant: 6, column: 0, text: { 'h1': '128', '.card-text': 'Posts' }, after: el => setIcon(el, '.card-stat-header i', 'fas fa-image') },
+      { type: 'card2', variant: 6, column: 1, text: { 'h1': '2.4k', '.card-text': 'Followers' }, after: el => setIcon(el, '.card-stat-header i', 'fas fa-users') },
+      { type: 'button', variant: 4, text: { [BTN]: ['SHARE', 'EDIT PROFILE'] }, go: { [BTN]: [null, 'editProfile'] } },
+      { type: 'tabs', style: 'underline', text: { '.ui-tab': ['Posts', 'Saved'] } },
+      { type: 'imgGallery', variant: 2, go: { '.img-gallery-grid-item': ['postDetail', 'postDetail', 'postDetail'] }, tab: 0 },
+      { type: 'imgGallery', variant: 1, tab: 1 },
       SOCIAL_TABS,
     ],
 
@@ -1331,7 +1349,7 @@
     success: [
       { type: 'adjustableSpace' },
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-circle-check', 80),
+      doneIcon('fas fa-check'),
       { type: 'heading', text: "You're all set!", after: center },
       { type: 'paragraph', text: "Everything's confirmed. We've sent the details to your email.", after: center },
       { type: 'card2', variant: 3, text: { '.card-title': 'What happens next', '.card-text': 'You’ll get a reminder the day before. Need to change something? You can update it anytime.' } },
@@ -1453,7 +1471,7 @@
     testDone: [
       { type: 'adjustableSpace' },
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-flag-checkered', 72),
+      doneIcon('fas fa-flag-checkered'),
       { type: 'heading', level: 'h2', text: "That's the end of the test", after: both(center, column()) },
       { type: 'paragraph', text: 'Thank you! Your time and honest reactions help us make the app easier for everyone.', after: both(center, column()) },
       { type: 'card2', variant: 3, text: { '.card-title': 'One last thing', '.card-text': 'Tap Finish to wrap up. We may ask a few quick questions about how it went.' }, after: column() },
@@ -1550,7 +1568,7 @@
     orderPlaced: [
       { type: 'adjustableSpace' },
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-circle-check', 80),
+      doneIcon('fas fa-check'),
       { type: 'heading', text: 'Order placed!', after: center },
       { type: 'paragraph', text: 'Thanks, Jordan. Order #1042 is confirmed and a receipt is on its way to your inbox.', after: center },
       { type: 'card2', variant: 0, text: { '.card-title': 'Arriving Thu, Jun 12', '.card-text': 'Standard delivery to 221 Pine St, Portland' }, after: el => setIcon(el, '.card-icon-large i', 'fas fa-truck-fast') },
@@ -1647,7 +1665,7 @@
     transferDone: [
       { type: 'adjustableSpace' },
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-paper-plane', 72),
+      doneIcon('fas fa-paper-plane'),
       { type: 'heading', text: '$25.00 sent', after: center },
       { type: 'paragraph', text: 'Sam Chen will get it right away. Pizza night 🍕', after: center },
       { type: 'listItem', variant: 4, text: { '.usa': ['To', 'Sam Chen'] }, after: el => setIcon(el, '.icon-container i', 'fas fa-user') },
@@ -1736,7 +1754,7 @@
 
     workoutDone: [
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-trophy', 72),
+      doneIcon('fas fa-trophy'),
       { type: 'heading', text: 'Workout complete!', after: center },
       { type: 'paragraph', text: 'Full Body Strength · 46 min', after: center },
       { type: 'columns' },
@@ -2124,7 +2142,7 @@
 
     quizResult: [
       { type: 'adjustableSpace' },
-      bigIcon('fas fa-medal', 72),
+      doneIcon('fas fa-medal'),
       { type: 'heading', text: 'Nice work!', after: center },
       { type: 'paragraph', text: 'You got 4 of 5 right on Working with Arrays.', after: center },
       { type: 'columns' },
@@ -2556,20 +2574,22 @@
     }
   }
 
-  // App packs are Pro: they add several screens at once, past the free screen limit.
+  // App packs add several screens at once, past a free saved project's limit: Pro there, free
+  // for any signed-in user in the browser project.
   async function canUsePacks() {
     const user = firebase.auth().currentUser;
     if (!user) {
       showAuthModal('Sign in to use app packs', 'App packs build a whole app — every screen already connected — in one click.');
       return false;
     }
+    if (!editor.inSavedProject()) return true;
     try {
       if (await imageManager.checkProAccess(user.uid)) return true;
     } catch (err) {
       console.error('Error checking subscription status:', err);
       return false;
     }
-    projectManager.showSubscriptionModal('Upgrade to Use App Packs', 'App packs build a whole app — every screen already connected — in one click.');
+    projectManager.showSubscriptionModal('Upgrade to Use App Packs', 'App packs need Pro in a saved project. To try them free, open your browser project in My Projects.');
     return false;
   }
 
@@ -2583,6 +2603,7 @@
     const pack = PACKS_BY_KEY[packKey];
     if (!pack) return console.error(`Unknown app pack: ${packKey}`);
     if (!(await canUsePacks())) return;
+    if (editor.screenCapReached(pack.screens.length)) return;   // never half a pack
 
     // The pack's screens go into a row of their own, named after it, below the row it was
     // added from (js/screen-rows.js); without rows, in order after `after`

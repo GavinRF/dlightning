@@ -62,6 +62,16 @@ window.Components.sidebar = {
             e.stopPropagation();
             this.playSetOpen(root, !this.playIsOpen(root));
         });
+        root.querySelector('.sidebar-toggle')?.setAttribute('aria-label', 'Open / close menu');
+        root.querySelector('.sidebar-rail-btn')?.setAttribute('aria-label', 'Minimize / expand menu');
+        // The swipe's keyboard twin: Esc with focus in the open drawer closes it (or shrinks it
+        // to its rail) instead of leaving the player; the next Esc leaves as usual
+        if (!full) root._protoKey = (e) => {
+            if (e.key !== 'Escape' || !this.playIsOpen(root)) return false;
+            e.preventDefault();
+            this.playSetOpen(root, false);
+            return true;
+        };
         const panel = root.querySelector('.sidebar-panel');
         root.querySelector('.sidebar-nav')?.addEventListener('click', (e) => {
             if (panel?._protoDragged) return;   // a swipe, not a tap
@@ -263,11 +273,14 @@ window.Components.sidebar = {
         return wrap;
     },
 
+    // A <button>: drag it, or focus it and press ↑ ↓ (js/item-reorder.js)
     itemGrip() {
-        const grip = document.createElement('div');
+        const grip = document.createElement('button');
+        grip.type = 'button';
         grip.className = 'sidebar-item-grip';
         grip.title = 'Drag to reorder';
-        grip.innerHTML = '<i class="fas fa-grip-vertical"></i>';
+        grip.setAttribute('aria-label', 'Reorder item: up and down arrows move it');
+        grip.innerHTML = '<i class="fas fa-grip-vertical" aria-hidden="true"></i>';
         return grip;
     },
 
@@ -380,7 +393,8 @@ window.Components.sidebar = {
 
         // Item grip + × and "Add item" (shown on hover by CSS)
         nav.querySelectorAll('.sidebar-nav-item').forEach(item => {
-            if (!item.querySelector(':scope > .sidebar-item-grip')) item.prepend(this.itemGrip());
+            const grip = item.querySelector(':scope > .sidebar-item-grip');
+            if (grip?.tagName !== 'BUTTON') { grip?.remove(); item.prepend(this.itemGrip()); }
             if (!item.querySelector(':scope > .nav-item-delete')) item.appendChild(this.itemDeleteButton());
         });
         // Add Item + the Rail switch share a row under the items (.sidebar-add-row)

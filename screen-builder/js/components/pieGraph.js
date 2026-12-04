@@ -311,6 +311,9 @@ window.Components.pieGraph = (() => {
             // Attribute, not property: the property isn't serialized into saved HTML.
             labelInput.setAttribute('value', item.label);
 
+            // Keyboard stop (session-only, never saved): Enter / Space clicks it → the color modal
+            window.EDITOR_CHROME?.kbdClick(colorBox, `${item.label} color: Enter to change`);
+
             legendItem.append(colorBox, labelInput);
             legend.appendChild(legendItem);
         });
@@ -329,8 +332,10 @@ window.Components.pieGraph = (() => {
         modal.className = 'color-picker-modal-overlay';
         modal.innerHTML =
             '<div class="color-picker-modal-content">' +
-                '<button class="close-color-modal">×</button>' +
+                '<button type="button" class="close-color-modal" aria-label="Close">×</button>' +
                 '<div id="segment-color-picker"></div>' +
+                // the wheel's keyboard path (iro is mouse-only): types the active segment's color
+                '<label class="pie-color-hex"><span></span><input type="text" maxlength="7" spellcheck="false" autocomplete="off"></label>' +
                 '<div class="modal-color-list-con"></div>' +
             '</div>';
         modal.querySelector('.close-color-modal').addEventListener('click', closeColorPicker);
@@ -339,22 +344,63 @@ window.Components.pieGraph = (() => {
         picker.modal = modal;
         picker.pickerEl = modal.querySelector('#segment-color-picker');
         picker.listEl = modal.querySelector('.modal-color-list-con');
+        picker.hexEl = modal.querySelector('.pie-color-hex input');
+        const hex = picker.hexEl;
+        const apply = () => {
+            if (!picker.iro) return;
+            let v = hex.value.trim();
+            if (!v.startsWith('#')) v = '#' + v;
+            if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(ch => ch + ch).join('');
+            if (/^#[0-9a-f]{6}$/i.test(v) && v.toLowerCase() !== picker.iro.color.hexString.toLowerCase()) {
+                picker.iro.color.hexString = v.toLowerCase();   // color:change writes the graph
+            }
+            hex.value = picker.iro.color.hexString;
+        };
+        hex.addEventListener('change', apply);
+        hex.addEventListener('keydown', (e) => {
+            e.stopPropagation();   // not editor shortcuts
+            if (e.key === 'Enter') { e.preventDefault(); apply(); }
+        });
+    }
+
+    function syncHex() {
+        if (!picker.iro || !picker.hexEl) return;
+        const wrapper = picker.wrapper;
+        const label = (wrapper && readState(wrapper).segments[picker.iro.color.index]?.label) || 'Segment';
+        picker.hexEl.previousElementSibling.textContent = label;
+        picker.hexEl.setAttribute('aria-label', `${label} color, hex`);
+        if (document.activeElement !== picker.hexEl) picker.hexEl.value = picker.iro.color.hexString;
     }
 
     function closeColorPicker() {
+        const wrapper = picker.wrapper, index = picker.iro?.color.index;
+        const hadFocus = picker.modal?.contains(document.activeElement);
         if (picker.modal) picker.modal.style.display = 'none';
         picker.wrapper = null;
+        // The legend box that opened it was redrawn with the color: focus its replacement
+        // (a11y.js would aim at the detached one)
+        if (hadFocus && wrapper?.isConnected) setTimeout(() => {
+            const a = document.activeElement;
+            if (!a || a === document.body || picker.modal.contains(a)) {
+                wrapper.querySelectorAll('.pie-graph-legend-color-box')[index ?? 0]?.focus();
+            }
+        });
     }
 
     function renderColorList() {
         const wrapper = picker.wrapper;
         if (!wrapper || !picker.iro) return;
         const state = readState(wrapper);
+        const focused = document.activeElement;
+        const refocus = picker.listEl.contains(focused) ? [...picker.listEl.children].indexOf(focused) : null;
         picker.listEl.innerHTML = '';
         picker.iro.colors.forEach((color, index) => {
             if (!state.segments[index]) return;
-            const row = document.createElement('div');
-            row.style.cssText = 'display: flex; align-items: center; gap: 10px; cursor: pointer;';
+            const row = document.createElement('button');
+            row.type = 'button';
+            row.className = 'pie-color-row';
+            row.setAttribute('aria-pressed', index === picker.iro.color.index ? 'true' : 'false');
+            row.setAttribute('aria-label', `Edit ${state.segments[index].label} color, ${color.hexString}`);
             const swatch = document.createElement('div');
             swatch.style.cssText = `width: 20px; height: 20px; border-radius: 4px; background: ${color.hexString};`;
             const name = document.createElement('span');
@@ -364,9 +410,12 @@ window.Components.pieGraph = (() => {
             hex.style.cssText = 'color: gray; font-size: smaller; margin-left: auto;';
             hex.textContent = color.hexString;
             row.append(swatch, name, hex);
-            row.addEventListener('click', () => picker.iro.setActiveColor(index));
+            row.addEventListener('click', () => { picker.iro.setActiveColor(index); renderColorList(); });
             picker.listEl.appendChild(row);
         });
+        // A redraw replaced the focused row: focus its replacement
+        if (refocus != null) picker.listEl.children[refocus]?.focus();
+        syncHex();
     }
 
     function openColorPicker(wrapper, index) {

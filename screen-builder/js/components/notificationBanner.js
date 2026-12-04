@@ -117,7 +117,25 @@ window.Components.notificationBanner = (() => {
                 if (e.target.closest('[data-proto-action]')) return;
                 if (e.target.closest('.noti-close, .noti-btn-secondary')) dismiss();
             }, true);
-            banner.querySelectorAll('.noti-close, .noti-btn-secondary').forEach(el => { el.style.cursor = 'pointer'; });
+            const closers = banner.querySelectorAll('.noti-close, .noti-btn-secondary');
+            // Tab stops (Enter / Space click them: the player's playKeyboard)
+            closers.forEach(el => { el.style.cursor = 'pointer'; el.classList.add('proto-key'); });
+            if (closers.length === 1 && !closers[0].textContent.trim()) closers[0].setAttribute('aria-label', 'Dismiss');
+            // The swipe's keyboard twin: Delete / Backspace on the banner (or anything in it)
+            // dismisses. A banner with no stop of its own becomes one.
+            const keyDismiss = (e) => {
+                if (e.key !== 'Delete' && e.key !== 'Backspace') return false;
+                e.preventDefault();
+                dismiss();
+                return true;
+            };
+            if (!banner.matches('[data-proto-action]') && !closers.length) {
+                banner.setAttribute('tabindex', '0');
+                banner.setAttribute('role', 'group');
+                banner.setAttribute('aria-roledescription', 'notification');
+                banner.setAttribute('aria-label', `${banner.textContent.replace(/\s+/g, ' ').trim().slice(0, 80)} (Delete to dismiss)`);
+            }
+            banner._protoKey = keyDismiss;   // onKey looks for it from the focused element outward
 
             banner.style.touchAction = 'pan-y';
             banner.addEventListener('pointerdown', (e) => {

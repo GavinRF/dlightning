@@ -22,9 +22,17 @@
 //                     it (snaps to STEP px, Shift: 1px). One undo step (body.sb-icon-resizing
 //                     holds history's commit, js/history.js).
 //   .icon-size-ctrls  the size pill ("24"), at the bottom-left of the component, half on its edge
-//                     (the variant arrows keep the top, the swatches the bottom-right). A click
+//                     (the variant arrows keep the top, the swatches the bottom-right). Drag it up / down to resize; a click
 //                     opens #icon-size-pop: quick sizes (SIZES) + a typed px — the spacer's
 //                     size popover, same look (adjustableSpace.js).
+//
+// Options (js/component-options.js), both saved inside / on the glyph's <i>, so one place
+// serves every variant; variant switches carry them:
+//   Badge         .icon-badge: editable text on the glyph's / shape's top-right corner, a dot when empty
+//   Fill on tap   data-tap-toggle: the glyph is drawn as its outline and, in Play, each tap fills
+//                 it in / empties it (.tap-on, the player's copy only; a link on it still runs).
+//                 CSS does the drawing, so it works in every icon style. Only for glyphs that have
+//                 an outline twin (TAP_GLYPHS).
 // Only <button>s change on hover / refresh: the save observer ignores them (projectSys.js).
 window.Components = window.Components || {};
 
@@ -43,6 +51,34 @@ window.Components = window.Components || {};
         ['ring', 'Ring', '--icon-color', 'var(--color-primary)'],
         ['halo', 'Halo', '--icon-color', 'var(--color-primary)'],
     ];
+
+    // Every glyph Font Awesome Free (6.7) has both as solid and as outline, plus the picker's aliases
+    const TAP_GLYPHS = new Set(`
+        address-book address-card bell bell-slash bookmark building calendar calendar-check
+        calendar-days calendar-minus calendar-plus calendar-xmark chart-bar chess-bishop chess-king
+        chess-knight chess-pawn chess-queen chess-rook circle circle-check circle-dot circle-down
+        circle-left circle-pause circle-play circle-question circle-right circle-stop circle-up
+        circle-user circle-xmark clipboard clock clone closed-captioning comment comment-dots comments
+        compass copy copyright credit-card envelope envelope-open eye eye-slash face-angry face-dizzy
+        face-flushed face-frown face-frown-open face-grimace face-grin face-grin-beam
+        face-grin-beam-sweat face-grin-hearts face-grin-squint face-grin-squint-tears face-grin-stars
+        face-grin-tears face-grin-tongue face-grin-tongue-squint face-grin-tongue-wink face-grin-wide
+        face-grin-wink face-kiss face-kiss-beam face-kiss-wink-heart face-laugh face-laugh-beam
+        face-laugh-squint face-laugh-wink face-meh face-meh-blank face-rolling-eyes face-sad-cry
+        face-sad-tear face-smile face-smile-beam face-smile-wink face-surprise face-tired file
+        file-audio file-code file-excel file-image file-lines file-pdf file-powerpoint file-video
+        file-word file-zipper flag floppy-disk folder folder-closed folder-open font-awesome futbol gem
+        hand hand-back-fist hand-lizard hand-peace hand-point-down hand-point-left hand-point-right
+        hand-point-up hand-pointer hand-scissors hand-spock handshake hard-drive heart hospital
+        hourglass hourglass-half id-badge id-card image images keyboard lemon life-ring lightbulb map
+        message money-bill-1 moon newspaper note-sticky object-group object-ungroup paper-plane paste
+        pen-to-square rectangle-list rectangle-xmark registered share-from-square snowflake square
+        square-caret-down square-caret-left square-caret-right square-caret-up square-check square-full
+        square-minus square-plus star star-half star-half-stroke sun thumbs-down thumbs-up trash-can
+        user window-maximize window-minimize window-restore edit question-circle
+    `.trim().split(/\s+/).map(n => `fa-${n}`));
+    const canTap = glyph => [...glyph.classList].some(c => TAP_GLYPHS.has(c));
+    const BADGE_MAX = 4;
 
     // Markup of one variant. glyph / size / color default to the variant's own.
     function markup(variant = 0, { glyph = GLYPH, size = DEFAULT, color } = {}) {
@@ -107,15 +143,57 @@ window.Components = window.Components || {};
         const glyph = glyphOf(root);
         if (!glyph || !classes) return;
         glyph.className = variantOf(root) ? classes : `${classes} icon-container`;
+        checkTap(glyph);
     }
 
-    // Templates: { glyph, size, color } on an icon (or anything containing one)
-    function set(el, { glyph, size, color } = {}) {
+    // ---- options: badge, fill on tap ----------------------------------------------------------
+    const badgeOf = glyph => glyph?.querySelector(':scope > .icon-badge') || null;
+
+    // text: the badge's text ('' = a dot), null = no badge
+    function setBadge(root, text) {
+        const glyph = glyphOf(root);
+        if (!glyph) return;
+        badgeOf(glyph)?.remove();
+        if (text == null) return;
+        const badge = document.createElement('span');
+        badge.className = 'icon-badge usa';
+        badge.setAttribute('contenteditable', 'true');
+        badge.setAttribute('spellcheck', 'false');
+        badge.textContent = text;
+        glyph.appendChild(badge);
+    }
+
+    // A new glyph with no outline twin can't fill in on tap (also called by the icon picker)
+    function checkTap(glyph) {
+        if (glyph.hasAttribute('data-tap-toggle') && !canTap(glyph)) glyph.removeAttribute('data-tap-toggle');
+    }
+
+    const editedBadge = e => e.target.closest?.('#mockZone .icon-badge');
+    document.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && editedBadge(e)) { e.preventDefault(); e.target.blur(); }
+    });
+    document.addEventListener('input', e => {
+        const badge = editedBadge(e);
+        if (!badge || badge.textContent.length <= BADGE_MAX) return;
+        badge.textContent = badge.textContent.slice(0, BADGE_MAX);
+        const sel = getSelection();
+        sel.selectAllChildren(badge);
+        sel.collapseToEnd();
+    });
+    // Emptied: drop the <br> browsers leave, so it's :empty (a dot)
+    document.addEventListener('focusout', e => {
+        const badge = editedBadge(e);
+        if (badge && !badge.textContent.trim()) badge.textContent = '';
+    });
+
+    // Templates: { glyph, size, color, badge } on an icon (or anything containing one)
+    function set(el, { glyph, size, color, badge } = {}) {
         const root = rootOf(el);
         if (!root) return;
         if (glyph) setGlyph(root, glyph);
         if (size) setSize(root, size);
         if (color) setColor(root, color);
+        if (badge !== undefined) setBadge(root, badge);
     }
 
     // ---- chrome ------------------------------------------------------------------------------
@@ -141,7 +219,7 @@ window.Components = window.Components || {};
     function buildSizeCtrls() {
         const group = document.createElement('div');
         group.className = 'icon-size-ctrls';
-        group.appendChild(button('icon-size-px', '', 'Icon size: quick sizes or type one'));
+        group.appendChild(button('icon-size-px', '', 'Icon size: drag up / down, or click for quick sizes'));
         return group;
     }
 
@@ -161,15 +239,18 @@ window.Components = window.Components || {};
         const ctrl = e.target.closest?.(CONTROLS);
         if (!ctrl || !ctrl.closest('.canvas')) return;
         e.stopPropagation();      // not a component drag (Sortable), a pan or the icon picker
-        if (!ctrl.classList.contains('icon-resize-handle')) return;
+        // The corner (diagonal) or the size pill (up / down, like the spacer's; a plain click opens its popover)
+        const pill = e.target.closest('.icon-size-px');
+        const grip = pill || ctrl;
+        if (!pill && !ctrl.classList.contains('icon-resize-handle')) return;
         const root = ctrl.closest('.iconContainerClass');
         const box = boxOf(root);
         if (!box) return;
         // Zoom is a transform: pointer px → the icon's own px
         const scale = box.getBoundingClientRect().width / (box.offsetWidth || 1) || 1;
-        drag = { root, grip: ctrl, scale, pointerId: e.pointerId, x: e.clientX, y: e.clientY,
+        drag = { root, grip, pill, scale, pointerId: e.pointerId, x: e.clientX, y: e.clientY,
                  size: sizeOf(root), box: box.offsetWidth || sizeOf(root), moved: false };
-        ctrl.setPointerCapture(e.pointerId);
+        grip.setPointerCapture(e.pointerId);
         e.preventDefault();
     }, true);
 
@@ -181,9 +262,13 @@ window.Components = window.Components || {};
             drag.moved = true;
             closePop();
             document.body.classList.add('sb-icon-resizing');
+            if (drag.pill) {
+                document.body.classList.add('sb-icon-resizing-ns');
+                drag.pill.parentElement.classList.add('open');   // stays shown while dragged
+            }
         }
-        // Diagonal: the box's new width from the mean of both axes; the glyph scales with it
-        const box = drag.box + ((dx + dy) / 2) / drag.scale;
+        // The box's new width, from the mean of both axes (pill: down = bigger); the glyph scales with it
+        const box = drag.box + (drag.pill ? dy : (dx + dy) / 2) / drag.scale;
         let size = drag.size * box / drag.box;
         if (!e.shiftKey) size = Math.round(size / STEP) * STEP;
         setSize(drag.root, size);
@@ -191,9 +276,10 @@ window.Components = window.Components || {};
 
     function endDrag(e) {
         if (!drag || (e && e.pointerId !== undefined && e.pointerId !== drag.pointerId)) return;
-        const { grip, moved } = drag;
+        const { grip, pill, moved } = drag;
         if (grip.hasPointerCapture?.(drag.pointerId)) grip.releasePointerCapture(drag.pointerId);
-        document.body.classList.remove('sb-icon-resizing');
+        document.body.classList.remove('sb-icon-resizing', 'sb-icon-resizing-ns');
+        if (moved) pill?.parentElement.classList.remove('open');
         drag = null;
         if (moved) {
             swallowClick = true;
@@ -324,6 +410,8 @@ window.Components = window.Components || {};
                 color: color && color !== SHAPES[variantOf(root)][3] ? color : null,
                 align: root.style.justifyContent || '',
                 alignment: root.getAttribute('data-alignment'),
+                badge: badgeOf(glyph),
+                tap: glyph.hasAttribute('data-tap-toggle'),
             };
         },
 
@@ -333,7 +421,13 @@ window.Components = window.Components || {};
             if (kept) {
                 setGlyph(root, kept.glyph);
                 const glyph = glyphOf(root);
-                if (glyph) glyph.style.fontSize = `${kept.size}px`;
+                if (glyph) {
+                    glyph.style.fontSize = `${kept.size}px`;
+                    glyph.toggleAttribute('data-tap-toggle', kept.tap);
+                    // the badge itself moves over (a variant seen before may bring an old one)
+                    badgeOf(glyph)?.remove();
+                    if (kept.badge) glyph.appendChild(kept.badge);
+                }
                 if (kept.color) setColor(root, kept.color);
                 if (kept.align) root.style.justifyContent = kept.align;
                 if (kept.alignment) root.setAttribute('data-alignment', kept.alignment);
@@ -384,6 +478,54 @@ window.Components = window.Components || {};
             return createAlignmentControls(root);
         },
 
+        // Option toggles (js/component-options.js)
+        options(content) {
+            const root = rootOf(content);
+            const glyph = glyphOf(root);
+            if (!glyph) return [];
+            const badge = badgeOf(glyph);
+            const tap = glyph.hasAttribute('data-tap-toggle');
+            return [
+                { key: 'badge', icon: 'fas fa-bell', title: badge ? 'Remove the badge' : 'Add a badge',
+                  on: !!badge, toggle() {
+                      if (badge) return setBadge(root, null);
+                      setBadge(root, '3');
+                      const added = badgeOf(glyph);   // selected: type to replace, Delete for a dot
+                      added.focus({ preventScroll: true });
+                      getSelection()?.selectAllChildren(added);
+                  } },
+                canTap(glyph)
+                    ? { key: 'tap', icon: 'fas fa-circle-dot', title: tap ? 'Don\u2019t fill in when tapped' : 'Outline, fills in when tapped (in Play)',
+                        on: tap, toggle: () => glyph.toggleAttribute('data-tap-toggle', !tap) }
+                    : { key: 'tap', icon: 'fas fa-circle-dot', title: 'Fill in when tapped: needs an icon with an outline (heart, star, bell\u2026)',
+                        disabled: true },
+            ];
+        },
+
+        // Prototype player (on its copy of the screen): a tap fills the glyph in / empties it. With
+        // a link on the icon or around it, the player calls tap() before running the link.
+        play(container) {
+            const root = rootOf(container);
+            const glyph = glyphOf(root);
+            if (!glyph?.hasAttribute('data-tap-toggle') || glyph._playBound) return;
+            glyph._playBound = true;
+            if (glyph.closest('[data-proto-action], [data-proto-message]')) return;
+            const box = boxOf(root);
+            box.classList.add('proto-tap');
+            box.setAttribute('aria-pressed', 'false');
+            box.addEventListener('click', () => {
+                this.tap(box);
+                box.setAttribute('aria-pressed', String(glyph.classList.contains('tap-on')));
+            });
+        },
+        tap(el) {
+            const glyph = el.closest?.('.iconContainerClass')?.querySelector('i[data-tap-toggle]');
+            if (!glyph) return;
+            glyph.classList.toggle('tap-on');
+            glyph.animate?.([{ transform: 'scale(1)' }, { transform: 'scale(1.25)' }, { transform: 'scale(1)' }], { duration: 180 });
+        },
+
+        checkTap,
         set, setSize, setColor, sizeOf: el => sizeOf(rootOf(el)),
     };
 })();

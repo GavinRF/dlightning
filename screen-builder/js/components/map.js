@@ -220,6 +220,9 @@ window.Components.map = (() => {
     }
 
     const closePanel = () => {
+        // Opened from the keyboard (a marker's Enter): focus goes back to that marker
+        const back = panel?._opener;
+        if (back?.isConnected && panel.contains(document.activeElement)) back.focus({ preventScroll: true });
         panel?.remove();
         panel = null;
         ring?.remove();
@@ -397,6 +400,60 @@ window.Components.map = (() => {
         });
     }
 
+    // Keyboard twin of the marker drag (docs/accessibility-audit.md). When focus enters a map's
+    // component, its movable markers become stops (session-only: EDITOR_CHROME.kbdStop, never
+    // saved; made then because the map has no setup() to run on load / undo / live sync).
+    // ⌥ + arrows on a marker (or its icon) move it 1% of the map (⌥⇧ 5%); Enter / Space on a
+    // place opens its preview editor, focused, with Esc back to the marker.
+    if (!window.__mapMarkerKeysInstalled) {
+        window.__mapMarkerKeysInstalled = true;
+        const movable = (m) => m && !m.hasAttribute('data-map-fixed') && m.closest('#mockZone .canvas') && !m.closest('.proto-frame');
+        document.addEventListener('focusin', (e) => {
+            const comp = e.target.closest?.('#mockZone .component-container');
+            comp?.querySelectorAll('.map-view .map-marker:not([data-sb-kbd])').forEach(m => {
+                if (!movable(m)) return;
+                const name = isPlaceMarker(m) ? placeOf(m).name : 'Marker';
+                window.EDITOR_CHROME?.kbdStop(m, {
+                    role: 'button', 'aria-roledescription': 'map marker',
+                    'aria-label': `${name}: Alt + arrow keys move it${isPlaceMarker(m) ? ', Enter edits its preview' : ''}`
+                });
+            });
+        });
+        document.addEventListener('keydown', (e) => {
+            const m = e.target.closest?.('.map-marker');
+            if (!movable(m) || e.metaKey || e.ctrlKey) return;
+            if (e.target.closest('[contenteditable="true"]')) return;   // the chip's text keeps its keys
+            const mapView = m.closest('.map-view');
+            if ((e.key === 'Enter' || e.key === ' ') && e.target === m && !e.altKey) {
+                if (!isPlaceMarker(m)) return;
+                e.preventDefault();
+                e.stopPropagation();
+                openPanel(mapView, m);
+                if (panel) {
+                    panel._opener = m;
+                    (panel.querySelector('.mpe-places .active') || panel.querySelector('button'))?.focus();
+                }
+                return;
+            }
+            const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+            if (!d || !e.altKey) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();   // not ⌥↑ ↓ for the whole component (shortcuts.js)
+            const step = e.shiftKey ? 5 : 1;
+            const at = (prop, axisSize, offset) => {
+                const v = parseFloat(m.style[prop]);
+                if (m.style[prop].endsWith('%') && Number.isFinite(v)) return v;
+                return axisSize ? (offset / axisSize) * 100 : 50;   // px or unset: from where it sits
+            };
+            const left = at('left', mapView.offsetWidth, m.offsetLeft);
+            const top = at('top', mapView.offsetHeight, m.offsetTop);
+            m.style.left = `${Math.max(0, Math.min(100, left + d[0] * step)).toFixed(1)}%`;
+            m.style.top = `${Math.max(0, Math.min(100, top + d[1] * step)).toFixed(1)}%`;
+            if (panel?._marker === m) placeRing(m);
+            changed(m);
+        }, true);
+    }
+
     // --- prototype: pan / zoom / pick a place ---------------------------------------
     const MIN_Z = 1, MAX_Z = 3.375, STEP = 1.5;
 
@@ -456,6 +513,9 @@ window.Components.map = (() => {
                 mapView.appendChild(sheet);
             }
             sheet.innerHTML = cardHTML(placeOf(m));
+            // The close × as a Tab stop (a play hook's stop: set by hand, playKeyboard has run)
+            const x = sheet.querySelector('.map-sheet-close');
+            if (x) Object.entries({ tabindex: '0', role: 'button', 'aria-label': 'Close', 'data-proto-kbd': '' }).forEach(([k, v]) => x.setAttribute(k, v));
             selected?.classList.remove('map-selected');
             selected = m;
             m.classList.add('map-selected');
@@ -601,6 +661,54 @@ window.Components.map = (() => {
             // Tap on the map itself dismisses the preview
             if (!e.target.closest('.map-eta-card, [data-proto-action]')) closePlace();
         });
+
+        // Keyboard (the player's _protoKey, from the focused element outward): the view is a
+        // stop where ← → ↑ ↓ pan (the drag's twin), + / − zoom, Esc closes a place's card.
+        // Zoom / locate buttons, places and Go are stops (Enter / Space click them: playKeyboard).
+        mapView.querySelectorAll('[data-map-action], .map-eta-go').forEach(el => {
+            if (el.closest('[data-proto-action]')) return;
+            el.classList.add('proto-key');
+            if (el.title) el.setAttribute('aria-label', el.title);
+        });
+        mapView.querySelectorAll('.map-chip, .map-pin').forEach(m => {
+            if (!canPreview(m) && !m.classList.contains('map-chip')) return;
+            m.classList.add('proto-key');
+            if (isPlaceMarker(m)) m.setAttribute('aria-label', placeOf(m).name);
+        });
+        if (!mapView.hasAttribute('tabindex')) {
+            mapView.setAttribute('tabindex', '0');
+            mapView.setAttribute('role', 'group');
+            mapView.setAttribute('aria-roledescription', 'map');
+            mapView.setAttribute('aria-label', 'Map: arrow keys move it, plus and minus zoom');
+        }
+        const PAN = 40;
+        mapView._protoKey = (e) => {
+            if (e.metaKey || e.ctrlKey || e.altKey) return false;
+            if (e.key === 'Escape' && selected) {
+                e.preventDefault();
+                const was = selected;
+                closePlace();
+                if (mapView.contains(document.activeElement) || document.activeElement === document.body) was.focus?.({ preventScroll: true });
+                return true;
+            }
+            // Arrows / + − only on the map itself (inside, a card's fields keep theirs)
+            if (e.target !== mapView) return false;
+            const pan = { ArrowLeft: [PAN, 0], ArrowRight: [-PAN, 0], ArrowUp: [0, PAN], ArrowDown: [0, -PAN] }[e.key];
+            if (pan) {
+                e.preventDefault();
+                x += pan[0] * (e.shiftKey ? 3 : 1);
+                y += pan[1] * (e.shiftKey ? 3 : 1);
+                clamp();
+                apply();
+                return true;
+            }
+            if (e.key === '+' || e.key === '=' || e.key === '-' || e.key === '_') {
+                e.preventDefault();
+                zoomAt(e.key === '-' || e.key === '_' ? z / STEP : z * STEP);
+                return true;
+            }
+            return false;
+        };
 
         mapView.addEventListener('dblclick', (e) => {
             if (e.target.closest('[data-map-action], [data-proto-action], .map-sheet, .map-eta-card, .map-marker')) return;

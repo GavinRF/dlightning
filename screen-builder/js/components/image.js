@@ -1,13 +1,4 @@
-// IMAGE component (variants.js 'image') + the shared component option toggles.
-//
-// Option toggles: a type lists the on / off options its current variant has with
-// `window.Components.<type>.options(content)` → [{ key, icon, title, on, toggle() }]. The
-// buttons (.opt-btn: editor chrome, EDITOR_CHROME.ALL) sit left of the duplicate button
-// (ux-mock-bldr.css) and are synced to that list when the pointer enters or clicks a
-// component, so loads, duplicates, variant switches and undo need no setup. An option's
-// state lives in the component's saved html (an element or attribute), so it saves, syncs
-// and undoes like any edit. Users: the image's Caption (below), the gallery strip's Circles /
-// Labels (imgGallerySetup.js).
+// IMAGE component (variants.js 'image'). Its Caption option: js/component-options.js shows it.
 //
 // Before / after (the image's 4th variant): .ui-image-compare holds both images; the after
 // one is clipped right of the root's inline --split (CSS). In the editor the handle drags
@@ -16,67 +7,12 @@
 (function () {
     window.Components = window.Components || {};
 
-    // ---- option toggles (editor) ------------------------------------------------------------
-
     const inDesign = (el) => !!el?.closest?.('#mockZone') && !el.closest('.proto-screen, .preview-component');
 
-    function optionsOf(container) {
-        const api = window.Components[container.getAttribute('data-component-type')];
-        const content = container.querySelector(':scope > .component-content');
-        if (!content || typeof api?.options !== 'function') return [];
-        try { return api.options(content) || []; } catch (err) { console.warn('component options failed', err); return []; }
-    }
-
-    function renderOptions(container) {
-        const opts = optionsOf(container);
-        const sig = opts.map(o => `${o.key}:${o.on ? 1 : 0}`).join(',');
-        const have = [...container.querySelectorAll(':scope > .opt-btn')];
-        if (have.length === opts.length && have.map(b => b.dataset.sig).join(',') === sig) return;
-        have.forEach(b => b.remove());
-        const content = container.querySelector(':scope > .component-content');
-        opts.forEach((o, i) => {
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = `opt-btn non-editable${o.on ? ' is-on' : ''}`;
-            b.dataset.opt = o.key;
-            b.dataset.sig = `${o.key}:${o.on ? 1 : 0}`;
-            b.style.setProperty('--opt-i', i);
-            b.title = o.title;
-            b.setAttribute('aria-label', o.title);
-            b.setAttribute('aria-pressed', String(!!o.on));
-            b.innerHTML = `<i class="${o.icon}"></i>`;
-            container.insertBefore(b, content);
-        });
-    }
-
-    const containerOf = (el) => el?.closest?.('.component-container[data-component-type]');
-
-    let hovered = null;
     document.addEventListener('mouseover', (e) => {
-        const c = containerOf(e.target);
-        if (c === hovered) return;
-        hovered = c;
-        if (c && inDesign(c)) { renderOptions(c); kbdHandles(c); }
+        const container = e.target.closest?.('.component-container[data-component-type]');
+        if (container && inDesign(container)) kbdHandles(container);
     });
-
-    document.addEventListener('click', (e) => {
-        const btn = e.target.closest?.('.opt-btn');
-        if (btn) {
-            e.preventDefault();
-            e.stopPropagation();
-            const container = btn.parentElement;
-            const opt = optionsOf(container).find(o => o.key === btn.dataset.opt);
-            if (!opt) return;
-            opt.toggle();
-            const canvasId = container.closest('.canvas-wrapper')?.getAttribute('data-canvas-id');
-            if (canvasId) window.projectManager?.addCanvasToChanged?.(canvasId, `Option ${opt.key} changed`);
-            renderOptions(container);
-            return;
-        }
-        // A click inside a component (variant arrows, deletes…) can change which options apply
-        const c = containerOf(e.target);
-        if (c && inDesign(c)) setTimeout(() => c.isConnected && renderOptions(c), 0);
-    }, true);
 
     // ---- caption ---------------------------------------------------------------------------
 
@@ -137,7 +73,7 @@
     const splitText = (compare) => `${Math.round(parseFloat(compare.style.getPropertyValue('--split')) || 50)}% before`;
 
     // Editor: the handle is a slider (session-only: EDITOR_CHROME.kbdStop, so it's never saved
-    // or in Play), made when its component is hovered or gets keyboard focus (renderOptions)
+    // or in Play), made when its component is hovered or gets keyboard focus
     function kbdHandles(container) {
         container.querySelectorAll('.ui-image-compare-handle:not([data-sb-kbd])').forEach(h => {
             const compare = h.closest('.ui-image-compare');

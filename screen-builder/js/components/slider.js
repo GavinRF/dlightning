@@ -219,7 +219,19 @@ window.Components.slider = (() => {
                     area.addEventListener('pointermove', update);
                     area.addEventListener('pointerup', end);
                     area.addEventListener('pointercancel', end);
+                    syncs.forEach(sync => sync?.());
                 });
+                // Keyboard: each thumb is a slider (← → one step, ⇧ ten), via the player's _protoKey
+                const c = cfg(sliderEl);
+                const thumbs = [...sliderEl.querySelectorAll('.cs-thumb')];
+                const p = sliderEl.dataset.prefix || '', sfx = sliderEl.dataset.suffix || '';
+                const syncs = thumbs.map((thumb, i) => window.prototypeMode?.playSlider?.(thumb, {
+                    label: thumbs.length > 1 ? (i ? 'Maximum' : 'Minimum') : 'Value',
+                    min: c.min, max: c.max, step: c.step, big: c.step * 10,
+                    get: () => num(thumb, 'value', c.min),
+                    set: (v) => { thumb.dataset.value = String(+(Math.round((v - c.min) / c.step) * c.step + c.min).toFixed(4)); render(sliderEl); },
+                    text: (v) => `${p}${v}${sfx}`
+                }));
             });
         },
 

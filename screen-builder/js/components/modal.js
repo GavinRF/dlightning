@@ -215,6 +215,14 @@ window.Components.modal = (() => {
             this.playSetOpen(root, startOpen);
             const closeBtn = root.querySelector('div[style*="width: calc(100% - 46px)"] > div');
             closeBtn?.addEventListener('click', () => this.playSetOpen(root, false));
+            // Keyboard: the × is a Tab stop (playKeyboard), Esc with focus in the open modal closes it
+            if (closeBtn) { closeBtn.classList.add('proto-key'); closeBtn.setAttribute('aria-label', 'Close'); }
+            root._protoKey = (e) => {
+                if (e.key !== 'Escape' || !this.playIsOpen?.(root)) return false;
+                e.preventDefault();
+                this.playSetOpen(root, false);
+                return true;
+            };
             root.addEventListener('click', (e) => { if (e.target === root) this.playSetOpen(root, false); });
         },
 

@@ -31,7 +31,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
 <link id="google-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700|Roboto+Condensed:ital,wght@0,600;1,600|Open+Sans:400,700|Lato:400,700|Montserrat:400,700|Poppins:400,700|Raleway:400,700|Nunito:400,700|Playfair+Display:ital,wght@400,700|Source+Sans+Pro:400,700|Rubik:400,700&display=swap">
-<link rel="stylesheet" href="css/styles.min.css?v=05c367b303">
+<link rel="stylesheet" href="css/styles.min.css?v=1aae3b3e7b">
 
 <script src=" https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js "></script>
 <!-- <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> -->
@@ -144,7 +144,7 @@
 
         <!-- // BASICS  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Basics</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Basics<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="adjustable space" class="component-btn" data-component="adjustableSpace" data-rail-label="Space">
                     <i class="fas fa-arrows-alt-v"></i> 
@@ -198,7 +198,7 @@
 
         <!-- // LAYOUT  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Layout</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Layout<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="color block" class="component-btn" data-component="colorBlock" data-rail-label="Color" style="border-radius: 0px;">
                     <i style="font-size: 16px;" class="fa-solid fa-fill-drip"></i> 
@@ -218,7 +218,7 @@
 
         <!-- // TEXT ELEMENTS  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Text Elements</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Text Elements<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
                 <div class="comp-btn-wrap">
                 <button title="heading" class="component-btn" data-component="heading" data-rail-label="Heading">
                     <i class="fas fa-heading"></i> 
@@ -259,9 +259,9 @@
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div>
         </div>
-        <!-- // FORM ELEMENTS  -->
+        <!-- // FORM FIELDS (boxes that are filled in)  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Form Inputs</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Form Fields<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
 
             <div class="comp-btn-wrap">
                 <button class="component-btn" data-component="input" data-rail-label="Input" title="text input">
@@ -288,17 +288,25 @@
             </div>
 
             <div class="comp-btn-wrap">
-                <button class="component-btn" data-component="checkbox" data-rail-label="Checkbox" title="checkbox">
-                    <i class="fas fa-check-square"></i> 
-                    Checkbox
+                <button title="dropdown" class="component-btn" data-component="dropdown" data-rail-label="Dropdown">
+                    <i class="fa-solid fa-chevron-down"></i> 
+                    Dropdown
                 </button>
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div>
 
             <div class="comp-btn-wrap">
-                <button title="radio button" class="component-btn" data-component="radio" data-rail-label="Radio">
-                    <i class="fas fa-dot-circle"></i> 
-                    Radio Button
+                <button title="date picker" class="component-btn" data-component="datePicker" data-rail-label="Date">
+                    <i class="fas fa-calendar-alt"></i> 
+                    Date Picker
+                </button>
+                <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
+            </div>
+
+            <div class="comp-btn-wrap">
+                <button title="file upload" class="component-btn" data-component="fileUpload" data-rail-label="Upload">
+                    <i class="fas fa-file-upload"></i> 
+                    File Upload
                 </button>
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div>
@@ -310,11 +318,24 @@
                 </button>
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div> -->
+        </div>
+
+        <!-- // FORM CONTROLS (tapped or dragged)  -->
+        <div class="btn-class-group">
+            <button type="button" class="groupLabel" aria-expanded="true">Form Controls<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
 
             <div class="comp-btn-wrap">
-                <button title="dropdown" class="component-btn" data-component="dropdown" data-rail-label="Dropdown">
-                    <i class="fa-solid fa-chevron-down"></i> 
-                    Dropdown
+                <button class="component-btn" data-component="checkbox" data-rail-label="Checkbox" title="checkbox">
+                    <i class="fas fa-check-square"></i> 
+                    Checkbox
+                </button>
+                <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
+            </div>
+
+            <div class="comp-btn-wrap">
+                <button title="radio button" class="component-btn" data-component="radio" data-rail-label="Radio">
+                    <i class="fas fa-dot-circle"></i> 
+                    Radio Button
                 </button>
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div>
@@ -342,22 +363,6 @@
                 </button>
                 <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
             </div>
-
-            <div class="comp-btn-wrap">
-                <button title="date picker" class="component-btn" data-component="datePicker" data-rail-label="Date">
-                    <i class="fas fa-calendar-alt"></i> 
-                    Date Picker
-                </button>
-                <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
-            </div>
-
-            <div class="comp-btn-wrap">
-                <button title="file upload" class="component-btn" data-component="fileUpload" data-rail-label="Upload">
-                    <i class="fas fa-file-upload"></i> 
-                    File Upload
-                </button>
-                <button class="preview-trigger" title="preview"><i class="toggle-icon fa-solid fa-chevron-down"></i></button>
-            </div>
         </div>
     </div>
 
@@ -367,7 +372,7 @@
 
         <!-- // NAVIGATION  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Navigation</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Navigation<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="top nav" class="component-btn" data-component="navbar" data-rail-label="Top Nav" style="border-bottom: 4px solid rgba(255, 255, 255, .15); border-radius: 5px 5px 0 0;">
                     <i class="fas fa-bars"></i> 
@@ -416,7 +421,7 @@
 
         <!-- // PAGE SECTIONS  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Page Sections</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Page Sections<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="hero" class="component-btn" data-component="hero" data-rail-label="Hero">
                     <i class="fa-solid fa-mattress-pillow fa-rotate-90"></i> 
@@ -452,7 +457,7 @@
 
         <!-- // FEEDBACK  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Feedback</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Feedback<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="alert" class="component-btn" data-component="alert" data-rail-label="Alert">
                     <i class="fas fa-exclamation-triangle"></i> 
@@ -495,7 +500,7 @@
         </div>
 
         <div class="btn-class-group">
-            <label class="groupLabel">Cards</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Cards<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="img card" class="component-btn" data-component="card" data-rail-label="Img Card">
                     <i class="fa-regular fa-window-maximize"></i> 
@@ -535,7 +540,7 @@
         </div>
 
         <div class="btn-class-group">
-            <label class="groupLabel">Media</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Media<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="gallery" class="component-btn" data-component="imgGallery" data-rail-label="Gallery">
                     <i class="fas fa-images"></i> 
@@ -571,7 +576,7 @@
         </div>
         <!-- // DATA DISPLAY  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Data Display</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Data Display<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="avatar" class="component-btn" data-component="avatar" data-rail-label="Avatar">
                     <i class="fas fa-user-circle"></i> 
@@ -599,7 +604,7 @@
 
         <!-- // OVERLAYS  -->
         <div class="btn-class-group">
-            <label class="groupLabel">Overlays</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Overlays<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="modal" class="component-btn" data-component="modal" data-rail-label="Modal">
                     <i class="fas fa-square-up-right"></i> 
@@ -634,7 +639,7 @@
         </div>
 
         <div class="btn-class-group">
-            <label class="groupLabel">Charts</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Charts<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="bar graph" class="component-btn" data-component="graph" data-rail-label="Bar Graph">
                     <i class="fas fa-chart-column"></i> 
@@ -661,7 +666,7 @@
         </div>
 
         <div class="btn-class-group">
-            <label class="groupLabel">Chat</label>
+            <button type="button" class="groupLabel" aria-expanded="true">Chat<i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button>
             <div class="comp-btn-wrap">
                 <button title="left chat" class="component-btn" data-component="leftChat" data-rail-label="Left Chat">
                     <i class="fas fa-comment-alt"></i> 
@@ -717,6 +722,8 @@
                 <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
                     <div id="theme-color-picker"></div>
                 </div>
+                <!-- the wheel's keyboard path: types the active color (js below; collapsed-theme.js carries it into its pop-out) -->
+                <label id="theme-color-hex-row" class="theme-color-hex"><span id="theme-color-hex-name">Primary</span><input id="theme-color-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Primary color, hex"></label>
             </div>
 
 <!-- FONT PICKERS / -->
@@ -1685,6 +1692,40 @@
     });
     });
 
+    // Hex field under the wheel (iro's wheel is mouse-only): shows / types the active color.
+    // Setting colorPicker.color fires color:change, so the theme, contrast, save and undo follow
+    // exactly as for a drag.
+    (function () {
+        const hex = document.getElementById('theme-color-hex');
+        const name = document.getElementById('theme-color-hex-name');
+        const NAMES = ['Primary', 'Secondary', 'Accent'];
+        const sync = () => {
+            const c = colorPicker.color;
+            if (!c) return;
+            const label = NAMES[c.index] || 'Color';
+            name.textContent = label;
+            hex.setAttribute('aria-label', label + ' color, hex');
+            if (document.activeElement !== hex) hex.value = c.hexString;
+        };
+        const apply = () => {
+            let v = hex.value.trim();
+            if (!v.startsWith('#')) v = '#' + v;
+            if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(ch => ch + ch).join('');
+            if (!/^#[0-9a-f]{6}$/i.test(v)) { hex.value = colorPicker.color.hexString; return; }
+            v = v.toLowerCase();
+            if (v !== colorPicker.color.hexString.toLowerCase()) colorPicker.color.hexString = v;
+            hex.value = colorPicker.color.hexString;
+        };
+        hex.addEventListener('change', apply);
+        hex.addEventListener('keydown', (e) => {
+            e.stopPropagation();   // typing isn't editor shortcuts (shortcuts.js)
+            if (e.key === 'Enter') { e.preventDefault(); apply(); }
+            else if (e.key === 'Escape' && hex.value !== colorPicker.color.hexString) { e.preventDefault(); hex.value = colorPicker.color.hexString; }
+        });
+        colorPicker.on(['mount', 'color:change', 'color:setActive'], sync);
+        sync();
+    })();
+
     colorPicker.on('color:change', function(color) {
     // if the first color changed
     if (color.index === 0) {
@@ -1862,7 +1903,7 @@ $(document).on('mouseenter', '.previewInnerCon', function() {
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <!-- Collaboration flags (kept in dev + prod). Off by default; flip to true to test. See docs/*-spec.md -->
 <script>window.COLLAB_PRESENCE_ENABLED = true; window.COLLAB_SYNC_ENABLED = true; window.COLLAB_ACCESS_ENABLED = true; window.COLLAB_CURSORS_ENABLED = true;</script>
-<script src="js/bundle.min.js?v=d82b06b722"></script>
+<script src="js/bundle.min.js?v=e6dc1f4556"></script>
 
 <!-- <script src="js/collab-sys.js"></script> -->
 </body>
