@@ -307,6 +307,27 @@
     margin:0 0 clamp(32px,4vw,48px);
   }
 
+  /* ---------- quote ---------- */
+  .quote{
+    display:grid;grid-template-columns:200px minmax(0,1fr);
+    gap:clamp(24px,4vw,48px);align-items:center;
+    margin:0 0 clamp(40px,6vw,64px);
+  }
+  .quote img{display:block;width:100%;height:auto}
+  .quote blockquote{margin:0;padding:0;border:0}
+  .quote blockquote p{
+    font-family:var(--serif);
+    font-size:clamp(1.35rem,2.6vw,1.85rem);
+    line-height:1.3;letter-spacing:-.01em;
+    margin:0;max-width:34ch;text-wrap:balance;
+  }
+  .quote figcaption{margin:18px 0 0;font-size:14px;line-height:1.55;color:var(--muted)}
+  .quote figcaption b{display:block;color:var(--ink);font-weight:600}
+  @media (max-width:600px){
+    .quote{grid-template-columns:1fr}
+    .quote img{width:140px}
+  }
+
   /* ---------- axis ---------- */
   .axis{
     display:flex;align-items:center;gap:16px;
@@ -1106,13 +1127,25 @@
       At scale, you stop authoring and start governing.
     </p>
 
+    <!-- photo: Balthazar Korab, Library of Congress (krb.00001), public domain.
+         quote: Time, July 2, 1956, as a lesson Eero learned from his father -->
+    <figure class="quote">
+      <img src="img/photo/eero-saarinen.jpg" width="640" height="916" loading="lazy" alt="Eero Saarinen in round glasses and a white shirt, looking down with a pipe in his mouth.">
+      <div>
+        <blockquote cite="https://content.time.com/time/subscriber/article/0,33009,891296-3,00.html">
+          <p>“Always design a thing by considering it in its next larger context — a chair in a room, a room in a house, a house in an environment, an environment in a city plan.”</p>
+        </blockquote>
+        <figcaption><b>Eero Saarinen</b> A lesson from his father, Eliel</figcaption>
+      </div>
+    </figure>
+
     <!-- civic zoom strip: the same six levels, drawn in plan from chair to city.
          Same wireframe rules as the screen strip above: the chair is the filled element,
          the room is the component outline, streets are the flow lane, the city limit is
          the dashed platform line. -->
     <div class="zoom-civic">
       <div class="axis">
-        <span>Singluar</span>
+        <span>Singular</span>
         <span class="line"></span>
         <span>Connected</span>
       </div>
