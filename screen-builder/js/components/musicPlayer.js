@@ -279,7 +279,9 @@ window.Components.musicPlayer = (() => {
         let fraction = wave ? (parseFloat(wave.dataset.played) || 0) : (parseFloat(fill?.style.width) || 0) / 100;
         let timer = null;
 
+        let syncSlider = null;   // the scrubber's keyboard twin (below)
         const render = () => {
+            syncSlider?.();
             if (wave) { setPlayed(wave, fraction); return; } // also updates the time
             if (fill) fill.style.width = `${(fraction * 100).toFixed(2)}%`;
             if (current && totalEl) current.textContent = formatTime(Math.round(total * fraction), totalEl.textContent.trim());
@@ -341,6 +343,18 @@ window.Components.musicPlayer = (() => {
             scrubber.addEventListener('pointerup', end);
             scrubber.addEventListener('pointercancel', end);
         });
+        // Keyboard: a slider (← → 5 s, ⇧ 30 s), through the player's _protoKey
+        const like = totalEl?.textContent.trim() || formatTime(total, '0:00');
+        syncSlider = window.prototypeMode?.playSlider?.(scrubber, {
+            label: 'Seek', min: 0, max: 1, step: 5 / total, big: 30 / total,
+            get: () => fraction,
+            set: (v) => { fraction = v; render(); },
+            text: (v) => `${formatTime(Math.round(total * v), like)} of ${formatTime(total, like)}`
+        }) || null;
+        // The controls' icons (play / pause, skip, ±15 s, heart…) as Tab stops: Enter / Space
+        // click them (the player's playKeyboard), the click above does the rest
+        playIcons().concat([...player.querySelectorAll('.player-controls i')])
+            .forEach(i => i.classList.add('proto-key'));
     };
 
     return {

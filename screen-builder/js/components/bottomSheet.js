@@ -120,10 +120,27 @@ window.Components.bottomSheet = {
         root._playBound = true;
         root.querySelectorAll('.empty-placeholder').forEach(el => el.remove());
         this.playSetOpen(root, startOpen === undefined ? root.dataset.state === 'expanded' : startOpen);
-        root.querySelector('.bottom-sheet-handle-container')?.addEventListener('click', (e) => {
+        const handle = root.querySelector('.bottom-sheet-handle-container');
+        handle?.addEventListener('click', (e) => {
             e.stopPropagation();
             this.playSetOpen(root, !this.playIsOpen(root));
+            handle.setAttribute('aria-expanded', String(this.playIsOpen(root)));
         });
+        if (handle) {
+            // A Tab stop (Enter / Space click it: the player's playKeyboard)
+            handle.classList.add('proto-key');
+            handle.setAttribute('aria-label', 'Sheet');
+            handle.setAttribute('aria-expanded', String(this.playIsOpen(root)));
+        }
+        // Esc with focus in the open sheet collapses it (instead of leaving the player)
+        root._protoKey = (e) => {
+            if (e.key !== 'Escape' || !this.playIsOpen(root)) return false;
+            e.preventDefault();
+            this.playSetOpen(root, false);
+            handle?.setAttribute('aria-expanded', 'false');
+            handle?.focus({ preventScroll: true });
+            return true;
+        };
     },
 
     playSetOpen(root, open) {

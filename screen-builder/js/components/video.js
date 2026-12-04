@@ -14,6 +14,11 @@ window.Components.video = {
             box._playBound = true;
             const icon = btn.querySelector('i');
             box.style.cursor = 'pointer';
+            // The round button is the Tab stop (Enter / Space click it: playKeyboard)
+            if (!box.querySelector('[data-proto-action]')) {
+                btn.classList.add('proto-key');
+                btn.setAttribute('aria-label', 'Play / pause video');
+            }
             box.addEventListener('click', (e) => {
                 if (e.target.closest('[data-proto-action]')) return;
                 const on = !box.classList.contains('proto-video-playing');
@@ -37,7 +42,9 @@ window.Components.video = {
                 (barEl?.offsetWidth ? progress.offsetWidth / barEl.offsetWidth : 0.25)) : 0;
             let timer = null;
 
+            let syncSlider = null;   // the bar's keyboard twin (below)
             const render = () => {
+                syncSlider?.();
                 if (progress) progress.style.width = `${(fraction * 100).toFixed(2)}%`;
                 if (timeEl) timeEl.textContent = `${fmt(total * fraction)} / ${totalText ? totalText.trim() : fmt(total)}`;
             };
@@ -87,7 +94,16 @@ window.Components.video = {
                     barEl.addEventListener('pointerup', end);
                     barEl.addEventListener('pointercancel', end);
                 });
+                // Keyboard: a slider (← → 5 s, ⇧ 30 s), through the player's _protoKey
+                syncSlider = window.prototypeMode?.playSlider?.(barEl, {
+                    label: 'Seek', min: 0, max: 1, step: 5 / total, big: 30 / total,
+                    get: () => fraction,
+                    set: (v) => { fraction = v; render(); },
+                    text: (v) => `${fmt(total * v)} of ${fmt(total)}`
+                }) || null;
             }
+            // Play / pause, volume…: Tab stops (Enter / Space click them: playKeyboard)
+            controls.querySelectorAll('.video-control-icon').forEach(el => el.classList.add('proto-key'));
 
             // The variant is designed mid-playback (a pause icon showing): keep it playing
             if (toggleIcon()?.classList.contains('fa-pause')) setPlaying(true);
