@@ -146,6 +146,18 @@
   </url>
 
   <url>
+    <loc>https://dlightning.org/intake/product-validation-offer.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://dlightning.org/intake/artifacts.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
     <loc>https://dlightning.org/privacy-policy.html</loc>
     <lastmod>2026-08-11</lastmod>
     <priority>0.3</priority>
@@ -464,6 +476,12 @@
   <url>
     <loc>https://dlightning.org/blog-posts/a-bounty-or-a-gym.html</loc>
     <lastmod>2026-09-13</lastmod>
+  </url>
+
+  <url>
+    <loc>https://dlightning.org/sitemap.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <priority>0.3</priority>
   </url>
 
 </urlset>
