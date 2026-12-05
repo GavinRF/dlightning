@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Experience Design Cycle — a zoomable diagram</title>
+<style>
+  :root{
+    --paper:#f7f5f1;
+    --ink:#0d0f45;
+    --ink-soft:#41446b;
+    --muted:#8f8ca3;
+    --ring:#aec7ee;
+    --red:#db4644;
+    --orange:#e19c00;
+    --green:#249263;
+    --cyan:#228cac;
+    --blue:#3439af;
+    --grey:#717173;
+    --hair:rgba(13,15,69,.42);
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{margin:0;padding:0}
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  .page{
+    max-width:1180px;
+    margin:0 auto;
+    padding:clamp(18px,3.6vw,44px) clamp(16px,4vw,40px) 56px;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:baseline;
+    gap:16px;
+    margin-bottom:clamp(10px,2vw,22px);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.17em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .topbar__hint{
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.02em;
+    text-transform:none;
+  }
+
+  /* ---------- the zoomable figure ---------- */
+  .canvas{
+    position:relative;
+    width:min(100%,1080px);
+    margin:0 auto;
+  }
+
+  /* on desktop, shrink the diagram just enough that the whole page fits */
+  @media (min-width:801px){
+    .canvas{
+      width:min(100%,1080px, calc((100vh - 172px) * 1.30263));
+    }
+  }
+
+  .viewer{
+    position:relative;
+    width:100%;
+    aspect-ratio:1386 / 1064;
+    overflow:hidden;
+    border-radius:8px;
+    --edge:clamp(2px,.9vw,14px);
+  }
+
+  /* while a stage is zoomed the figure takes over the whole screen */
+  html.focus-mode,
+  html.focus-mode body{overflow:hidden}
+
+  /* the page chrome is covered by the full-screen layer */
+  html.focus-mode .topbar,
+  html.focus-mode .figure-title,
+  html.focus-mode .controls,
+  html.focus-mode .hint{visibility:hidden}
+
+  .viewer.is-focus{
+    position:fixed;
+    inset:0;
+    z-index:60;
+    width:100vw;
+    height:100vh;
+    max-width:none;
+    margin:0;
+    aspect-ratio:auto;
+    border-radius:0;
+    background:var(--paper);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+
+  .viewer.is-focus .zoomContainer{
+    width:100%;
+    height:100%;
+  }
+
+  /* the diagram keeps its own aspect ratio inside the full-screen layer */
+  .viewer.is-focus .stagebox{
+    inset:0;
+    margin:auto;
+    width:min(100vw, calc(100vh * 1.30263));
+    height:min(100vh, calc(100vw / 1.30263));
+    transition:width .3s ease, height .3s ease;
+  }
+
+  .focus-close{
+    position:absolute;
+    top:clamp(12px,2vw,24px);
+    right:clamp(12px,2vw,24px);
+    z-index:8;
+    display:none;
+    align-items:center;
+    padding:9px 16px;
+    border:1px solid rgba(13,15,69,.18);
+    border-radius:99px;
+    background:var(--paper);
+    color:var(--ink);
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.04em;
+    cursor:pointer;
+  }
+  .viewer.is-focus .focus-close{display:inline-flex}
+  .focus-close:hover{background:#fff;border-color:rgba(13,15,69,.42)}
+  .focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .zoomContainer{
+    position:relative;
+    width:100%;
+    height:100%;
+  }
+
+  .stagebox{
+    position:absolute;
+    inset:0;
+    container-type:size;
+  }
+
+  .ring{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    display:block;
+    pointer-events:none;
+    z-index:1;
+    transition:opacity .35s ease;
+  }
+
+  /* fade the overview furniture away while a stage is zoomed */
+  .zoomContainer.is-zoomed .ring,
+  .zoomContainer.is-zoomed .note,
+  .zoomContainer.is-zoomed .handoff,
+  .zoomContainer.is-zoomed .diagram-title,
+  .zoomContainer.is-zoomed .stage:not(.selectedZoomTarget),
+  .zoomContainer.is-zoomed .hub:not(.selectedZoomTarget){
+    opacity:0;
+    visibility:hidden;
+    transition:opacity .3s ease, visibility 0s linear .3s;
+  }
+
+  /* ---------- diagram title ---------- */
+  .diagram-title{
+    transition:opacity .3s ease, visibility 0s linear 0s;
+    position:absolute;
+    left:3.1%;
+    top:2.4%;
+    margin:0;
+    z-index:2;
+    font-size:clamp(23px,3.2cqw,40px);
+    line-height:1.02;
+    letter-spacing:-.022em;
+    font-weight:800;
+    color:var(--ink);
+    pointer-events:none;
+  }
+
+  /* ---------- annotations ---------- */
+  .note{
+    position:absolute;
+    z-index:2;
+    pointer-events:none;
+    font-size:clamp(10px,1.42cqw,16px);
+    line-height:1.3;
+    color:var(--ink-soft);
+    transition:opacity .3s ease, visibility 0s linear 0s;
+  }
+  .note::after{
+    content:"";
+    display:block;
+    height:1px;
+    margin-top:.5em;
+    background:var(--hair);
+  }
+  .note b{
+    display:block;
+    margin-bottom:.12em;
+    font-weight:700;
+    color:var(--ink);
+  }
+  .note--right{text-align:right}
+
+  /* ---------- hand-offs on the ring ---------- */
+  .handoff{
+    position:absolute;
+    z-index:4;
+    transform:translate(-50%,-50%);
+    width:9%;
+    aspect-ratio:1 / 1;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 1em;
+    border:1px solid rgba(13,15,69,.16);
+    border-radius:50%;
+    background:#fff;
+    color:var(--ink);
+    font-family:inherit;
+    font-size:clamp(8px,1.02cqw,11px);
+    font-weight:600;
+    letter-spacing:-.005em;
+    line-height:1.2;
+    text-align:center;
+    cursor:pointer;
+    box-shadow:0 1px 2px rgba(13,15,69,.08);
+    transition:opacity .3s ease, visibility 0s linear 0s,
+               border-color .2s ease, box-shadow .2s ease;
+  }
+  .handoff:hover{
+    border-color:rgba(13,15,69,.42);
+    box-shadow:0 7px 18px -9px rgba(13,15,69,.45);
+  }
+  .handoff:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  /* hand-offs that sit at the edges while a stage is zoomed */
+  .handoff--side{
+    top:50%;
+    z-index:5;
+    width:clamp(58px,6.6vw,86px);
+    flex-direction:column;
+    gap:3px;
+    transform:translateY(-50%);
+    padding:0;
+    font-size:clamp(8px,.72vw,10.5px);
+    line-height:1.05;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity .35s ease, visibility 0s linear .35s,
+               border-color .2s ease, box-shadow .2s ease, transform .2s ease;
+  }
+  .handoff--side:hover{transform:translateY(-50%) scale(1.06)}
+  .handoff__arrow{
+    display:block;
+    line-height:0;
+    opacity:.55;
+    transform:rotate(var(--rot,0deg));
+    transform-origin:50% 50%;
+    transition:transform .4s ease;
+  }
+  .handoff__arrow svg{
+    display:block;
+    width:1.9em;
+    height:1.9em;
+  }
+  /* each hand-off sits on the side of the screen its stage lies towards */
+  .handoff--prev{left:var(--edge);right:auto}
+  .handoff--next{right:var(--edge);left:auto}
+  .viewer.flow-next-left .handoff--prev{left:auto;right:var(--edge)}
+  .viewer.flow-next-left .handoff--next{right:auto;left:var(--edge)}
+  .viewer.has-handoffs .handoff--side{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transition-delay:0s;
+  }
+
+  /* ---------- stage cards ---------- */
+  .stage,
+  .hub{
+    position:absolute;
+    aspect-ratio:1 / 1;
+    border:0;
+    border-radius:50%;
+    padding:0;
+    font-family:inherit;
+    color:#fff;
+    cursor:pointer;
+    overflow:hidden;
+    z-index:3;
+  }
+
+  .stage{
+    width:17.68%;
+    margin-left:-8.84%;
+    margin-top:-8.84%;
+    font-size:clamp(9px,2.62cqw,30px);
+    background:var(--c);
+    box-shadow:0 22px 44px -22px color-mix(in srgb, var(--c) 72%, transparent);
+    transition:filter .25s ease, opacity .3s ease, visibility 0s linear 0s;
+  }
+  .stage:hover{filter:brightness(1.06)}
+
+  .hub{
+    width:23.6%;
+    margin-left:-11.8%;
+    margin-top:-11.8%;
+    font-size:clamp(16px,2.45cqw,28px);
+    background:var(--grey);
+    box-shadow:0 26px 60px -26px rgba(0,0,0,.42);
+    transition:filter .25s ease, opacity .3s ease, visibility 0s linear 0s;
+  }
+  .hub:hover{filter:brightness(1.07)}
+
+  .stage:focus-visible,
+  .hub:focus-visible{
+    outline:3px solid var(--ink);
+    outline-offset:5px;
+  }
+
+  .stage__inner{
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:.2em;
+    padding:0 10% 24%;
+    text-align:center;
+  }
+  .hub .stage__inner{padding-bottom:22%}
+
+  .stage__icon{
+    width:1.45em;
+    height:1.45em;
+    display:block;
+    flex:none;
+  }
+
+  .stage__name{
+    font-size:1em;
+    font-weight:800;
+    letter-spacing:-.012em;
+    line-height:1.02;
+  }
+
+  .stage__desc{
+    position:absolute;
+    left:18%;
+    right:18%;
+    top:60%;
+    margin:0;
+    font-size:.3em;
+    line-height:1.4;
+    font-weight:500;
+    opacity:0;
+    transform:translateY(.35em);
+    transition:opacity .45s ease .12s, transform .45s ease .12s;
+  }
+
+  .stage.selectedZoomTarget .stage__desc,
+  .hub.selectedZoomTarget .stage__desc{
+    opacity:.94;
+    transform:none;
+  }
+
+  .selectedZoomTarget.stage,
+  .selectedZoomTarget.hub{
+    box-shadow:none;
+  }
+  .selectedZoomTarget.stage:hover,
+  .selectedZoomTarget.hub:hover{
+    cursor:zoom-out !important;
+  }
+
+  /* ---------- controls ---------- */
+  .controls{
+    position:absolute;
+    left:50%;
+    bottom:clamp(3px,.4vw,5px);
+    z-index:6;
+    transform:translateX(-50%);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(4px,.55vw,6px);
+    padding:clamp(3px,.35vw,4px);
+    border:1px solid rgba(13,15,69,.08);
+    border-radius:99px;
+    background:rgba(247,245,241,.8);
+    -webkit-backdrop-filter:blur(10px) saturate(1.15);
+    backdrop-filter:blur(10px) saturate(1.15);
+    box-shadow:0 14px 30px -22px rgba(13,15,69,.55);
+  }
+
+  .ctl{
+    appearance:none;
+    -webkit-appearance:none;
+    background:transparent;
+    border:1px solid rgba(13,15,69,.18);
+    border-radius:99px;
+    color:var(--ink);
+    font:inherit;
+    font-size:clamp(11px,1vw,13px);
+    font-weight:600;
+    line-height:1;
+    padding:clamp(8px,.8vw,9px) clamp(12px,1.4vw,15px);
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease, color .2s ease;
+  }
+  .ctl:hover{background:rgba(13,15,69,.05);border-color:rgba(13,15,69,.34)}
+  .ctl:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .ctl--arrow{
+    width:clamp(30px,3.3vw,36px);
+    height:clamp(30px,3.3vw,36px);
+    padding:0;
+    display:grid;
+    place-items:center;
+    font-size:clamp(13px,1.4vw,15px);
+  }
+
+  .ctl--label{
+    min-width:clamp(122px,15.5vw,168px);
+    text-align:center;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-size:clamp(10px,.95vw,11px);
+    color:var(--ink-soft);
+    border-color:transparent;
+    background:transparent;
+    cursor:default;
+  }
+  .ctl--label:hover{background:transparent;border-color:transparent}
+
+  .ctl--ghost{border-color:transparent;color:var(--muted)}
+  .ctl--ghost:hover{color:var(--ink);background:rgba(13,15,69,.05)}
+
+  .hint{
+    margin:14px auto 0;
+    text-align:center;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .hint kbd{
+    font:inherit;
+    font-size:11px;
+    padding:2px 6px;
+    border:1px solid rgba(13,15,69,.18);
+    border-bottom-width:2px;
+    border-radius:5px;
+    background:#fff;
+    color:var(--ink-soft);
+  }
+
+  .figure-title{display:none}
+
+  /* on narrow or tall screens the edge hand-offs move to the bottom corners,
+     which stay clear of the circular stage */
+  @media (orientation:portrait), (max-width:800px){
+    .handoff--side{
+      top:auto;
+      bottom:clamp(12px,3.5vh,34px);
+      transform:none;
+      width:clamp(50px,12vw,72px);
+      font-size:clamp(8px,2.6vw,10px);
+    }
+    .handoff--side:hover{transform:scale(1.06)}
+    .viewer{--edge:clamp(12px,4vw,28px)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .viewer.is-focus .stagebox{transition:none}
+    .handoff__arrow{transition:none}
+  }
+
+  @media (max-width:800px){
+    .topbar__hint{display:none}
+    .hint{display:none}
+    .figure-title{
+      display:block;
+      margin:0 0 18px;
+      font-size:26px;
+      line-height:1.05;
+      letter-spacing:-.022em;
+      font-weight:800;
+      color:var(--ink);
+    }
+    .diagram-title,
+    .note,
+    .handoff[data-goto]{display:none}
+
+    /* the overlay bar would crowd the small diagram: keep it under the figure */
+    .controls{
+      position:static;
+      transform:none;
+      margin-top:14px;
+      padding:0;
+      border:0;
+      background:transparent;
+      -webkit-backdrop-filter:none;
+      backdrop-filter:none;
+      box-shadow:none;
+      gap:8px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="topbar">
+    <span>Design process</span>
+    <span class="topbar__hint" id="zoomHint">Click a stage to zoom</span>
+  </header>
+
+  <figure class="figure" style="margin:0">
+
+    <h2 class="figure-title">Experience Design Cycle</h2>
+
+    <div class="canvas">
+      <div class="viewer">
+        <div class="zoomContainer" id="cycle">
+          <div class="stagebox">
+
+            <svg class="ring" viewBox="0 0 1386 1064" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+              <circle cx="695" cy="552" r="372" fill="none" stroke="#b8cef1" stroke-width="92" opacity=".5"/>
+              <circle cx="695" cy="552" r="372" fill="none" stroke="#a3bcea" stroke-width="46" opacity=".34"/>
+            </svg>
+
+            <h1 class="diagram-title">Experience<br>Design Cycle</h1>
+
+            <!-- the six annotations from the original diagram -->
+            <p class="note note--right" style="left:56.57%;top:1.9%;width:19.77%"><b>Discovery</b>conduct research to discover human needs</p>
+            <p class="note note--right" style="left:82.03%;top:27.82%;width:16.74%"><b>Insights</b>analyze research data to uncover key findings</p>
+            <p class="note note--right" style="left:76.77%;top:72.93%;width:21.07%"><b>Develop</b>brainstorm possible solutions to the problem</p>
+            <p class="note" style="left:3.82%;top:78.48%;width:21.93%"><b>Build</b>rapidly build functional variations of your product</p>
+            <p class="note" style="left:1.37%;top:47.18%;width:15.22%"><b>Confirm</b>validate or disprove assumptions</p>
+            <p class="note" style="left:3.82%;top:23.59%;width:17.1%"><b>Deploy</b>continuously release improved versions</p>
+
+            <!-- hand-offs sitting on the ring; each one zooms to the stage it leads into -->
+            <button class="handoff" data-goto="empathize" style="left:34.6%;top:23.45%" aria-label="Hypothesize — zoom to Empathize">hypothesize</button>
+            <button class="handoff" data-goto="define" style="left:66.56%;top:24.44%" aria-label="Synthesize — zoom to Define">synthesize</button>
+            <button class="handoff" data-goto="ideate" style="left:76.05%;top:64.14%" aria-label="Prioritize — zoom to Ideate">prioritize</button>
+            <button class="handoff" data-goto="test" style="left:25.32%;top:64%" aria-label="Implement — zoom to Test">implement</button>
+            <button class="handoff" data-goto="prototype" style="left:50.47%;top:87.08%" aria-label="Plan — zoom to Prototype">plan</button>
+
+            <!-- stages, clockwise from the top -->
+            <button class="zoomTarget stage" data-closeclick="true" id="empathize" data-label="Empathize" style="--c:var(--red);left:50.14%;top:18.7%" aria-label="Zoom into Empathize">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.1S4.9 15.9 2.9 11.9C1.3 8.7 3.3 5.4 6.6 5.4c2 0 3.6 1.1 5.4 3.1 1.8-2 3.4-3.1 5.4-3.1 3.3 0 5.3 3.3 3.7 6.5-2 4-9.1 8.2-9.1 8.2z" fill="currentColor"/></svg>
+                <span class="stage__name">Empathize</span>
+                <span class="stage__desc">conduct research to discover human needs</span>
+              </span>
+            </button>
+
+            <button class="zoomTarget stage" data-closeclick="true" id="define" data-label="Define" style="--c:var(--orange);left:75.58%;top:43.61%" aria-label="Zoom into Define">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/></svg>
+                <span class="stage__name">Define</span>
+                <span class="stage__desc">analyze research data to uncover key findings</span>
+              </span>
+            </button>
+
+            <button class="zoomTarget stage" data-closeclick="true" id="ideate" data-label="Ideate" style="--c:var(--green);left:66.52%;top:81.2%" aria-label="Zoom into Ideate">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 18h5.2"/><path d="M10.2 21h3.6"/><path d="M12 3.2a6 6 0 0 0-3.7 10.7c.6.5 1 1.2 1 2v.1h5.4v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.2z"/></svg>
+                <span class="stage__name">Ideate</span>
+                <span class="stage__desc">brainstorm possible solutions to the problem</span>
+              </span>
+            </button>
+
+            <button class="zoomTarget stage" data-closeclick="true" id="prototype" data-label="Prototype" style="--c:var(--cyan);left:34.45%;top:81.2%" aria-label="Zoom into Prototype">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3 19.4 7.4v8.2L12 19.7 4.6 15.6V7.4L12 3.3z"/><path d="M4.8 7.5 12 11.6l7.2-4.1"/><path d="M12 11.6v8.1"/></svg>
+                <span class="stage__name">Prototype</span>
+                <span class="stage__desc">rapidly build functional variations of your product</span>
+              </span>
+            </button>
+
+            <button class="zoomTarget stage" data-closeclick="true" id="test" data-label="Test" style="--c:var(--blue);left:23.74%;top:43.98%" aria-label="Zoom into Test">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.3l2.7 2.6 4.9-5.2"/></svg>
+                <span class="stage__name">Test</span>
+                <span class="stage__desc">validate or disprove assumptions</span>
+              </span>
+            </button>
+
+            <!-- the centre of the cycle -->
+            <button class="zoomTarget hub" data-closeclick="true" id="persona" data-label="Persona" style="left:50.14%;top:52.35%" aria-label="Zoom into Persona">
+              <span class="stage__inner">
+                <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.6 20c.7-3.6 3.2-5.6 6.4-5.6s5.7 2 6.4 5.6"/></svg>
+                <span class="stage__name">Persona</span>
+                <span class="stage__desc">the human every stage returns to</span>
+              </span>
+            </button>
+
+          </div>
+        </div>
+
+        <button class="handoff handoff--side handoff--prev" id="handoffPrev" aria-label="Previous hand-off"><span class="handoff__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span><span class="handoff__word">hypothesize</span></button>
+        <button class="handoff handoff--side handoff--next" id="handoffNext" aria-label="Next hand-off"><span class="handoff__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span><span class="handoff__word">synthesize</span></button>
+        <button class="focus-close" id="focusClose">Overview</button>
+      </div>
+
+      <div class="controls">
+        <button class="ctl ctl--arrow" id="prev" aria-label="Previous stage">←</button>
+        <span class="ctl ctl--label" id="activeLabel" aria-live="polite">Overview</span>
+        <button class="ctl ctl--arrow" id="next" aria-label="Next stage">→</button>
+        <button class="ctl ctl--ghost" id="reset">Reset</button>
+      </div>
+    </div>
+
+    <p class="hint">Click a stage to zoom in · click it again to step back · edge circles move between stages · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Esc</kbd> to reset</p>
+
+  </figure>
+
+</div>
+
+<script src="js/jquery.min.js"></script>
+<script src="js/jquery.zoomooz.min.js"></script>
+<script>
+  $.zoomooz.setup({
+    targetsize: 0.94,
+    scalemode: "both",
+    duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
+    easing: "ease-in-out",
+    closeclick: false
+  });
+
+  $(function () {
+    var $cycle   = $("#cycle");
+    var $viewer  = $(".viewer");
+    var $targets = $(".stage, .hub");
+    var $label   = $("#activeLabel");
+    var $prevH   = $("#handoffPrev");
+    var $nextH   = $("#handoffNext");
+    var active   = -1;
+
+    // hand-offs in clockwise order: HANDOFFS[i] sits between stage i and i+1
+    var HANDOFFS = ["synthesize", "prioritize", "plan", "implement", "hypothesize"];
+    var STAGE_COUNT = 5; // persona (index 5) has no hand-offs
+
+    // ---- full-screen focus ----
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var focusTimer = null;
+    var unfocusTimer = null;
+    var normalSize = null;
+
+    function stagebox() { return $viewer.find(".stagebox")[0]; }
+
+    // the figure is shrinking back but a new stage was chosen: stay focused
+    function cancelExit() {
+      if (!unfocusTimer) return false;
+      clearTimeout(unfocusTimer);
+      unfocusTimer = null;
+      stagebox().style.width = "";
+      stagebox().style.height = "";
+      return true;
+    }
+
+    function enterFocus($card) {
+      if (cancelExit() || $viewer.hasClass("is-focus")) { $card.trigger("click"); return; }
+      var el = stagebox();
+
+      if (!reduceMotion) {
+        var r = el.getBoundingClientRect();
+        normalSize = { w: r.width, h: r.height };
+        // start from the current size so the expansion animates instead of jumping
+        el.style.width  = r.width + "px";
+        el.style.height = r.height + "px";
+      }
+
+      $viewer.addClass("is-focus");
+      $("html").addClass("focus-mode");
+
+      if (reduceMotion) { $card.trigger("click"); return; }
+
+      requestAnimationFrame(function () {
+        el.style.width = "";
+        el.style.height = "";
+      });
+
+      clearTimeout(focusTimer);
+      focusTimer = setTimeout(function () {
+        focusTimer = null;
+        $card.trigger("click");
+      }, 340);
+    }
+
+    function exitFocus() {
+      if (!$viewer.hasClass("is-focus") || unfocusTimer) return;
+      clearTimeout(focusTimer);
+      focusTimer = null;
+      var el = stagebox();
+
+      if (reduceMotion) {
+        el.style.width = "";
+        el.style.height = "";
+        $viewer.removeClass("is-focus");
+        $("html").removeClass("focus-mode");
+        return;
+      }
+
+      if (normalSize) {
+        el.style.width  = normalSize.w + "px";
+        el.style.height = normalSize.h + "px";
+      }
+      unfocusTimer = setTimeout(function () {
+        el.style.width = "";
+        el.style.height = "";
+        $viewer.removeClass("is-focus");
+        $("html").removeClass("focus-mode");
+        unfocusTimer = null;
+      }, 320);
+    }
+
+    function goTo(i) {
+      i = (i + $targets.length) % $targets.length;
+      var $card = $targets.eq(i);
+      cancelExit();
+      if ($viewer.hasClass("is-focus")) $card.trigger("click");
+      else enterFocus($card);
+    }
+
+    // a native click on a stage expands the figure before zoomooz animates
+    $viewer[0].addEventListener("click", function (e) {
+      var card = e.target.closest ? e.target.closest(".stage, .hub") : null;
+      if (!card) return;
+      if (card.classList.contains("selectedZoomTarget")) return; // closing
+      if ($viewer.hasClass("is-focus")) {
+        // a stage clicked while the figure shrinks back keeps the focus layer open
+        if (cancelExit()) return;
+        // still expanding: retarget the pending zoom instead of double-firing
+        if (focusTimer) {
+          e.preventDefault();
+          e.stopPropagation();
+          clearTimeout(focusTimer);
+          focusTimer = setTimeout(function () {
+            focusTimer = null;
+            $(card).trigger("click");
+          }, 340);
+        }
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      enterFocus($(card));
+    }, true);
+
+    $("#focusClose").on("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      $("#reset").trigger("click");
+    });
+
+    // show the two neighbouring hand-offs at the edges while a stage is zoomed
+    function stageCenter(i) {
+      var el = $targets[i];
+      return { x: el.offsetLeft + el.offsetWidth / 2,
+               y: el.offsetTop + el.offsetHeight / 2 };
+    }
+
+    function syncSideHandoffs() {
+      var isStage = active >= 0 && active < STAGE_COUNT;
+      $viewer.toggleClass("has-handoffs", isStage);
+      if (!isStage) return;
+      var prevIdx = (active + STAGE_COUNT - 1) % STAGE_COUNT;
+      var nextIdx = (active + 1) % STAGE_COUNT;
+      $prevH.find(".handoff__word").text(HANDOFFS[prevIdx]);
+      $nextH.find(".handoff__word").text(HANDOFFS[active]);
+      $prevH.attr("aria-label", "Back to " + $targets.eq(prevIdx).data("label") + " via " + HANDOFFS[prevIdx]);
+      $nextH.attr("aria-label", "On to " + $targets.eq(nextIdx).data("label") + " via " + HANDOFFS[active]);
+
+      // point each arrow at the circle it leads to, and keep that circle on
+      // the matching side of the screen
+      var here = stageCenter(active);
+      var toNext = stageCenter(nextIdx);
+      var toPrev = stageCenter(prevIdx);
+      var nextAngle = Math.atan2(toNext.y - here.y, toNext.x - here.x) * 180 / Math.PI;
+      var prevAngle = Math.atan2(toPrev.y - here.y, toPrev.x - here.x) * 180 / Math.PI;
+      $nextH[0].style.setProperty("--rot", nextAngle.toFixed(1) + "deg");
+      $prevH[0].style.setProperty("--rot", prevAngle.toFixed(1) + "deg");
+      $viewer.toggleClass("flow-next-left", Math.cos(nextAngle * Math.PI / 180) < 0);
+    }
+
+    // fade the overview furniture once a card is zoomed
+    function syncZoomState() {
+      var zoomed = $cycle.find(".stage.selectedZoomTarget, .hub.selectedZoomTarget").length > 0;
+      $cycle.toggleClass("is-zoomed", zoomed);
+      $("#zoomHint").text(zoomed ? "Click the stage again to step back" : "Click a stage to zoom");
+      if (!zoomed) exitFocus();
+    }
+    new MutationObserver(syncZoomState).observe($cycle[0], {
+      attributes: true,
+      attributeFilter: ["class"],
+      subtree: true
+    });
+    syncZoomState();
+
+    $targets.on("click", function () {
+      if ($(this).hasClass("selectedZoomTarget")) {
+        active = -1;
+        $label.text("Overview");
+        syncSideHandoffs();
+        return;
+      }
+      active = $targets.index(this);
+      $label.text($(this).data("label") || "Overview");
+      syncSideHandoffs();
+    });
+
+    // ring hand-offs navigate to the stage they lead into
+    $(".handoff[data-goto]").on("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      goTo($targets.index($("#" + $(this).data("goto"))));
+    });
+
+    // edge hand-offs while zoomed
+    $prevH.on("click", function (e) {
+      e.stopPropagation();
+      if (active >= 0 && active < STAGE_COUNT) goTo(active - 1);
+    });
+    $nextH.on("click", function (e) {
+      e.stopPropagation();
+      if (active >= 0 && active < STAGE_COUNT) goTo(active + 1);
+    });
+
+    // the controls float over the zoomable figure; keep their clicks from
+    // reaching zoomooz's background (zoom-out) handler
+    $(".controls").on("click", function (e) {
+      e.stopPropagation();
+    });
+
+    $cycle.on("click", function () {
+      active = -1;
+      $label.text("Overview");
+      syncSideHandoffs();
+      // a click on the empty background during the expansion cancels the zoom
+      if ($viewer.hasClass("is-focus") && focusTimer) {
+        clearTimeout(focusTimer);
+        focusTimer = null;
+        exitFocus();
+      }
+    });
+
+    $("#next").on("click", function () {
+      goTo(active < 0 ? 0 : active + 1);
+    });
+
+    $("#prev").on("click", function () {
+      goTo(active < 0 ? $targets.length - 1 : active - 1);
+    });
+
+    $("#reset").on("click", function () {
+      if ($viewer.hasClass("is-focus") && focusTimer) {
+        clearTimeout(focusTimer);
+        focusTimer = null;
+        exitFocus();
+        return;
+      }
+      $cycle.trigger("click");
+    });
+
+    $(document).on("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); $("#next").trigger("click"); }
+      if (e.key === "ArrowLeft")  { e.preventDefault(); $("#prev").trigger("click"); }
+      if (e.key === "Escape")     { $("#reset").trigger("click"); }
+    });
+  });
+</script>
+</body>
+</html>
