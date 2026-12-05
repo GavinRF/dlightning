@@ -57,8 +57,8 @@
   "description": "A screen recording of Screen Builder, sped up 2x: a navigation bar, hero photo, pills, two product cards and a bottom navigation bar added to an empty phone screen.",
   "thumbnailUrl": "https://dlightning.org/img/screen-builder-guide/hero-build-poster.jpg",
   "contentUrl": "https://dlightning.org/img/screen-builder-guide/hero-build.mp4",
-  "uploadDate": "2026-11-02",
-  "duration": "PT30S"
+  "uploadDate": "2026-12-04",
+  "duration": "PT31S"
 }
 </script>
 <script type="application/ld+json">
@@ -143,7 +143,7 @@
   .sbg-note i { color: var(--bolt); margin-right: 6px; }
 
   .sbg-reel { position: relative; margin: 0; }
-  .sbg-reel-frame { position: relative; border-radius: 20px; background: #fff; padding: 10px; box-shadow: 14px 14px 0 rgba(0, 0, 0, .35), 0 40px 80px -30px rgba(0, 0, 0, .6); }
+  .sbg-reel-frame { position: relative; border-radius: 14px; background: #262629; padding: 5px; box-shadow: 14px 14px 0 rgba(0, 0, 0, .125), 0 40px 80px -30px rgba(0, 0, 0, .13); }
   .sbg-reel video, .sbg-reel img { display: block; width: 100%; height: auto; aspect-ratio: 860 / 880; border-radius: 12px; background: #f6f6f6; object-fit: cover; }
   .sbg-reel figcaption { margin-top: 26px; font-size: .95rem; color: rgba(255, 255, 255, .72); }
   .sbg-play {
@@ -167,7 +167,7 @@
   .sbg-resp { display: grid; grid-template-columns: 4fr 7fr; gap: 64px; align-items: center; }
   .sbg-resp figure { margin: 0; }
   .sbg-resp .sbg-intro + .sbg-intro { margin-top: 16px; }
-  .sbg-resp-frame { border-radius: 20px; background: var(--ink); padding: 10px; box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .35); }
+  .sbg-resp-frame { border-radius: 15px; background: var(--ink); padding: 5px; box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .35); }
   .sbg-resp video { display: block; width: 100%; height: auto; aspect-ratio: 1140 / 854; border-radius: 12px; background: #1a1a1a; cursor: pointer; }
   .sbg-resp img { display: block; width: 100%; height: auto; border-radius: 12px; }
   .sbg-resp figcaption { margin-top: 14px; font-size: .95rem; color: var(--text); }
@@ -200,8 +200,11 @@
   .sbg-step-bar i { display: block; height: 100%; width: 0; background: var(--cobalt); }
   .sbg-how-aside { font-size: 1rem; line-height: 1.6; color: var(--muted); margin: 26px 22px 0; }
 
-  .sbg-player { position: sticky; top: 110px; margin: 0; }
-  .sbg-player-frame { border-radius: 20px; background: var(--ink); padding: 10px; box-shadow: 0 40px 80px -36px rgba(0, 0, 0, .35); }
+  /* style.css puts overflow-x: hidden on both html and body, which makes body a scroll container
+     that never scrolls, so sticky has nothing to stick to. clip hides the same overflow without that. */
+  body.sbg { overflow-x: clip; }
+  .sbg-player { position: sticky; top: 80px; margin: 0; }
+  .sbg-player-frame { border-radius: 15px; background: var(--ink); padding: 5px; box-shadow: 0 40px 80px -36px rgb(23, 23, 24); }
   .sbg-player video { display: block; width: 100%; height: auto; aspect-ratio: 860 / 880; border-radius: 12px; background: #f6f6f6; object-fit: cover; object-position: left top; }
   .sbg-player figcaption { display: flex; justify-content: space-between; gap: 16px; margin-top: 16px; font-size: .95rem; color: var(--muted); }
   .sbg-player figcaption b { color: var(--ink); }
@@ -218,7 +221,9 @@
   .sbg-shelf figure:nth-child(even) { margin-top: 48px; }
   .sbg-shelf figure.is-wide { grid-column: span 3; }
   .sbg-shelf figure.is-mid { grid-column: span 2; }
-  .sbg-shelf img { display: block; width: 100%; height: auto; border-radius: 17px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .7); transition: transform .4s var(--ease); }
+  /* each screen sits on a light card: it hides the uneven crops (light corners, selection rings) */
+  .sbg-shelf img { display: block; box-sizing: border-box; width: 90%; height: auto; padding: 4px; background: #f3f2ee; border-radius: 15px; box-shadow: 0 30px 50px -28px rgba(0, 0, 0, .8); transition: transform .4s var(--ease); }
+  .sbg-shelf figure.is-wide img, .sbg-shelf figure.is-mid img { padding: 10px; border-radius: 22px; }
   .sbg-shelf figure:hover img { transform: translateY(-8px) rotate(-1deg); }
   .sbg-shelf figcaption { margin-top: 16px; font-size: .98rem; line-height: 1.45; color: rgba(255, 255, 255, .78); }
   .sbg-shelf figcaption b { display: block; color: #fff; font-size: 1.05rem; }
@@ -407,7 +412,7 @@
             <span class="sbg-step-bar" aria-hidden="true"><i></i></span></button></li>
           <li><button type="button" class="sbg-step" data-src="img/screen-builder-guide/farm-step-photo.mp4" data-poster="img/screen-builder-guide/farm-step-photo-poster.jpg">
             <span class="sbg-step-n" aria-hidden="true">3</span><span class="sbg-step-t">Drop in your photos</span>
-            <span class="sbg-step-d">Click an image slot and pick a file from your computer, or search the stock photos in the Image Library. If the photo fights the layout, the arrows above the card flip through its other layouts until one fits.</span>
+            <span class="sbg-step-d">Click an image slot and a small menu offers three sources: a file from your computer, a photo already in your Image Library, or a stock photo search. If the photo fights the layout, the arrows above the card flip through its other layouts until one fits.</span>
             <span class="sbg-step-bar" aria-hidden="true"><i></i></span></button></li>
           <li><button type="button" class="sbg-step" data-src="img/screen-builder-guide/farm-step-theme.mp4" data-poster="img/screen-builder-guide/farm-step-theme-poster.jpg">
             <span class="sbg-step-n" aria-hidden="true">4</span><span class="sbg-step-t">Pick your colors once</span>
@@ -443,7 +448,7 @@
     </div>
     <figure>
       <div class="sbg-resp-frame">
-        <video id="sbg-resp-video" muted loop playsinline preload="metadata" poster="img/screen-builder-guide/responsive-resize-poster.jpg" width="1140" height="854" aria-label="Screen recording: one Screen Builder screen dragged from phone width to tablet width, its parts reflowing from one column into three">
+        <video id="sbg-resp-video" muted loop playsinline preload="metadata" poster="img/screen-builder-guide/responsive-resize-poster.jpg" width="1140" height="854" aria-label="Screen recording: one Screen Builder screen dragged from phone width to tablet width, its cards moving from a wrapped stack into one row of three">
           <source src="img/screen-builder-guide/responsive-resize.mp4" type="video/mp4">
         </video>
       </div>
