@@ -51,7 +51,7 @@ A collaborative product validation platform built by Dlightning to help teams va
 - Unlimited projects and extended documentation (Pro)
 
 ### Screen Builder
-A free browser tool for designing app and web screens from 50+ ready components. Layouts are responsive by default across twenty phone, tablet and desktop sizes, themed once across every screen and exported as PNG images. Free for two screens without an account; Pro is $6/month. Tool: https://dlightning.org/screen-builder/ · Guide: https://dlightning.org/screen-builder-guide.html
+A free browser tool for designing app and web screens from 60+ ready parts (24 elements, 38 components) or 98 templates. Layouts are responsive by default across 24 preset phone, tablet and desktop sizes and themed once across every screen. Screens link into a clickable prototype, export as PNG images, and saved projects can be edited together with people you invite. Free for three screens without an account, and unlimited screens in one project once signed in; Pro is $6/month or $60/year. Tool: https://dlightning.org/screen-builder/ · Guide: https://dlightning.org/screen-builder-guide.html
 
 ## Design Process
 
