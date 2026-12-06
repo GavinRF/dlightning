@@ -1,63 +1,149 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    Alternatively, build your application passing the --base-href parameter
-    specifying the new root path of your web app.
-
-    Fore more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-  -->
   <base href="/experience-builder-app/">
 
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <title>Experience Builder</title>
+  <meta name="description" content="Capture customer insights and build case studies with your team.">
 
-  <!-- iOS meta tags & icons -->
+  <!-- CanvasKit and Google Fonts load from these; connect early -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Icons -->
+  <link rel="icon" href="favicon.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS home-screen app -->
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="Experience Builder">
 
-  
-
-  
-
-  <!-- Favicon -->
-  <link rel="icon" href="favicon.png"/>
-  
-
-  <!-- Open Graph & SEO tags -->
-  <meta property="og:title" content="Experience Builder" />
-  <meta property="og:description" content="Capture customer insights for an auto-generated case studies. Build a team of experience designers to validate user and business needs." />
-  <meta property="og:image" content="https://dlightning.org/experience-builder-app/share-preview.jpg" /> 
-  <meta name="twitter:title" content="Experience Builder" />
-  <meta name="twitter:description" content="Capture customer insights for an auto-generated case studies. Build a team of experience designers to validate user and business needs." />
-  <meta name="twitter:image" content="https://dlightning.org/experience-builder-app/share-preview.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-
-  <title> Experience Builder </title>
-  <meta name="description" content="Capture customer insights for an auto-generated case studies. Build a team of experience designers to validate user and business needs." />
-    
-
-  <!-- Status Bar color in Safari browser (iOS) and PWA -->
+  <!-- Status bar colour in Safari (iOS) and the installed app -->
   <meta name="theme-color" media="(prefers-color-scheme: light)" content="#0041b3">
-  <meta name="theme-color" media="(prefers-color-scheme: dark)"  content="#0137a7">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0137a7">
 
-  <link rel="manifest" href="manifest.json">
-  
+  <!-- Link previews -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dlightning">
+  <meta property="og:url" content="https://dlightning.org/experience-builder-app/">
+  <meta property="og:title" content="Experience Builder">
+  <meta property="og:description" content="Capture customer insights and build case studies with your team.">
+  <meta property="og:image" content="https://dlightning.org/experience-builder-app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Experience Builder: capture customer insights and build case studies with your team.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Experience Builder">
+  <meta name="twitter:description" content="Capture customer insights and build case studies with your team.">
+  <meta name="twitter:image" content="https://dlightning.org/experience-builder-app/og-image.png">
+
+  <style>
+    /* Stop a sideways two-finger trackpad swipe (e.g. scrolling a card row
+       past its end) from triggering the browser's back/forward gesture.
+       The back button and keyboard shortcuts still work. */
+    html, body { overscroll-behavior-x: none; margin: 0; background: #030c24; }
+
+    /* Loading screen, shown until Flutter paints its first frame
+       (removed in flutter_bootstrap.js). One 2.6s loop: the bolt spins,
+       drops, leaps, lands, and the strike lines draw in. */
+    #loading {
+      position: fixed; inset: 0; z-index: 9999;
+      display: flex; align-items: center; justify-content: center;
+      background: #030c24;
+      transition: opacity .35s ease;
+    }
+    #loading.done { opacity: 0; pointer-events: none; }
+    .bolt { position: relative; width: 126px; height: 186px; }
+    .bolt > div { animation: bolt-jump 2.6s infinite; }
+    .bolt span {
+      display: block; width: 126px; height: 186px; background: gold;
+      clip-path: polygon(40% 0%, 100% 0, 65% 40%, 88% 40%, 8% 100%, 36% 50%, 0 50%);
+      animation: bolt-morph 2.6s ease infinite;
+    }
+    .bolt svg {
+      position: absolute; display: block; fill: none;
+      stroke: gold; stroke-width: 4; stroke-linecap: round;
+      animation: 2.6s cubic-bezier(.77, 0, .175, 1) infinite;
+    }
+    .bolt .circle {
+      left: 7px; top: 100%; width: 112px; height: 44px;
+      stroke-dashoffset: 179px; stroke-dasharray: 0 178px;
+      animation-name: bolt-circle;
+    }
+    .bolt .line {
+      top: 95%; width: 70px; height: 3px;
+      stroke-dashoffset: 71px; stroke-dasharray: 0 70px;
+      animation-name: bolt-line;
+    }
+    .bolt .line.left { left: -24px; transform: rotate(130deg); }
+    .bolt .line.right { right: -24px; transform: rotate(40deg); }
+    .bolt .white {
+      top: 30%; z-index: 1; width: 300px; stroke: #fff;
+      stroke-dashoffset: 241px; stroke-dasharray: 0 240px;
+      animation-name: bolt-white-left;
+    }
+    .bolt .white.left { left: 0; transform: rotate(-20deg); }
+    .bolt .white.right { right: 0; transform: rotate(20deg) scaleX(-1); animation-name: bolt-white-right; }
+
+    @keyframes bolt-jump {
+      0%     { transform: translateY(0) rotate(360deg); animation-timing-function: cubic-bezier(.25, .46, .45, .94); }
+      26.9%  { transform: translateY(80px) rotate(370deg); animation-timing-function: cubic-bezier(.25, .46, .45, .94); }
+      50%    { transform: translateY(-140px) rotate(20deg); animation-timing-function: cubic-bezier(.25, .46, .45, .94); }
+      53.8%  { transform: translateY(80px) rotate(-24deg); animation-timing-function: cubic-bezier(.34, 1.6, .64, 1); }
+      84.6%, 100% { transform: translateY(0) rotate(0deg); }
+    }
+    @keyframes bolt-morph {
+      4.6%  { clip-path: polygon(40% 5%, 100% 0, 65% 40%, 65% 40%, 8% 100%, 24% 50%, 24% 50%); }
+      9.2%, 27.7% { clip-path: polygon(36% 40%, 82% 40%, 82% 40%, 82% 40%, 36% 71%, 36% 40%, 36% 40%); }
+      32.3% { clip-path: polygon(40% 5%, 100% 0, 65% 40%, 65% 40%, 8% 100%, 24% 50%, 24% 50%); }
+      38.5% { clip-path: polygon(40% 0%, 100% 0, 65% 40%, 88% 40%, 8% 100%, 36% 50%, 0 50%); }
+    }
+    @keyframes bolt-circle {
+      0%, 50% { stroke-dasharray: 0 178px; }
+      67.3%, 84.6% { stroke-dasharray: 178px 178px; }
+      84.7%, 100% { stroke-dasharray: 0 178px; }
+    }
+    @keyframes bolt-line {
+      0%, 50% { stroke-dasharray: 0 70px; }
+      67.3%, 84.6% { stroke-dasharray: 70px 70px; }
+      84.7%, 100% { stroke-dasharray: 0 70px; }
+    }
+    @keyframes bolt-white-left {
+      0%, 55.8% { stroke-dasharray: 0 240px; }
+      73.1%, 84.6% { stroke-dasharray: 240px 240px; }
+      84.7%, 100% { stroke-dasharray: 0 240px; }
+    }
+    @keyframes bolt-white-right {
+      0%, 61.5% { stroke-dasharray: 0 240px; }
+      78.8%, 84.6% { stroke-dasharray: 240px 240px; }
+      84.7%, 100% { stroke-dasharray: 0 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .bolt *, .bolt > div { animation: none !important; }
+    }
+  </style>
 </head>
 <body>
-  
-  
-  
-  
-  
+  <div id="loading" role="progressbar" aria-label="Loading Experience Builder">
+    <div class="bolt">
+      <svg viewBox="0 0 170 57" class="white left"><path d="M36.27,17.97C-.98,45.48-7.86,57.66,15.62,54.52,50.85,49.8,201.11,31.15,161.36,2"/></svg>
+      <svg viewBox="0 0 170 57" class="white right"><path d="M36.27,17.97C-.98,45.48-7.86,57.66,15.62,54.52,50.85,49.8,201.11,31.15,161.36,2"/></svg>
+      <div><span></span></div>
+      <svg viewBox="0 0 112 44" class="circle"><path d="M96.94,2C109.46,13.4,131.61,42,56.99,42-17.63,42,1.52,13.55,13.05,2"/></svg>
+      <svg viewBox="0 0 70 3" class="line left"><path d="M0,1.5H68"/></svg>
+      <svg viewBox="0 0 70 3" class="line right"><path d="M0,1.5H68"/></svg>
+    </div>
+  </div>
+  <noscript>
+    <p style="color:#fff;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:2rem;position:relative;z-index:10000">
+      Experience Builder needs JavaScript. Please turn it on and reload the page.
+    </p>
+  </noscript>
+
   <script>
     (()=>{var C={blink:!0,gecko:!1,webkit:!1,unknown:!1},R=()=>navigator.vendor==="Google Inc."||navigator.userAgent.includes("Edg/")?"blink":navigator.vendor==="Apple Computer, Inc."?"webkit":navigator.vendor===""&&navigator.userAgent.includes("Firefox")?"gecko":"unknown",L=R(),x=()=>typeof ImageDecoder>"u"?!1:L==="blink",K=()=>typeof Intl.v8BreakIterator<"u"&&typeof Intl.Segmenter<"u",B=()=>{let i=[0,97,115,109,1,0,0,0,1,5,1,95,1,120,0];return WebAssembly.validate(new Uint8Array(i))},w={browserEngine:L,hasImageCodecs:x(),hasChromiumBreakIterators:K(),supportsWasmGC:B(),crossOriginIsolated:window.crossOriginIsolated};function c(...i){return new URL(T(...i),document.baseURI).toString()}function T(...i){return i.filter(e=>!!e).map((e,r)=>r===0?I(e):z(I(e))).filter(e=>e.length).join("/")}function z(i){let e=0;for(;e<i.length&&i.charAt(e)==="/";)e++;return i.substring(e)}function I(i){let e=i.length;for(;e>0&&i.charAt(e-1)==="/";)e--;return i.substring(0,e)}function U(i,e){return i.canvasKitBaseUrl?i.canvasKitBaseUrl:e.engineRevision&&!e.useLocalCanvasKit?T("https://www.gstatic.com/flutter-canvaskit",e.engineRevision):"canvaskit"}var v=class{constructor(){this._scriptLoaded=!1}setTrustedTypesPolicy(e){this._ttPolicy=e}async loadEntrypoint(e){let{entrypointUrl:r=c("main.dart.js"),onEntrypointLoaded:t,nonce:n}=e||{};return this._loadJSEntrypoint(r,t,n)}async load(e,r,t,n,s){s??=u=>{u.initializeEngine(t).then(m=>m.runApp())};let{entrypointBaseUrl:a}=t,{entryPointBaseUrl:o}=t;if(!a&&o&&(console.warn("[deprecated] `entryPointBaseUrl` is deprecated and will be removed in a future release. Use `entrypointBaseUrl` instead."),a=o),e.compileTarget==="dart2wasm")return this._loadWasmEntrypoint(e,r,a,s);{let u=e.mainJsPath??"main.dart.js",m=c(a,u);return this._loadJSEntrypoint(m,s,n)}}didCreateEngineInitializer(e){typeof this._didCreateEngineInitializerResolve=="function"&&(this._didCreateEngineInitializerResolve(e),this._didCreateEngineInitializerResolve=null,delete _flutter.loader.didCreateEngineInitializer),typeof this._onEntrypointLoaded=="function"&&this._onEntrypointLoaded(e)}_loadJSEntrypoint(e,r,t){let n=typeof r=="function";if(!this._scriptLoaded){this._scriptLoaded=!0;let s=this._createScriptTag(e,t);if(n)console.debug("Injecting <script> tag. Using callback."),this._onEntrypointLoaded=r,document.head.append(s);else return new Promise((a,o)=>{console.debug("Injecting <script> tag. Using Promises. Use the callback approach instead!"),this._didCreateEngineInitializerResolve=a,s.addEventListener("error",o),document.head.append(s)})}}async _loadWasmEntrypoint(e,r,t,n){if(!this._scriptLoaded){this._scriptLoaded=!0,this._onEntrypointLoaded=n;let{mainWasmPath:s,jsSupportRuntimePath:a}=e,o=c(t,s),u=c(t,a);this._ttPolicy!=null&&(u=this._ttPolicy.createScriptURL(u));let p=(await import(u)).compileStreaming(fetch(o)),l;e.renderer==="skwasm"?l=(async()=>{let d=await r.skwasm;return window._flutter_skwasmInstance=d,{skwasm:d.wasmExports,skwasmWrapper:d,ffi:{memory:d.wasmMemory}}})():l=Promise.resolve({}),await(await(await p).instantiate(await l,{loadDynamicModule:async(d,S)=>{let j=fetch(c(t,d)),_=c(t,S);this._ttPolicy!=null&&(_=this._ttPolicy.createScriptURL(_));let A=import(_);return[await j,await A]}})).invokeMain()}}_createScriptTag(e,r){let t=document.createElement("script");t.type="application/javascript",r&&(t.nonce=r);let n=e;return this._ttPolicy!=null&&(n=this._ttPolicy.createScriptURL(e)),t.src=n,t}};async function E(i,e,r){if(e<0)return i;let t,n=new Promise((s,a)=>{t=setTimeout(()=>{a(new Error(`${r} took more than ${e}ms to resolve. Moving on.`,{cause:E}))},e)});return Promise.race([i,n]).finally(()=>{clearTimeout(t)})}var h=class{setTrustedTypesPolicy(e){this._ttPolicy=e}loadServiceWorker(e){if(!e)return console.debug("Null serviceWorker configuration. Skipping."),Promise.resolve();if(!("serviceWorker"in navigator)){let o="Service Worker API unavailable.";return window.isSecureContext||(o+=`
 The current context is NOT secure.`,o+=`
@@ -95,7 +181,7 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38deb","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"js-20261205155746/main.dart.js"}]};
+_flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38deb","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"js-20261205175657/main.dart.js"}]};
 
 
 // Flutter 3.47 empties <img> elements CanvasKit may still draw from, which
@@ -124,6 +210,16 @@ _flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38d
   });
 })();
 
+// Fade out the loading screen in index.html once the app has painted.
+// The timeout covers builds that never send flutter-first-frame.
+function hideLoader() {
+  var el = document.getElementById('loading');
+  if (!el || el.classList.contains('done')) return;
+  el.classList.add('done');
+  setTimeout(function () { el.remove(); }, 400);
+}
+window.addEventListener('flutter-first-frame', hideLoader, { once: true });
+
 _flutter.loader.load(
     {
         onEntrypointLoaded: async function(engineInitializer) {
@@ -131,6 +227,7 @@ _flutter.loader.load(
             let appRunner = await engineInitializer.initializeEngine({useColorEmoji: true,});
             // Run the app
             await appRunner.runApp();
+            setTimeout(hideLoader, 3000);
           }
     }
 );

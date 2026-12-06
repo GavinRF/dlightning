@@ -34,7 +34,7 @@ addEventListener("message", eventListener);
 if (!window._flutter) {
   window._flutter = {};
 }
-_flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38deb","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"js-20261205155746/main.dart.js"}]};
+_flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38deb","builds":[{"compileTarget":"dart2js","renderer":"canvaskit","mainJsPath":"js-20261205175657/main.dart.js"}]};
 
 
 // Flutter 3.47 empties <img> elements CanvasKit may still draw from, which
@@ -63,6 +63,16 @@ _flutter.buildConfig = {"engineRevision":"d3d45dcf251823c1769909cd43698d126db38d
   });
 })();
 
+// Fade out the loading screen in index.html once the app has painted.
+// The timeout covers builds that never send flutter-first-frame.
+function hideLoader() {
+  var el = document.getElementById('loading');
+  if (!el || el.classList.contains('done')) return;
+  el.classList.add('done');
+  setTimeout(function () { el.remove(); }, 400);
+}
+window.addEventListener('flutter-first-frame', hideLoader, { once: true });
+
 _flutter.loader.load(
     {
         onEntrypointLoaded: async function(engineInitializer) {
@@ -70,6 +80,7 @@ _flutter.loader.load(
             let appRunner = await engineInitializer.initializeEngine({useColorEmoji: true,});
             // Run the app
             await appRunner.runApp();
+            setTimeout(hideLoader, 3000);
           }
     }
 );
