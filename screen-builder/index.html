@@ -36,7 +36,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
 <link id="google-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700|Roboto+Condensed:ital,wght@0,600;1,600|Open+Sans:400,700|Lato:400,700|Montserrat:400,700|Poppins:400,700|Raleway:400,700|Nunito:400,700|Playfair+Display:ital,wght@400,700|Source+Sans+Pro:400,700|Rubik:400,700&display=swap">
-<link rel="stylesheet" href="css/styles.min.css?v=dadcf901c3">
+<link rel="stylesheet" href="css/styles.min.css?v=5041a1d81f">
 
 <script src=" https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js "></script>
 <!-- <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> -->
@@ -727,7 +727,7 @@
                 <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
                     <div id="theme-color-picker"></div>
                 </div>
-                <!-- the wheel's keyboard path: types the active color (js below; collapsed-theme.js carries it into its pop-out) -->
+                <!-- the active color's hex for the collapsed theme's pop-out (collapsed-theme.js borrows it; hidden here, where each swatch has its own field) -->
                 <label id="theme-color-hex-row" class="theme-color-hex"><span id="theme-color-hex-name">Primary</span><input id="theme-color-hex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Primary color, hex"></label>
             </div>
 
@@ -737,7 +737,18 @@
    
     <!-- <label style="color: #fff; font-size: 16px;">Headings</label> -->
     <div class="btn-group-spacer"></div>
+        <!-- One box: the heading font, then the level navigation (built by extra-func.js
+             initHeadingControls, placed after the font row), then the selected level's controls -->
         <div class="heading-settings">
+            <div class="heading-font-row">
+                <div class="font-row-label">
+                    <i class="fa-solid fa-heading" aria-hidden="true">&nbsp;&nbsp;</i>
+                    <span>Heading Font</span>
+                </div>
+                <div class="font-control-group">
+                    <input type="select" id="fontPicker1">
+                </div>
+            </div>
             <div class="heading-level-section" id="h1-settings">
                 <div class="heading-preview heading-wrapper">
                     <h1 contenteditable="true" data-level="h1">Heading 1 Preview</h1>
@@ -1301,17 +1312,6 @@
            <!--  <label class="groupLabel">Fonts</label> -->
             <div class="btn-group-spacer"></div>
             <div style="display: flex; margin: 0 0 -4px 4px;">
-                <i class="fa-solid fa-heading" aria-hidden="true">&nbsp;&nbsp;</i>
-                <span style="color:darkgray;">Heading Font</span>
-            </div>
-            <div class="font-control-group">
-                <!-- <button title="upload font" id="uploadFontBtn" class="upload-font-btn">
-                    <i class="fas fa-file-arrow-up"></i>
-                  </button> -->
-                <input type="select" id="fontPicker1">
-            </div>
-            
-            <div style="display: flex; margin: 6px 0 -4px 4px;">
                 <i class="fa-solid fa-paragraph" aria-hidden="true">&nbsp;&nbsp;</i>
                 <span style="color:darkgray;">Body Font</span>
             </div>
@@ -1637,51 +1637,83 @@
     colorPicker.setActiveColor(colorIndex);
     }
 
+    // Swatches + hex fields (iro's wheel is mouse-only, so each swatch's hex is typed in place).
+    // The collapsed theme's pop-out has no swatch list: it borrows #theme-color-hex (the
+    // active color), hidden in the sidebar. Setting a color's hexString fires color:change,
+    // so the theme, contrast, save and undo follow exactly as for a drag.
     // https://iro.js.org/guide.html#color-picker-events
-    colorPicker.on(["mount", "color:change"], function () {
-    colorList.innerHTML = '';
-    colorPicker.colors.forEach(color => {
-        const index = color.index;
-        const hexString = color.hexString;
-        colorList.innerHTML += `
-        <li onClick="setColor(${index})" role="button" tabindex="0" aria-label="Edit ${['primary', 'secondary', 'accent'][index] || 'color'} color, ${hexString}" onkeydown="if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); setColor(${index}); }">
-            <div class="swatch" style="background: ${hexString}"></div>
-            <span style="color: gray; font-size: smaller; user-select:all;">${hexString}</span>
-        </li>
-        `;
-    });
-    });
-
-    // Hex field under the wheel (iro's wheel is mouse-only): shows / types the active color.
-    // Setting colorPicker.color fires color:change, so the theme, contrast, save and undo follow
-    // exactly as for a drag.
     (function () {
-        const hex = document.getElementById('theme-color-hex');
-        const name = document.getElementById('theme-color-hex-name');
         const NAMES = ['Primary', 'Secondary', 'Accent'];
-        const sync = () => {
-            const c = colorPicker.color;
-            if (!c) return;
-            const label = NAMES[c.index] || 'Color';
-            name.textContent = label;
-            hex.setAttribute('aria-label', label + ' color, hex');
-            if (document.activeElement !== hex) hex.value = c.hexString;
-        };
-        const apply = () => {
-            let v = hex.value.trim();
+        const nameOf = (i) => NAMES[i] || 'Color';
+        const hex = document.getElementById('theme-color-hex');
+        const hexName = document.getElementById('theme-color-hex-name');
+
+        // '#abc' / 'abc' / '#AABBCC' → '#aabbcc', or null if it isn't a color
+        const parseHex = (raw) => {
+            let v = raw.trim();
             if (!v.startsWith('#')) v = '#' + v;
             if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + v.slice(1).split('').map(ch => ch + ch).join('');
-            if (!/^#[0-9a-f]{6}$/i.test(v)) { hex.value = colorPicker.color.hexString; return; }
-            v = v.toLowerCase();
-            if (v !== colorPicker.color.hexString.toLowerCase()) colorPicker.color.hexString = v;
-            hex.value = colorPicker.color.hexString;
+            return /^#[0-9a-f]{6}$/i.test(v) ? v.toLowerCase() : null;
         };
-        hex.addEventListener('change', apply);
-        hex.addEventListener('keydown', (e) => {
-            e.stopPropagation();   // typing isn't editor shortcuts (shortcuts.js)
-            if (e.key === 'Enter') { e.preventDefault(); apply(); }
-            else if (e.key === 'Escape' && hex.value !== colorPicker.color.hexString) { e.preventDefault(); hex.value = colorPicker.color.hexString; }
-        });
+        // Fields are the pop-out's <input> or a swatch's contenteditable <span> (no input box,
+        // so the swatch labels keep their look)
+        const getVal = (el) => ('value' in el ? el.value : el.textContent);
+        const setVal = (el, v) => { if ('value' in el) el.value = v; else el.textContent = v; };
+        const apply = (el, color) => {
+            const v = parseHex(getVal(el));
+            if (v && v !== color.hexString.toLowerCase()) color.hexString = v;
+            setVal(el, color.hexString);
+        };
+        const bindHex = (el, colorFor) => {
+            el.addEventListener(el.isContentEditable ? 'blur' : 'change', () => apply(el, colorFor()));
+            el.addEventListener('click', (e) => e.stopPropagation());
+            el.addEventListener('keydown', (e) => {
+                e.stopPropagation();   // typing isn't editor shortcuts (shortcuts.js) or the swatch's Enter / Space
+                const color = colorFor();
+                if (e.key === 'Enter') { e.preventDefault(); apply(el, color); }
+                else if (e.key === 'Escape' && getVal(el) !== color.hexString) { e.preventDefault(); setVal(el, color.hexString); }
+            });
+            if (el.isContentEditable) {
+                // plain text only, at most 7 characters
+                el.addEventListener('paste', (e) => {
+                    e.preventDefault();
+                    const text = (e.clipboardData || window.clipboardData).getData('text').trim().slice(0, 7);
+                    document.execCommand('insertText', false, text);
+                });
+                el.addEventListener('beforeinput', (e) => {
+                    if (e.inputType.startsWith('insert') && e.inputType !== 'insertFromPaste'
+                        && getVal(el).length >= 7 && window.getSelection().isCollapsed) e.preventDefault();
+                });
+            }
+            // Typing a color makes it the wheel's active one
+            el.addEventListener('focus', () => setColor(colorFor().index));
+        };
+
+        // Built once, then updated in place, so a field being typed in is never rebuilt
+        colorList.innerHTML = colorPicker.colors.map(color => `
+        <li onClick="setColor(${color.index})" role="button" tabindex="0" onkeydown="if (event.target === this && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); setColor(${color.index}); }">
+            <div class="swatch"></div>
+            <span class="color-hex-input" contenteditable="true" role="textbox" spellcheck="false" aria-label="${nameOf(color.index)} color, hex"></span>
+        </li>`).join('');
+        const items = [...colorList.children];
+        items.forEach((li, i) => bindHex(li.querySelector('.color-hex-input'), () => colorPicker.colors[i]));
+        bindHex(hex, () => colorPicker.color);
+
+        const sync = () => {
+            colorPicker.colors.forEach((color, i) => {
+                const li = items[i];
+                if (!li) return;
+                li.setAttribute('aria-label', `Edit ${nameOf(i).toLowerCase()} color, ${color.hexString}`);
+                li.querySelector('.swatch').style.background = color.hexString;
+                const field = li.querySelector('.color-hex-input');
+                if (document.activeElement !== field) field.textContent = color.hexString;
+            });
+            const c = colorPicker.color;
+            if (!c) return;
+            hexName.textContent = nameOf(c.index);
+            hex.setAttribute('aria-label', nameOf(c.index) + ' color, hex');
+            if (document.activeElement !== hex) hex.value = c.hexString;
+        };
         colorPicker.on(['mount', 'color:change', 'color:setActive'], sync);
         sync();
     })();
@@ -1870,7 +1902,7 @@ $(document).on('mouseenter', '.previewInnerCon', function() {
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <!-- Collaboration flags (kept in dev + prod). Off by default; flip to true to test. See docs/*-spec.md -->
 <script>window.COLLAB_PRESENCE_ENABLED = true; window.COLLAB_SYNC_ENABLED = true; window.COLLAB_ACCESS_ENABLED = true; window.COLLAB_CURSORS_ENABLED = true;</script>
-<script src="js/bundle.min.js?v=69f5a1e09c"></script>
+<script src="js/bundle.min.js?v=4763145afc"></script>
 
 <!-- <script src="js/collab-sys.js"></script> -->
 </body>
