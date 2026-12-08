@@ -36,7 +36,7 @@
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.0/css/all.min.css">
 <link id="google-fonts" rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:400,700|Roboto+Condensed:ital,wght@0,600;1,600|Open+Sans:400,700|Lato:400,700|Montserrat:400,700|Poppins:400,700|Raleway:400,700|Nunito:400,700|Playfair+Display:ital,wght@400,700|Source+Sans+Pro:400,700|Rubik:400,700&display=swap">
-<link rel="stylesheet" href="css/styles.min.css?v=16ff33f50f">
+<link rel="stylesheet" href="css/styles.min.css?v=520ddf844e">
 
 <script src=" https://cdn.jsdelivr.net/npm/html2canvas-pro@1.5.8/dist/html2canvas-pro.min.js "></script>
 <!-- <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script> -->
@@ -1477,9 +1477,12 @@
                     <button type="button" class="proto-share-copy" title="Copy the share link"><i class="fa-regular fa-copy"></i> <span>Copy</span></button>
                 </div>
                 <p class="proto-share-status"></p>
-                <label class="proto-share-survey-label" for="proto-share-survey">Exit survey link <span>(optional)</span></label>
+                <div class="proto-label-row">
+                    <label class="proto-share-survey-label" for="proto-share-survey">Exit link <span>(optional)</span></label>
+                    <button type="button" class="proto-info" aria-label="About the exit link" aria-describedby="proto-survey-help"><i class="fa-solid fa-circle-info"></i></button>
+                    <p class="proto-start-help" id="proto-survey-help" role="tooltip">Where testers go when they finish (the Finish button, or the browser bar’s red button): they get a button that opens this link in a new tab. A survey (Google Forms, Typeform…) is a good choice, but it can be any web page. Saved right away, no need to copy the share link again.</p>
+                </div>
                 <input type="url" id="proto-share-survey" class="proto-share-survey" placeholder="https://forms.gle/…" spellcheck="false" autocomplete="off">
-                <p class="proto-share-survey-hint">Testers get a “Give feedback” button when they finish (the Finish button, or the browser bar’s red button). Saved right away, no need to copy the link again.</p>
                 <button type="button" class="proto-share-off">Turn off link</button>
             </div>
             <div class="proto-label-row">
@@ -1902,7 +1905,7 @@ $(document).on('mouseenter', '.previewInnerCon', function() {
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <!-- Collaboration flags (kept in dev + prod). Off by default; flip to true to test. See docs/*-spec.md -->
 <script>window.COLLAB_PRESENCE_ENABLED = true; window.COLLAB_SYNC_ENABLED = true; window.COLLAB_ACCESS_ENABLED = true; window.COLLAB_CURSORS_ENABLED = true;</script>
-<script src="js/bundle.min.js?v=61dc721c57"></script>
+<script src="js/bundle.min.js?v=6562cbd8c8"></script>
 
 <!-- <script src="js/collab-sys.js"></script> -->
 </body>
