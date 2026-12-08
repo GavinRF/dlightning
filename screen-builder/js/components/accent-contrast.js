@@ -7,6 +7,8 @@
 // galleries (which load the raw modules, not the editor) get it too.
 window.accentContrast = {
     SELECTOR: '.shelf, .breadcrumb.bc-pills, .bottomNav[data-nav-style="center"]',
+    // Editor UI on a theme color (outside the screens), refreshed by updateUI on theme changes
+    UI_SELECTOR: '#share-project-btn, #profile-photo-btn',
 
     update(el) {
         if (!el?.isConnected) return;
@@ -26,5 +28,9 @@ window.accentContrast = {
 
     updateAll(root = document) {
         root.querySelectorAll(this.SELECTOR).forEach(el => this.update(el));
+    },
+
+    updateUI() {
+        document.querySelectorAll(this.UI_SELECTOR).forEach(el => this.update(el));
     }
 };
