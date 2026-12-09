@@ -415,8 +415,8 @@ case 'blankCard':
                 <span class="non-editable">click to add image</span>
             </div>
             <div class="card-content">
-                <div>
-                <h3 class="card-title usa">Card Title</h3>
+                <div class="heading-wrapper">
+                <h5 class="card-title usa">Card Title</h5>
                 </div>
                 <div>
                 <p class="card-text usa">Card content goes here. This is a brief description.</p>
@@ -433,8 +433,8 @@ case 'blankCard':
             </div>
             <div class="card-content">
                 <span class="card-featured-tag" style="color: var(--color-primary);">Featured</span>
-                <div>
-                <h3 class="card-title usa">Featured Card</h3>
+                <div class="heading-wrapper">
+                <h5 class="card-title usa">Featured Card</h5>
                 </div>
                 <div>
                 <p class="card-text usa">A more detailed card description, perfect for highlighting important content.</p>
@@ -450,8 +450,8 @@ case 'blankCard':
                 <i class="fa-solid fa-image image-ph non-editable"></i>
             </div>
             <div class="card-hz-content">
-                <div>
-                <h3 class="card-title usa">Horizontal Card</h3>
+                <div class="heading-wrapper">
+                <h5 class="card-title usa">Horizontal Card</h5>
                 </div>
                 <div>
                 <p class="card-text usa">Perfect for list views and compact layouts.</p>
@@ -463,8 +463,8 @@ case 'blankCard':
             /*html*/
             `<div class="card-con card-hz">
             <div class="card-hz-content">
-                <div>
-                <h3 class="card-title usa">Horizontal Card</h3>
+                <div class="heading-wrapper">
+                <h5 class="card-title usa">Horizontal Card</h5>
                 </div>
                 <div>
                 <p class="card-text usa">Perfect for list views and compact layouts.</p>
@@ -513,8 +513,8 @@ case 'blankCard':
             <div class="card-content">
                 <div style="display: flex; justify-content: space-between; align-items: start;">
                 <div>
-                    <div>
-                    <h3 data-no-carry class="card-title usa">Product Name</h3>
+                    <div class="heading-wrapper">
+                    <h5 data-no-carry class="card-title usa">Product Name</h5>
                     </div>
                     <div>
                     <p class="card-text usa">Brief product description highlighting key features.</p>
@@ -543,8 +543,8 @@ case 'blankCard':
             </div>
             </div>
             <div class="card-content">
-            <div>
-            <h3 data-no-carry class="card-title usa">Event Title</h3>
+            <div class="heading-wrapper">
+            <h5 data-no-carry class="card-title usa">Event Title</h5>
             </div>
             <div style="display: flex; gap: 12px; margin: 8px 0; color: var(--basic-txt-color);">
                 <span class="icon-container"><i class="fas fa-clock"></i><div class="usa" style="display: inline;"> 7:00 PM</div></span>
@@ -568,8 +568,8 @@ case 'blankCard':
                     <span class="non-editable">Click to add image</span>
                 </div>
                 <div class="card-content card-stacked-content">
-                <div>
-                    <h3 class="card-title usa">Elevated Design</h3>
+                <div class="heading-wrapper">
+                    <h5 class="card-title usa">Elevated Design</h5>
                     </div>
                     <div>
                     <p class="card-text usa">Layout with an elevated image.</p>
@@ -587,8 +587,8 @@ case 'blankCard':
             /*html*/
             `<div class="card-con">
                 <div class="card-content">
-                <div>
-                <h3 class="card-title usa">Bottom Image Design</h3>
+                <div class="heading-wrapper">
+                <h5 class="card-title usa">Bottom Image Design</h5>
                 </div>
                 <div>
                 <p class="card-text usa">Layout with the image placed at the bottom, perfect for when you want the text to grab attention first.</p>
@@ -616,8 +616,8 @@ case 'blankCard':
                 <div class="icon-container card-icon-large" style="color: var(--color-primary);">
                 <i class="fas fa-bolt"></i>
                 </div>
-                <div style="width: 100%;">
-                <h3 class="card-title usa">Simple Card</h3>
+                <div class="heading-wrapper" style="width: 100%;">
+                <h5 class="card-title usa">Simple Card</h5>
                 </div>
             </div>
             <div>
@@ -631,8 +631,8 @@ case 'blankCard':
             `<div class="card-con" style="background-color: var(--color-accent); border: none;">
                 <div class="card-simple" style="display: flex; justify-content: space-between;">
                     <div style="width: 100%; margin-right: 14px;">
-                        <div>
-                        <h3 class="card-title usa">Color Card</h3>
+                        <div class="heading-wrapper">
+                        <h5 class="card-title usa">Color Card</h5>
                         </div>
                         <div>
                         <p class="card-text usa">A minimalist card with icon.</p>
@@ -648,8 +648,8 @@ case 'blankCard':
             /*html*/
             `<div class="card-con">
                 <div class="card-simple">
-                  <div>
-                  <h3 class="card-title usa card-centered">Action Card</h3>
+                  <div class="heading-wrapper">
+                  <h5 class="card-title usa card-centered">Action Card</h5>
                   </div>
                   <div>
                   <p class="card-text usa card-centered">A card with multiple action buttons.</p>
@@ -670,8 +670,8 @@ case 'blankCard':
             `<div style="background-color: var(--secondary-color);">
                 <div class="card-con" style="background-color: var(--neutral-gray);">
                     <div class="card-simple">
-                        <div>
-                        <h4 class="card-title usa">Informational Card</h4>
+                        <div class="heading-wrapper">
+                        <h5 class="card-title usa">Informational Card</h5>
                         </div>
                         <div>
                         <p class="card-text usa" style="font-size: 14px;">
@@ -701,8 +701,8 @@ case 'blankCard':
             /*html*/
             `<div class="card-con">
                 <div class="card-simple">
-                    <div>
-                    <h3 class="card-title usa">List Card</h3>
+                    <div class="heading-wrapper">
+                    <h5 class="card-title usa">List Card</h5>
                     </div>
                     <ol class="card-list">
                         <li class="usa">Task or goal</li>
@@ -733,8 +733,8 @@ case 'blankCard':
             `<div class="card-con card-simple">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
                     <div>
-                        <div>
-                        <h3 class="card-title usa">Project Status</h3>
+                        <div class="heading-wrapper">
+                        <h5 class="card-title usa">Project Status</h5>
                         </div>
                         <div>
                         <p class="card-text usa">Current sprint progress</p>
@@ -755,8 +755,8 @@ case 'blankCard':
                     <div class="icon-container card-icon-large" style="margin: 6px 0 10px 0;">
                         <i class="fas fa-trophy" style="color: var(--color-accent);"></i>
                     </div>
-                    <div>
-                    <h3 class="card-title usa">Level Achieved!</h3>
+                    <div class="heading-wrapper">
+                    <h5 class="card-title usa">Level Achieved!</h5>
                     </div>
                     <div>
                     <p class="card-text usa">You've reached Level 5</p>
