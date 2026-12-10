@@ -521,12 +521,12 @@
       return false;
     }
     
-    if (firebase.auth().currentUser && editor.inSavedProject() && currentCanvasCount >= limits.freeScreenLimit) {
+    if (firebase.auth().currentUser && editor.inSavedProject() && currentCanvasCount >= editor.screenAddLimit()) {
       try {
         const isProAccount = await imageManager.checkProAccess(firebase.auth().currentUser.uid);   // cached + live
         
         if (!isProAccount) {
-          projectManager.showSubscriptionModal('Upgrade to Create Unlimited Screens', `Free projects can have up to ${limits.freeScreenLimit} screens. To build bigger for free, open your browser project in My Projects.`);
+          projectManager.showSubscriptionModal('Upgrade to Create Unlimited Screens', editor.screenLimitMessage());
           return false;
         }
       } catch (error) {
