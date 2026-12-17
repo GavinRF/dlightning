@@ -10,7 +10,7 @@
 // worker registers with a relative URL, so its scope is that sub-path and every
 // path below is relative to it. Keep the precache entries relative ('./', not '/').
 
-const VERSION = '2026-06-27T14-58-54-135Z';
+const VERSION = '2026-12-17T21-04-27-778Z';
 const CACHE = 'bonsaibox-' + VERSION;
 
 // App shell: small, same-origin, must-have files. Kept minimal on purpose — one
@@ -20,6 +20,7 @@ const CACHE = 'bonsaibox-' + VERSION;
 const SHELL = [
   './',
   'index.html',
+  'about.html',
   'app.min.js',
   'app.min.css',
   'manifest.webmanifest',

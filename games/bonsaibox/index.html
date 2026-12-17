@@ -2,37 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>BonsaiBox 型木 — Free 3D Bonsai Game in Your Browser</title>
+  <title>BonsaiBox 型木</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <meta name="description" content="Grow, shape, and prune your own 3D bonsai tree in a zen garden. A free, relaxing browser game — no download, no sign-up. Save your trees to a gallery and share them.">
-  <link rel="canonical" href="https://dlightning.org/games/bonsaibox/">
+  <meta name="description" content="Grow, shape, and prune your own stylized 3D bonsai in a zen garden — right in the browser.">
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "VideoGame",
-    "name": "BonsaiBox",
-    "alternateName": "BonsaiBox 型木",
-    "description": "Grow, shape, and prune your own 3D bonsai tree in a zen garden. A free, relaxing browser game with no download or sign-up.",
-    "url": "https://dlightning.org/games/bonsaibox/",
-    "image": "https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png",
-    "genre": ["Simulation", "Casual", "Relaxing"],
-    "gamePlatform": "Web browser",
-    "applicationCategory": "Game",
-    "operatingSystem": "Any (web browser)",
-    "isAccessibleForFree": true,
-    "author": { "@type": "Organization", "name": "Dlightning", "url": "https://dlightning.org" },
-    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
-  }
-  </script>
+  <!-- Canonical: share links arrive with a #t=... tree payload and other variants
+       reach the same page; this keeps them all consolidated onto one URL, and
+       matches the canonical/sitemap pair used by about.html. -->
+  <link rel="canonical" href="https://dlightning.org/games/bonsaibox/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
 
   <!-- Social link previews. og:url / og:image must be absolute URLs on the public
        host (set below). These never show in the browser tab; they only render when
        the link is shared (Slack/Discord/X/etc.). -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="BonsaiBox">
-  <meta property="og:title" content="BonsaiBox 型木 — Grow a 3D Bonsai in Your Browser">
-  <meta property="og:description" content="Grow, shape, and prune your own 3D bonsai tree in a zen garden. Free, no download, no sign-up.">
+  <meta property="og:title" content="BonsaiBox 型木">
+  <meta property="og:description" content="Grow, shape, and prune your own stylized 3D bonsai in a zen garden — right in the browser.">
   <meta property="og:url" content="https://dlightning.org/games/bonsaibox/">
   <meta property="og:image" content="https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png">
   <meta property="og:image:width" content="1200">
@@ -41,8 +27,8 @@
 
   <!-- Twitter / X large-image card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="BonsaiBox 型木 — Grow a 3D Bonsai in Your Browser">
-  <meta name="twitter:description" content="Grow, shape, and prune your own 3D bonsai tree in a zen garden. Free, no download, no sign-up.">
+  <meta name="twitter:title" content="BonsaiBox 型木">
+  <meta name="twitter:description" content="Grow, shape, and prune your own stylized 3D bonsai in a zen garden — right in the browser.">
   <meta name="twitter:image" content="https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png">
 
   <link rel="stylesheet" href="app.min.css">
@@ -50,7 +36,7 @@
   <!-- PWA: installability. The manifest is harmless in dev (manifests aren't cached);
        only the service worker is gated to production — see the script at end of body. -->
   <link rel="manifest" href="manifest.webmanifest">
-  <meta name="theme-color" content="#764ba2">
+  <meta name="theme-color" content="#4a5d32">
 
   <link rel="icon" href="assets/img/favicon/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
@@ -144,7 +130,7 @@
     <div class="settings-section">
       <h3>🌤️ Sky</h3>
       <label class="settings-row">
-        <span>Time of Day/Weather</span>
+        <span><span class="hotkey">T</span>ime of Day/Weather</span>
         <select id="skyPreset">
           <option value="clear">Clear</option>
           <option value="partly" selected>Partly Cloudy</option>
@@ -234,13 +220,18 @@
       </label>
     </div>
     
-    <div class="settings-section">
+    <div class="settings-section settings-clip">
       <h3>🎬 Share Clip</h3>
       <button class="settings-zen-btn" onclick="recordBonsai()">🎥 Record 10s video</button>
     </div>
     <div class="settings-section">
       <h3>🧘 Zen Mode</h3>
       <button class="settings-zen-btn" onclick="enterZenMode()">🪷 Hide all controls</button>
+    </div>
+    <div class="settings-section">
+      <h3>💡 Tips</h3>
+      <button class="settings-zen-btn" onclick="showTipsAgain()">💬 Show tips again</button>
+      <button class="settings-zen-btn" onclick="togglePruningGuide(true)">✂️ Pruning guide</button>
     </div>
     <div class="settings-section settings-shortcuts">
       <h3>⌨️ Shortcuts</h3>
@@ -249,12 +240,16 @@
       <div class="shortcut-row"><span>Main branches</span><kbd>M</kbd></div>
       <div class="shortcut-row"><span>Shape mode</span><kbd>S</kbd></div>
       <div class="shortcut-row"><span>Prune mode</span><kbd>P</kbd></div>
+      <div class="shortcut-row"><span>Rake mode</span><kbd>R</kbd></div>
+      <div class="shortcut-row"><span>Rake ⇄ Level tool</span><kbd>L</kbd></div>
       <div class="shortcut-row"><span>Gallery</span><kbd>G</kbd></div>
       <div class="shortcut-row"><span>Settings</span><kbd>,</kbd></div>
       <div class="shortcut-row"><span>Zen mode</span><kbd>Z</kbd></div>
       <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+      <div class="shortcut-row"><span>Time of day / sky</span><kbd>T</kbd></div>
       <div class="shortcut-row"><span>Save</span><span class="shortcut-keys"><kbd>⌘/Ctrl</kbd><kbd>S</kbd></span></div>
       <div class="shortcut-row"><span>Back / exit</span><kbd>Esc</kbd></div>
+      <div class="shortcut-row"><span>All shortcuts</span><kbd>?</kbd></div>
     </div>
     <!-- 3D model attribution (CC-BY). Must list EVERY model the build ships in
          assets/models/ — keep in sync when adding/removing models. -->
@@ -292,6 +287,9 @@
 
     <div class="settings-section">
       <h3>🔗 Links</h3>
+      <label class="settings-row">
+        <span>What is this? How do I shape a&nbsp;tree?</span><a href="about.html" target="_blank" rel="noopener">About&nbsp;🪴</a>
+      </label>
       <label class="settings-row">
         <span>BonsaiBox is brought to you&nbsp;by</span><a href="https://dlightning.org/" target="_blank" rel="noopener">Dlightning⚡️</a>
       </label>
@@ -339,12 +337,13 @@
       <div class="control-row">
         <span class="control-label">Leaf Type</span>
         <select id="leafType" class="control-input">
-          <option value="pine">Needles</option>
-          <option value="candle">Long Needles</option>
+          <option value="pine">Black Pine</option>
+          <option value="candle">White Pine</option>
           <option value="juniper">Juniper Scale</option>
           <option value="larch">Larch Rosette</option>
           <option value="evergreen">Evergreen / Winter</option>
-          <option value="deciduous">Broad Leaf</option>
+          <option value="deciduous">Oak</option>
+          <option value="aspen">Aspen</option>
           <option value="willow">Willow</option>
           <option value="cherry">Cherry Blossom</option>
           <option value="maple">Maple</option>
@@ -419,19 +418,85 @@
   <div class="action-button-col main-btn-group">
       <button class="btn btn-secondary grow-more-btn" onclick="growMoreBranches()"><span>🌿</span> <span class="btn-text btn-text-full">Grow <span class="hotkey">B</span>ranches</span><span class="btn-text btn-text-short">Grow</span></button>
       <button class="btn btn-secondary main-branches-btn" onclick="mainBranches()"><span>🪵</span> <span class="btn-text btn-text-full">Add <span class="hotkey">M</span>ain Branches</span><span class="btn-text btn-text-short">Add</span></button>
-      <button id="shapeModeToggle" class="btn btn-shape"><span>🪾</span> Shape</button>
-      <button id="pruneModeToggle" class="btn btn-accent active-prune-mode"><span>✂️</span> Prune</button>
+      <!-- Shape / Prune / Rake: round toggles everywhere. On desktop this group is
+           an invisible box in the bottom-right corner holding them the way the phone
+           layout does; on phones it's display:contents and each button is placed on
+           its own (see tree.css). -->
+      <div class="mode-button-col">
+        <button id="shapeModeToggle" class="btn btn-shape" title="Shape branches (S)"><span>🪾</span> Shape</button>
+        <button id="pruneModeToggle" class="btn btn-accent active-prune-mode" title="Prune branches (P)"><span>✂️</span> Prune</button>
+        <button id="rakeModeToggle" class="btn btn-rake mode-inactive" aria-label="Rake sand" title="Rake sand and move rocks (R)" aria-pressed="false"><span>🪨</span> Rake<svg class="rake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
+      </div>
   </div>
 
 </div>
 
-  <div id="instructions">
+  <!-- Rake-mode toolbar: shown only while body.rake-mode is set (interaction.js).
+       Handlers live on window (rake.js). -->
+  <div id="rake-tools" aria-label="Sand tools">
+    <button class="rake-tool rake-tool-pick active" data-tool="rake" aria-pressed="true" onclick="setRakeTool('rake')" title="Rake grooves into the sand">Rake</button>
+    <button class="rake-tool rake-tool-pick" data-tool="level" aria-pressed="false" onclick="setRakeTool('level')" title="Leveling rake: smooth the sand where you drag (L)"><span class="hotkey">L</span>evel</button>
+    <span class="rake-tool-sep" aria-hidden="true"></span>
+    <button class="rake-tool" onclick="smoothSand()" title="Flatten the whole garden for a fresh design">Smooth all</button>
+    <button class="rake-tool" onclick="restoreSandPattern()" title="Bring back the original ripples">Restore ripples</button>
+    <button class="rake-tool" id="rakeBack" onclick="rakeBack()" title="Bring back your raking from before Smooth all or Restore ripples (once)" hidden>↩︎ Back</button>
+  </div>
+
+  <!-- The hint bar. Starts hidden: interaction.js fills in this device's hint and
+       shows it unless the player has already learned it (instructionTips.js). -->
+  <div id="instructions" class="tips-done">
     Drag to rotate • Pinch to zoom • Tap to prune <span class="close-instructions">✕</span>
   </div>
 
+      <!-- Gallery garden HUD: shown over the 3D garden (galleryGarden.js) while
+           body.gallery-open. The card follows the tree in focus (gallery.js). -->
+      <div id="galleryGarden">
+        <div class="garden-top">
+          <button class="btn garden-btn" onclick="toggleGallery()">← my tree</button>
+          <!-- Scene switcher in the middle of the top bar, with the garden's tree
+               count. The arrows hide while there's only one scene (gallery.js). -->
+          <div id="gardenScenes" class="garden-scenes single-scene">
+            <button class="garden-scene-btn" onclick="gardenPrevScene()" aria-label="Previous scene" title="Previous scene (Shift+←)">‹</button>
+            <span class="garden-scene-label"><span id="gardenSceneName" class="garden-scene-name"></span><span id="gardenCount" class="garden-count">0 trees</span></span>
+            <button class="garden-scene-btn" onclick="gardenNextScene()" aria-label="Next scene" title="Next scene (Shift+→)">›</button>
+          </div>
+          <button class="btn garden-btn" onclick="toggleGalleryList()">List view</button>
+        </div>
+        <div id="gardenEmpty" class="garden-empty" hidden>
+          <div class="garden-empty-icon">🌳</div>
+          <p>Your garden is waiting. Save a bonsai and it will be planted here.</p>
+        </div>
+        <div id="gardenCard" class="garden-card" hidden>
+          <div id="gardenCardName" class="garden-card-name"></div>
+          <div id="gardenCardDetails" class="garden-card-details"></div>
+          <div class="garden-card-actions">
+            <button class="tree-btn load" onclick="gardenCardAction('load')">Load</button>
+            <button class="tree-btn share" onclick="gardenCardAction('share')" aria-label="Share this bonsai" title="Share link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3.18-3.18a4.5 4.5 0 0 0-6.36-6.36l-1.6 1.6"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3.18 3.18a4.5 4.5 0 0 0 6.36 6.36l1.6-1.6"></path></svg></button>
+            <button class="tree-btn delete" onclick="gardenCardAction('delete')">Delete</button>
+          </div>
+        </div>
+        <div class="garden-nav">
+          <button class="garden-nav-btn" onclick="gardenPrev()" aria-label="Previous tree" title="Previous tree (←)">‹</button>
+          <button id="gardenOverviewBtn" class="garden-nav-btn garden-nav-wide" aria-pressed="false" title="See the whole scene (↑; hold to tour it)">Whole Scene</button>
+          <button class="garden-nav-btn" onclick="gardenNext()" aria-label="Next tree" title="Next tree (→)">›</button>
+        </div>
+        <!-- Rake the current scene's sand (galleryRake.js). Smooth / Lines
+             show only while Rake is on (body.garden-raking); the bar hides in a scene
+             with no sand (body.garden-no-rake). -->
+        <div class="garden-rake">
+          <button id="gardenRakeBtn" class="garden-rake-btn" onclick="toggleGardenRake()" aria-pressed="false" aria-label="Rake the sand" title="Rake the sand (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
+          <button class="garden-rake-btn garden-rake-tool" onclick="gardenSmoothBed()" title="Smooth this scene's sand">Smooth</button>
+          <button class="garden-rake-btn garden-rake-tool" onclick="gardenLinesBed()" title="Rake straight lines down this scene's sand">Lines</button>
+        </div>
+        <div class="garden-hint">
+          <span class="garden-hint-look">Drag to look around · tap a tree to visit it</span>
+          <span class="garden-hint-rake">Drag on the sand to rake it · drag elsewhere to look around</span>
+        </div>
+      </div>
+
       <div id="galleryModal" class="modal">
         <div class="modal-content">
-            <span class="close-button" onclick="toggleGallery()">&times;</span>
+            <span class="close-button" onclick="toggleGalleryList()">&times;</span>
             <h2>Bonsai Gallery (<span id="treeCount">0</span>)</h2>
             <div id="galleryShelf" class="tree-shelf">
                 <!-- Tree cards will be rendered here -->
@@ -440,6 +505,100 @@
             </div>
         </div>
     </div>
+
+  <!-- Keyboard shortcuts (? toggles it; Esc or a click outside closes it). -->
+  <div id="shortcutsModal" class="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" onclick="if (event.target === this) toggleShortcuts(false)">
+    <div class="shortcuts-card">
+      <button class="shortcuts-close" onclick="toggleShortcuts(false)" aria-label="Close">&times;</button>
+      <h2 id="shortcutsTitle">⌨️ Keyboard shortcuts</h2>
+      <div class="shortcuts-groups">
+        <section>
+          <h3>Tree</h3>
+          <div class="shortcut-row"><span>New tree</span><kbd>N</kbd></div>
+          <div class="shortcut-row"><span>Grow branches</span><kbd>B</kbd></div>
+          <div class="shortcut-row"><span>Main branches</span><kbd>M</kbd></div>
+          <div class="shortcut-row"><span>Save</span><span class="shortcut-keys"><kbd>⌘/Ctrl</kbd><kbd>S</kbd></span></div>
+        </section>
+        <section>
+          <h3>Modes</h3>
+          <div class="shortcut-row"><span>Shape mode</span><kbd>S</kbd></div>
+          <div class="shortcut-row"><span>Prune mode</span><kbd>P</kbd></div>
+          <div class="shortcut-row"><span>Rake mode</span><kbd>R</kbd></div>
+          <div class="shortcut-row"><span>Rake ⇄ Level tool (raking)</span><kbd>L</kbd></div>
+        </section>
+        <section>
+          <h3>View</h3>
+          <div class="shortcut-row"><span>Gallery</span><kbd>G</kbd></div>
+          <div class="shortcut-row"><span>Settings</span><kbd>,</kbd></div>
+          <div class="shortcut-row"><span>Zen mode</span><kbd>Z</kbd></div>
+          <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
+          <div class="shortcut-row"><span>Time of day / sky</span><kbd>T</kbd></div>
+          <div class="shortcut-row"><span>This list</span><kbd>?</kbd></div>
+          <div class="shortcut-row"><span>Back / exit</span><kbd>Esc</kbd></div>
+        </section>
+        <section>
+          <h3>Gallery garden</h3>
+          <div class="shortcut-row"><span>Next / previous tree</span><span class="shortcut-keys"><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div class="shortcut-row"><span>Next / previous scene</span><span class="shortcut-keys"><kbd>Shift</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
+          <div class="shortcut-row"><span>Whole scene</span><kbd>↑</kbd></div>
+          <div class="shortcut-row"><span>Load tree in focus</span><kbd>Enter</kbd></div>
+          <div class="shortcut-row"><span>Rake the sand</span><kbd>R</kbd></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pruning guide (Settings ▸ Tips ▸ Pruning guide): what real bonsai growers
+       cut and why, in plain words. Esc or a click outside closes it. Reuses the
+       shortcuts modal's look (interaction.js togglePruningGuide). -->
+  <div id="pruningGuide" class="shortcuts-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="pruningGuideTitle" onclick="if (event.target === this) togglePruningGuide(false)">
+    <div class="shortcuts-card guide-card">
+      <button class="shortcuts-close" onclick="togglePruningGuide(false)" aria-label="Close">&times;</button>
+      <h2 id="pruningGuideTitle">✂️ Pruning guide</h2>
+      <p class="guide-intro">What real bonsai growers cut, and why. Cut a little, turn the tree, and look again.</p>
+      <div class="shortcuts-groups guide-groups">
+        <section>
+          <h3>What to cut</h3>
+          <ul class="guide-list">
+            <li><b>Dead wood.</b> On most trees, cut off dead branches. Bonsai growers sometimes keep some on purpose, stripped bare and bleached, to show the tree's age: a dead branch tip is a <i>jin</i>, a bare strip on the trunk a <i>shari</i>. Junipers wear it best.</li>
+            <li><b>Crossing branches.</b> When two branches cross or rub, cut one, or use Shape to bend it out of the way.</li>
+            <li><b>A crowded middle.</b> Clear the small growth inside the tree and twigs that turn back toward the trunk, so light and air get in and you can see space between the main branches.</li>
+            <li><b>Shoots straight up.</b> Fast shoots that rise straight up from a branch, called water sprouts, rarely fit the shape. So do suckers sprouting from the base of the trunk.</li>
+            <li><b>Growth underneath.</b> Cut shoots that hang below a main branch or point straight down. They sit in shade and blur the layers.</li>
+            <li><b>Two at one height.</b> Where branches leave the trunk at the same height on opposite sides (bar branches), or several from one spot, keep one.</li>
+          </ul>
+        </section>
+        <section>
+          <h3>Shaping the tree</h3>
+          <ul class="guide-list">
+            <li><b>Thick low, fine high.</b> Branches look best thickest near the bottom and finer toward the top, taking turns left, right and back.</li>
+            <li><b>Trim the top hardest.</b> A tree sends most of its growth to the top and the outside, so cut there more and the lower branches stay strong.</li>
+            <li><b>Leave gaps.</b> Space between layers of leaves is what makes a small tree look like a big old one.</li>
+          </ul>
+          <h3>Real trees</h3>
+          <ul class="guide-list">
+            <li><b>A third at most.</b> A tree feeds itself through its leaves. Take no more than about a third of them at once.</li>
+            <li><b>Early spring.</b> Big cuts on real trees are usually made in early spring, just before new growth.</li>
+            <li><b>They don't grow back instantly.</b> Here, Grow brings branches back in a second. A real branch can take years to replace, and pines and junipers often won't sprout again from bare old wood. Cut slowly and treat every real tree with care.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- The veil between the workbench and the gallery garden (gallery.js): a haze
+       in the sky's colour, with falling leaves while the garden gets ready. -->
+  <div id="gardenVeil" class="garden-veil" aria-hidden="true">
+    <div class="garden-veil-wait">
+      <div class="veil-leaves">
+        <span class="veil-leaf"><i></i></span>
+        <span class="veil-leaf"><i></i></span>
+        <span class="veil-leaf"><i></i></span>
+        <span class="veil-leaf"><i></i></span>
+      </div>
+      <div class="garden-veil-text">Walking to the garden…</div>
+    </div>
+  </div>
 
   <script type="importmap">
     {
