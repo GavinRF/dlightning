@@ -43,6 +43,8 @@
 
     <!-- Cloudflare Turnstile (verified server-side by the submitContact function) -->
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    <!-- Umami analytics: cookie-free, no consent banner needed -->
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="3baef3e3-d285-4e5f-9bf7-42bf5c5ea716"></script>
 </head>
 
 <body>
@@ -543,6 +545,7 @@
 
                         if (response.ok && result.success) {
                             showSuccess(result);
+                            if (window.umami) umami.track('Contact form sent');
                         } else {
                             showError(result.error || 'Something went wrong. Please email info@dlightning.org.');
                             turnstileToken = '';
