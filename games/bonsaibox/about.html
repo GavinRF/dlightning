@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>About BonsaiBox — Free 3D Bonsai Tree Simulator in Your Browser</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BonsaiBox is a free 3D bonsai simulator that runs in your browser — grow a procedural tree, wire it into shape, prune it back, and save or share it. No account, no download.">
+
+  <!-- Canonical + crawl directives. The canonical must be the absolute public URL:
+       the app is served from a sub-path, and without this a crawler that reaches
+       the page via /about, /about.html or a share link treats them as duplicates. -->
+  <link rel="canonical" href="https://dlightning.org/games/bonsaibox/about.html">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BonsaiBox">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="About BonsaiBox — Free 3D Bonsai Tree Simulator">
+  <meta property="og:description" content="Grow a procedural 3D bonsai in your browser, then wire, prune and shape it. What BonsaiBox is, how to shape a tree, and how it works under the hood.">
+  <meta property="og:url" content="https://dlightning.org/games/bonsaibox/about.html">
+  <meta property="og:image" content="https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A stylized 3D bonsai tree in a zen garden">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="About BonsaiBox — Free 3D Bonsai Tree Simulator">
+  <meta name="twitter:description" content="Grow a procedural 3D bonsai in your browser, then wire, prune and shape it. What BonsaiBox is, and how it works under the hood.">
+  <meta name="twitter:image" content="https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png">
+  <meta name="twitter:image:alt" content="A stylized 3D bonsai tree in a zen garden">
+
+  <meta name="theme-color" content="#4a5d32">
+  <link rel="icon" href="assets/img/favicon/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/favicon/apple-touch-icon.png">
+
+  <!-- Preload only the two faces used above the fold (the h1 and the tagline).
+       These are the LCP text, and page speed is a ranking input. -->
+  <link rel="preload" href="assets/fonts/ShipporiAntiqueB1-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/ZenKakuGothicNew-Light.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Structured data. One @graph so the AboutPage, the app it describes and the
+       breadcrumb trail are explicitly linked rather than three loose islands. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://dlightning.org/games/bonsaibox/#website",
+        "url": "https://dlightning.org/games/bonsaibox/",
+        "name": "BonsaiBox",
+        "inLanguage": "en",
+        "publisher": { "@id": "https://dlightning.org/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://dlightning.org/#organization",
+        "name": "Dlightning",
+        "url": "https://dlightning.org/"
+      },
+      {
+        "@type": ["SoftwareApplication", "VideoGame"],
+        "@id": "https://dlightning.org/games/bonsaibox/#app",
+        "name": "BonsaiBox",
+        "alternateName": "BonsaiBox 型木",
+        "url": "https://dlightning.org/games/bonsaibox/",
+        "description": "A free 3D bonsai simulator that runs in the browser. Grow a procedurally generated bonsai tree, bend and wire its branches, prune it back, set it in a zen garden, and save or share it.",
+        "applicationCategory": "GameApplication",
+        "applicationSubCategory": "Simulation",
+        "genre": ["Simulation", "Casual", "Sandbox"],
+        "operatingSystem": "Any (web browser)",
+        "browserRequirements": "Requires WebGL",
+        "image": "https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png",
+        "screenshot": [
+          "https://dlightning.org/games/bonsaibox/assets/img/about/hero.webp",
+          "https://dlightning.org/games/bonsaibox/assets/img/about/garden-day.webp",
+          "https://dlightning.org/games/bonsaibox/assets/img/about/scene-koi-pond.webp"
+        ],
+        "inLanguage": "en",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "author": { "@id": "https://dlightning.org/#organization" },
+        "publisher": { "@id": "https://dlightning.org/#organization" },
+        "featureList": [
+          "Procedurally generated 3D bonsai trees",
+          "Branch shaping and bending",
+          "Interactive pruning",
+          "Raking the gravel and moving the rocks",
+          "Eleven tree types, each with its own branch habit",
+          "Seven leaf colours and six bark colours",
+          "Zen garden scenery, day/night cycle and weather",
+          "A gallery garden of five scenes that the saved trees grow in",
+          "Save trees on your device and share them by link",
+          "Works offline as an installable PWA"
+        ]
+      },
+      {
+        "@type": "AboutPage",
+        "@id": "https://dlightning.org/games/bonsaibox/about.html#webpage",
+        "url": "https://dlightning.org/games/bonsaibox/about.html",
+        "name": "About BonsaiBox — Free 3D Bonsai Tree Simulator in Your Browser",
+        "description": "What BonsaiBox is, its eleven tree types, how to grow, shape and prune a bonsai in it, the workbench and gallery gardens, and how it works under the hood.",
+        "dateModified": "2026-12-17",
+        "inLanguage": "en",
+        "isPartOf": { "@id": "https://dlightning.org/games/bonsaibox/#website" },
+        "about": { "@id": "https://dlightning.org/games/bonsaibox/#app" },
+        "primaryImageOfPage": "https://dlightning.org/games/bonsaibox/assets/img/bonsai-og.png",
+        "breadcrumb": { "@id": "https://dlightning.org/games/bonsaibox/about.html#breadcrumb" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://dlightning.org/games/bonsaibox/about.html#breadcrumb",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "BonsaiBox", "item": "https://dlightning.org/games/bonsaibox/" },
+          { "@type": "ListItem", "position": 2, "name": "About" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Standalone page: it deliberately does NOT load src/tree.css (that stylesheet
+       is app chrome — it pins the body to the viewport with overflow:hidden). The
+       fonts and palette below mirror it so the two pages still feel like one app. -->
+  <style>
+    @font-face {
+      font-family: 'Zen Kaku Gothic New';
+      font-style: normal; font-weight: 300; font-display: swap;
+      src: url('assets/fonts/ZenKakuGothicNew-Light.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Zen Kaku Gothic New';
+      font-style: normal; font-weight: 400; font-display: swap;
+      src: url('assets/fonts/ZenKakuGothicNew-Regular.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Zen Kaku Gothic New';
+      font-style: normal; font-weight: 500; font-display: swap;
+      src: url('assets/fonts/ZenKakuGothicNew-Medium.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Zen Kaku Gothic New';
+      font-style: normal; font-weight: 700; font-display: swap;
+      src: url('assets/fonts/ZenKakuGothicNew-Bold.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Shippori Antique B1';
+      font-style: normal; font-weight: 400; font-display: swap;
+      src: url('assets/fonts/ShipporiAntiqueB1-Regular.woff2') format('woff2');
+    }
+
+    :root {
+      --ink: #0d1b2a;
+      --ink-soft: #2c3e50;
+      --heading: #0a2039;
+      --band: rgba(191, 212, 235, 0.7);
+      --glass: rgba(255, 255, 255, 0.68);
+      --rule: rgba(44, 62, 80, 0.133);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 0 20px 80px;
+      font-family: 'Zen Kaku Gothic New', sans-serif;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 50% -10%, rgba(255, 255, 255, 0.55), transparent 70%),
+        linear-gradient(160deg, #b9d2e8 0%, #cbddd9 45%, #dfe6cb 100%);
+      background-attachment: fixed;
+      min-height: 100vh;
+    }
+
+    /* ---- Header ---------------------------------------------------------- */
+    header {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 0 28px;
+      text-align: center;
+    }
+
+    /* The opening picture runs the full width of the screen (the negative side
+       margins cancel the body padding), with the title and tagline in its lower
+       third. A white veil fades in toward the bottom so the dark text stays easy
+       to read while the top of the picture stays clear. */
+    header.hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      max-width: none;
+      min-height: clamp(440px, 74vh, 780px);
+      margin: 0 -20px 28px;
+      padding: 40px 24px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      box-shadow: 0 10px 36px rgba(0, 0, 0, 0.12);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 70%;
+      margin: 0;
+      filter: none;
+    }
+    header.hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(to bottom,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0) 38%,
+        rgba(255, 255, 255, 0.55) 66%,
+        rgba(255, 255, 255, 0.72) 100%);
+    }
+
+    header img {
+      width: 96px;
+      height: 96px;
+      display: block;
+      margin: 0 auto 14px;
+      filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.18));
+    }
+
+    /* The header sits over the lightest part of the backdrop (the white radial
+       glow), so it uses the dark ink rather than the app's white-on-3D-scene
+       treatment — white here fails contrast badly. The soft white shadow lifts it
+       off the gradient without lightening the glyphs. */
+    h1 {
+      margin: 0;
+      font-family: 'Shippori Antique B1', serif;
+      font-weight: 400;
+      font-size: clamp(30px, 6vw, 40px);
+      letter-spacing: 0.06em;
+      color: var(--heading);
+      text-shadow: 0 1px 12px rgba(255, 255, 255, 0.65);
+    }
+
+    .nowrap { white-space: nowrap; }
+
+    /* The logo sits in the top-left corner of the hero. Only the tree mark
+       shows: the crop hides the word under it, since the title says BonsaiBox. */
+    .hero-logo {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      width: 64px;
+      height: 53px;
+      margin: 0;
+      object-fit: cover;
+      object-position: 50% 0;
+      filter: none;
+    }
+
+    .tagline {
+      text-wrap: balance;
+      margin: 12px auto 0;
+      max-width: 30em;
+      font-size: 17px;
+      font-weight: 400;
+      color: var(--ink);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.7);
+    }
+
+    /* ---- Cards ----------------------------------------------------------- */
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    section {
+      padding: 22px 26px 24px;
+      background: var(--glass);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 16px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    h2 {
+      margin: 0 0 12px -2px;
+      padding: 3px 8px;
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--heading);
+      background-color: var(--band);
+      border-radius: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    p { margin: 0 0 12px; }
+    p:last-child, ul:last-child, dl:last-child { margin-bottom: 0; }
+
+    a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      transition: color 0.2s ease;
+    }
+    a:hover { color: #14496f; }
+
+    ul { margin: 0 0 12px; padding-left: 1.15em; }
+    li { margin-bottom: 6px; }
+    li:last-child { margin-bottom: 0; }
+
+    strong { font-weight: 500; }
+
+    /* Definition-style rows for the mode/glossary lists. */
+    dl { margin: 0; }
+    dt {
+      font-weight: 500;
+      color: var(--heading);
+      margin-top: 12px;
+    }
+    dt:first-child { margin-top: 0; }
+    dd {
+      margin: 2px 0 0;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--rule);
+    }
+    dd:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .jp {
+      font-family: 'Shippori Antique B1', serif;
+      opacity: 0.75;
+      font-size: 0.92em;
+      margin-left: 4px;
+    }
+
+    kbd {
+      display: inline-block;
+      min-width: 20px;
+      padding: 1px 6px;
+      font-family: inherit;
+      font-size: 12px;
+      text-align: center;
+      color: var(--heading);
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid rgba(44, 62, 80, 0.25);
+      border-bottom-width: 2px;
+      border-radius: 4px;
+    }
+
+    /* ---- Pictures --------------------------------------------------------- */
+    /* Screenshots of the game. Every <img> carries width/height so the page
+       doesn't jump as they load; all but the opening one are loading="lazy". */
+    figure { margin: 4px 0 16px; }
+    figure:last-child { margin-bottom: 0; }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      background: rgba(44, 62, 80, 0.08);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+    figcaption {
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    /* Pictures side by side (the tools, the workbench garden); one column on phones. */
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 4px 0 16px;
+    }
+    .pair figure { margin: 0; }
+
+    /* The tree types: small cards, as many to a row as fit. */
+    .tree-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 14px;
+      margin: 14px 0 0;
+    }
+    .tree-grid figure { margin: 0; }
+    .tree-grid figcaption { font-size: 13.5px; line-height: 1.45; }
+    .tree-grid figcaption strong { display: block; color: var(--heading); font-size: 15px; }
+
+    /* The gallery scenes: the first one wide, the rest two to a row. */
+    .scene-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin: 14px 0 0;
+    }
+    .scene-grid figure { margin: 0; }
+    .scene-grid figure:first-child { grid-column: 1 / -1; }
+    .scene-grid figcaption strong { color: var(--heading); }
+
+    /* The twelfth card: an empty pot that asks players which tree to add next.
+       It opens the small form in the dialog at the foot of the page. */
+    .ask-card {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .ask-card svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .ask-card:hover svg, .ask-card:focus-visible svg {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+    }
+    .ask-card:focus-visible { outline: 2px solid var(--ink-soft); outline-offset: 4px; border-radius: 10px; }
+    .ask-cap { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+    .ask-cap strong { display: block; color: var(--heading); font-size: 15px; }
+    .ask-card .ask-link { color: var(--ink-soft); text-decoration: underline; text-underline-offset: 2px; }
+
+    .tree-ask {
+      width: min(440px, calc(100vw - 28px));
+      max-height: calc(100vh - 40px);
+      padding: 22px 24px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--ink);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
+    }
+    .tree-ask::backdrop { background: rgba(13, 27, 42, 0.35); backdrop-filter: blur(3px); }
+    .tree-ask h3 {
+      margin: 0 0 4px;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--heading);
+    }
+    .tree-ask p { margin: 0 0 12px; font-size: 14.5px; color: var(--ink-soft); }
+    .tree-ask fieldset { margin: 0; padding: 0; border: 0; }
+    .tree-ask legend { padding: 0; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
+    .tree-choice {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      padding: 7px 10px;
+      margin: 0 0 6px;
+      border: 1px solid var(--rule);
+      border-radius: 10px;
+      font-size: 14px;
+      line-height: 1.4;
+      cursor: pointer;
+    }
+    .tree-choice:has(input:checked) { border-color: var(--ink-soft); background: rgba(191, 212, 235, 0.35); }
+    .tree-choice input { margin: 0; flex: none; transform: translateY(1px); }
+    .tree-choice strong { font-weight: 500; color: var(--heading); }
+    .tree-choice span { color: var(--ink-soft); }
+    .tree-other {
+      width: 100%;
+      margin-top: 6px;
+      padding: 7px 10px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--ink);
+      background: #fff;
+    }
+    .tree-ask-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 14px; }
+    .tree-ask-actions button {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .tree-ask-actions .ghost { border: 1px solid var(--rule); background: #fff; color: var(--ink-soft); }
+    .tree-ask-actions .send { border: 0; background: #4f5b34; color: #fff; }
+    .tree-ask-actions .send:disabled { opacity: 0.5; cursor: default; }
+    .tree-ask-error { color: #8a2c1d; font-size: 14px; margin: 10px 0 0; }
+
+    /* Vote totals, shown after a pick. */
+    .tree-results { list-style: none; margin: 4px 0 0; padding: 0; }
+    .tree-results li { margin: 0 0 9px; font-size: 14px; line-height: 1.35; }
+    .tree-results .row { display: flex; justify-content: space-between; gap: 10px; }
+    .tree-results .name { color: var(--heading); }
+    .tree-results .yours { margin-left: 6px; font-size: 12px; color: #4f5b34; font-weight: 500; }
+    .tree-results .count { color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .tree-results .bar { height: 8px; margin-top: 4px; border-radius: 999px; background: rgba(44, 62, 80, 0.08); overflow: hidden; }
+    .tree-results .bar span { display: block; height: 100%; border-radius: inherit; background: #9fb08a; transition: width 0.5s ease; }
+    .tree-results li.mine .bar span { background: #4f5b34; }
+    .tree-results-total { margin: 4px 0 0; font-size: 13px; color: var(--ink-soft); }
+
+    /* ---- Back-to-app button --------------------------------------------- */
+    .back-row {
+      max-width: 760px;
+      margin: 26px auto 0;
+      text-align: center;
+    }
+
+    .btn-back {
+      display: inline-block;
+      padding: 12px 26px;
+      font-family: inherit;
+      font-size: 16px;
+      color: var(--ink-soft);
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      border-radius: 12px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .btn-back:hover {
+      background: #ffffff;
+      transform: translateY(-1px);
+      color: var(--ink-soft);
+    }
+
+    /* Same problem at the foot of the page — the gradient ends pale green. */
+    footer {
+      max-width: 760px;
+      margin: 34px auto 0;
+      text-align: center;
+      font-size: 14px;
+      color: var(--ink-soft);
+      text-shadow: 0 1px 10px rgba(255, 255, 255, 0.6);
+    }
+    footer a { color: var(--ink-soft); }
+
+    @media (max-width: 560px) {
+      body { padding: 0 14px 60px; }
+      header { padding: 36px 0 22px; }
+      header.hero { margin: 0 -14px 20px; padding: 32px 18px 30px; min-height: clamp(440px, 80vh, 640px); }
+      .hero-logo { top: 14px; left: 14px; width: 46px; height: 38px; }
+      h1 { font-size: clamp(22px, 6vw, 30px); letter-spacing: 0.04em; }
+      section { padding: 18px 18px 20px; border-radius: 14px; }
+      .pair, .scene-grid { grid-template-columns: 1fr; }
+      .tree-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="hero-bg" src="assets/img/about/hero.webp" width="1600" height="900" fetchpriority="high" alt="A red maple bonsai at golden hour in the BonsaiBox zen garden, with bamboo, a stone lantern and mountains behind">
+    <img class="hero-logo" src="assets/img/bonsaibox-icon.svg" alt="BonsaiBox logo — a stylized bonsai tree in a pot" width="64" height="53">
+    <h1>About BonsaiBox <span class="nowrap">型木</span></h1>
+    <p class="tagline">A 3D bonsai simulator that runs in your browser. Grow a tree, bend it, cut it back, rake the sand around it, and keep the ones you&nbsp;like.</p>
+  </header>
+
+
+  <main>
+
+    <section>
+      <h2>🌱 What is BonsaiBox?</h2>
+      <p>BonsaiBox is a toy — a 3D bonsai you shape by hand, free, in the browser, with no account and nothing to download. Every tree is generated from scratch: the trunk's lean and taper, the noise in its bark, where each branch pushes out, how the leaves sit on it. No two are the same, and none of them are pre-made models.</p>
+      <p>It sits somewhere between a real tree and a dream of one. The trees follow real habits — pines lift their limbs, willows weep, junipers twist and carry bleached dead wood — but here a cut branch grows back in a second and a garden can have snow on one side of the path and fireflies on the other. The hope is that some of the real thing rubs off, and that you look at the next tree you pass a little longer.</p>
+      <p><a href="./">Open the bonsai creator</a> and it's yours from there. There's no score, no timer, and nothing to win. It's a thing to fiddle with.</p>
+    </section>
+
+    <section>
+      <h2>🍃 Eleven kinds of tree</h2>
+      <p>Pick the leaf type in the Foliage panel and the whole tree changes with it: not just the leaves, but how the branches grow. Leaves turn to face the light, as real ones do.</p>
+      <div class="tree-grid">
+        <figure>
+          <img src="assets/img/about/tree-black-pine.webp" width="600" height="750" loading="lazy" alt="A Black Pine bonsai with stiff needle tufts on lifted limbs">
+          <figcaption><strong>Black Pine</strong>Stiff needles in tufts at the branch ends, limbs that lift as they reach out.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-white-pine.webp" width="600" height="750" loading="lazy" alt="A White Pine bonsai with soft, thin needles">
+          <figcaption><strong>White Pine</strong>Thinner, softer needles in looser brushes.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-juniper.webp" width="600" height="750" loading="lazy" alt="A juniper bonsai with cloud pads of scale foliage and pale twisted dead wood">
+          <figcaption><strong>Juniper</strong>Scale foliage in cloud pads, with bleached, twisted dead wood.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-larch.webp" width="600" height="750" loading="lazy" alt="A larch bonsai with small rosettes of needles">
+          <figcaption><strong>Larch</strong>Little rosettes of soft needles along the twigs.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-evergreen.webp" width="600" height="750" loading="lazy" alt="An evergreen bonsai with snow on its foliage">
+          <figcaption><strong>Evergreen / Winter</strong>Dark foliage with a coat of snow.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-oak.webp" width="600" height="750" loading="lazy" alt="An oak bonsai with lobed leaves on wide, level limbs">
+          <figcaption><strong>Oak</strong>Lobed leaves on limbs that rise, then level out and wander.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-aspen.webp" width="600" height="750" loading="lazy" alt="An aspen bonsai with small round leaves">
+          <figcaption><strong>Aspen</strong>Small round leaves with a silver underside.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-willow.webp" width="600" height="750" loading="lazy" alt="A weeping willow bonsai with long hanging strands of leaves">
+          <figcaption><strong>Willow</strong>Long strands that weep from thin twigs.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-cherry.webp" width="600" height="750" loading="lazy" alt="A cherry blossom bonsai covered in pink flowers">
+          <figcaption><strong>Cherry Blossom</strong>Five-petalled flowers in clusters.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-maple.webp" width="600" height="750" loading="lazy" alt="A Japanese maple bonsai with red seven-lobed leaves">
+          <figcaption><strong>Maple</strong>Seven-lobed Japanese maple leaves, in pairs.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-bare.webp" width="600" height="750" loading="lazy" alt="A bare winter bonsai, showing its branch structure under falling snow">
+          <figcaption><strong>Bare / Winter</strong>No leaves at all, so you see the bones of the tree. It snows.</figcaption>
+        </figure>
+        <figure>
+          <button type="button" class="ask-card" id="treeAskOpen" aria-haspopup="dialog">
+            <svg viewBox="0 0 600 750" role="img" aria-label="An empty bonsai pot waiting for a tree">
+              <defs>
+                <linearGradient id="askSky" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#cfe0ef"/>
+                  <stop offset="1" stop-color="#eef2f2"/>
+                </linearGradient>
+                <linearGradient id="askGround" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#e9e7e2"/>
+                  <stop offset="1" stop-color="#dcd9d2"/>
+                </linearGradient>
+              </defs>
+              <rect width="600" height="750" fill="url(#askSky)"/>
+              <rect y="430" width="600" height="320" fill="url(#askGround)"/>
+              <g fill="none" stroke="#2c3e50" stroke-opacity="0.32" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round">
+                <path d="M300 470 C 292 410, 318 360, 296 300 S 300 220, 310 190"/>
+                <path d="M298 330 C 250 318, 210 300, 180 290"/>
+                <path d="M304 270 C 350 258, 392 246, 420 236"/>
+                <ellipse cx="180" cy="270" rx="70" ry="34"/>
+                <ellipse cx="420" cy="216" rx="76" ry="36"/>
+                <ellipse cx="310" cy="160" rx="66" ry="34"/>
+              </g>
+              <text x="300" y="400" text-anchor="middle" font-family="'Zen Kaku Gothic New', sans-serif" font-size="96" font-weight="500" fill="#2c3e50" fill-opacity="0.45">?</text>
+              <path d="M170 600 L430 600 L404 690 L196 690 Z" fill="#5b5f62"/>
+              <path d="M150 470 L450 470 L432 560 L168 560 Z" fill="#7a3f22"/>
+              <rect x="140" y="458" width="320" height="22" rx="6" fill="#8c4a28"/>
+              <rect x="162" y="462" width="276" height="12" rx="5" fill="#3a2a20"/>
+              <rect x="190" y="560" width="26" height="16" rx="3" fill="#4a2a18"/>
+              <rect x="384" y="560" width="26" height="16" rx="3" fill="#4a2a18"/>
+              <rect x="182" y="576" width="236" height="24" fill="#6c7073"/>
+            </svg>
+            <span class="ask-cap"><strong>What should we grow next?</strong><span class="ask-link">Pick the tree you'd like to see.</span></span>
+          </button>
+        </figure>
+      </div>
+      <p style="margin-top: 14px">Seven leaf colours run from spring green through burgundy to autumn, and six bark colours from brown to white.</p>
+    </section>
+
+    <section>
+      <h2>✂️ How to grow, shape and prune a bonsai</h2>
+      <p>Three round buttons sit beside the tree: <strong>Prune</strong>, <strong>Shape</strong> and a small <strong>Rake</strong>. Each one is a mode you switch on and off. A short hint along the bottom walks you through each mode the first time, and goes away once you've got the hang of it.</p>
+      <dl>
+        <dt>New Bonsai <kbd>N</kbd></dt>
+        <dd>Rolls a fresh tree. The Foliage and Trunk panels set what it grows into — leaf type and colour, density and size, then bark colour, height, thickness, roughness and curve. Trunk sliders reshape the tree you already have, live.</dd>
+
+        <dt>Grow Branches <kbd>B</kbd> &middot; Add Main Branches <kbd>M</kbd></dt>
+        <dd>Push out more growth. Small branches fill the canopy; main branches add new structural limbs off the trunk.</dd>
+
+        <dt>Prune <kbd>P</kbd></dt>
+        <dd>Hover to preview the cut, click to make it. Cutting a branch mid-length keeps the part nearer the trunk; cutting at the base takes the whole limb, and it falls. Restraint is the whole art.</dd>
+
+        <dt>Shape <kbd>S</kbd></dt>
+        <dd>Drag a branch to bend it. This is the wiring step of real bonsai, minus the wire — you're setting the line the tree reads along.</dd>
+
+        <dt>Rake <kbd>R</kbd> &middot; Level <kbd>L</kbd></dt>
+        <dd>Draw lines in the gravel with the rake, or smooth a patch flat with the level. You can also pick up the rocks and set them somewhere else. Smooth all and Restore ripples start the bed over.</dd>
+
+        <dt>Save &middot; Share &middot; Gallery <kbd>G</kbd></dt>
+        <dd>Name a tree and save it, and it takes a seat in your gallery garden (more on that below). Share copies a link that carries the entire tree inside the URL — nothing is uploaded, the recipient's browser just rebuilds it.</dd>
+
+        <dt>Zen Mode <kbd>Z</kbd></dt>
+        <dd>Hides every control and leaves you with the garden. Raking keeps working in zen, so you can rake with nothing else on screen. There's also a 10-second video capture in Settings if you want to take the scene with you.</dd>
+      </dl>
+      <p>Lost the hints? <strong>Settings ▸ Tips ▸ Show tips again</strong> brings them back. Press <kbd>?</kbd> any time for every shortcut.</p>
+    </section>
+
+    <section>
+      <h2>🏔️ The workbench garden</h2>
+      <p>Open Settings (the gear, or <kbd>,</kbd>) to dress the scene: mountains, Mt. Fuji, a distant forest, a pagoda, a courtyard, a house, stone lanterns, a torii gate, bamboo, a watering can, a stool, a tea set. Sky runs from dawn through golden hour to night, or on a full day/night cycle with drifting cloud. <kbd>T</kbd> steps through them.</p>
+      <div class="pair">
+        <figure>
+          <img src="assets/img/about/garden-day.webp" width="800" height="600" loading="lazy" alt="The workbench garden by day: a cherry bonsai on raked gravel, with a tea set, bamboo, a stone lantern and Mt. Fuji behind">
+          <figcaption>Dressed for the day.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/garden-night.webp" width="800" height="600" loading="lazy" alt="The same garden at night, under stars, with a lit lantern and fireflies">
+          <figcaption>The same garden at night.</figcaption>
+        </figure>
+      </div>
+      <p>Some of it moves on its own. Put up a forest or the mountains and deer appear in the meadow beyond the garden. Put up the house and a shiba pup comes out to sit on the deck, roam the yard, and — given the chance — bolt off to scatter the deer before trotting home. Night in the green seasons brings fireflies; winter nights bring the aurora; clear summer days bring butterflies. Go bare-branched and it starts to snow.</p>
+    </section>
+
+    <section>
+      <h2>⛩️ The gallery garden</h2>
+      <p>The Gallery (<kbd>G</kbd>) isn't a list of thumbnails. It's a walk through a string of small gardens, and every tree you save takes one of five seats in a scene — in its pot on a low stand, growing out of a rock with its roots over the stone, or planted in the ground. Fill a scene and the next one opens. Snowy trees get a garden of their own.</p>
+      <p>Step from tree to tree with the arrow keys, pull back for the whole scene, load any tree back onto the workbench, and rake the paths while you're there.</p>
+      <div class="scene-grid">
+        <figure>
+          <img src="assets/img/about/scene-koi-pond.webp" width="1600" height="900" loading="lazy" alt="The Koi Pond gallery scene: bonsai on stands around a pond with a covered red bridge, and the house behind">
+          <figcaption><strong>Koi Pond.</strong> A covered bridge over the koi, and a path up to the house.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/scene-pagoda-court.webp" width="800" height="450" loading="lazy" alt="The Pagoda Court gallery scene at golden hour: a raked court before a tall pagoda">
+          <figcaption><strong>Pagoda Court.</strong> A raked court in front of the pagoda, here at golden hour.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/scene-moon-gate.webp" width="800" height="450" loading="lazy" alt="The Moon Gate gallery scene: a round gateway in a stone wall, with bonsai on the lawns either side">
+          <figcaption><strong>Moon Gate.</strong> A round gateway between walled lawns, under red maples.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/scene-mossy-woods.webp" width="800" height="450" loading="lazy" alt="The Mossy Woods gallery scene: bonsai on mossy ground among yellow birch and pines">
+          <figcaption><strong>Mossy Woods.</strong> Yellow birch, pines and moss. Keep an eye out for the fox.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/scene-snow-garden.webp" width="800" height="450" loading="lazy" alt="The Snow Garden gallery scene: bare and snowy bonsai on stone terraces under a gray mountain, with snowy pines around">
+          <figcaption><strong>Snow Garden.</strong> Where the winter trees go, on terraces under a gray mountain.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>🌳 A little bonsai vocabulary</h2>
+      <p>Bonsai <span class="jp">盆栽</span> means, plainly, "planted in a tray." The craft is about suggesting an old, weathered, full-sized tree in something you can carry. A few terms that map onto what the game does:</p>
+      <ul>
+        <li><strong>Nebari</strong> <span class="jp">根張り</span> — the surface roots flaring at the base. They're what make a small trunk read as ancient, and BonsaiBox grows them for you at the foot of every tree.</li>
+        <li><strong>Tachiagari</strong> <span class="jp">立ち上がり</span> — the rise of the trunk, its taper and movement. That's the Height, Thickness and Curve sliders.</li>
+        <li><strong>Moyogi</strong> <span class="jp">模様木</span> — informal upright, the most common style: a trunk that curves but ends over its own base. Crank Curve up and you're heading toward it.</li>
+        <li><strong>Jin</strong> <span class="jp">神</span> &amp; <strong>shari</strong> <span class="jp">舎利</span> — dead wood kept on purpose, stripped and bleached: a jin is a dead branch tip, a shari a bare strip up the trunk. Grow a Juniper and you'll see both.</li>
+        <li><strong>Ma</strong> <span class="jp">間</span> — the negative space. What you remove matters as much as what you keep, which is why pruning is the mode you start in.</li>
+      </ul>
+      <p>Want to cut like a real grower? <strong>Settings ▸ Tips ▸ Pruning guide</strong> covers what to take off and why — crossing branches, a crowded middle, shoots that go straight up — and the one thing the game can't teach: a real branch can take years to grow back.</p>
+    </section>
+
+    <section>
+      <h2>⚙️ How BonsaiBox works</h2>
+      <ul>
+        <li>Built with <a href="https://threejs.org/" target="_blank" rel="noopener">Three.js</a> and WebGL, running entirely in your browser. Trunk, branches, bark, roots, leaves, gravel, stones and the sky dome are all generated in code; the GLB models are set dressing (credited in Settings).</li>
+        <li><strong>Nothing is sent to a server.</strong> Saved trees live in your browser's local storage on your own device. Share links encode the whole tree into the address itself, so a shared tree travels with the link and never touches storage we control.</li>
+        <li>Every tree is <strong>reproducible</strong>. It's stored as a seed plus the list of edits you made — grow, cut, bend — so loading a save replays it into exactly the tree you saved, rather than hoarding thousands of vertices.</li>
+        <li>It's <strong>installable and works offline</strong>. Add it to your home screen or desktop and it'll open without a connection after the first visit.</li>
+        <li>Clearing your browser data clears your gallery, so share-link anything you'd hate to lose.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>🙏 Credits &amp; contact</h2>
+      <p>The 3D models, sound effects, music and ambience are all borrowed from generous creators — the full credit list lives in <strong>Settings ▸ Credits</strong> inside the app, with a link to each artist.</p>
+      <p>BonsaiBox is made by <a href="https://dlightning.org/" target="_blank" rel="noopener">Dlightning ⚡️</a>. If you like this one, our feature game is <a href="https://oasea.earth/" target="_blank" rel="noopener">Oasea 🏝️</a>.</p>
+    </section>
+
+  </main>
+
+  <div class="back-row">
+    <a class="btn-back" href="./">🪴 Grow your own bonsai</a>
+  </div>
+
+  <footer>
+    <p>Made with patience, like the real thing.</p>
+  </footer>
+
+  <!-- The poll behind the "What should we grow next?" card. Votes go to the
+       Cloudflare Worker in workers/tree-votes (see its README). Until that
+       Worker is live, picks aren't counted and no totals are shown. -->
+  <dialog class="tree-ask" id="treeAsk" aria-labelledby="treeAskTitle">
+    <form id="treeAskForm" method="dialog">
+      <h3 id="treeAskTitle">What should we grow next?</h3>
+      <p>Pick the tree you'd most like to shape in BonsaiBox.</p>
+      <fieldset>
+        <legend>Your pick</legend>
+        <label class="tree-choice"><input type="radio" name="tree" value="Japanese larch" required> <span><strong>Japanese larch</strong> · softer needles, orange in fall</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Ginkgo"> <span><strong>Ginkgo</strong> · fan leaves that turn bright yellow</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Chinese elm"> <span><strong>Chinese elm</strong> · tiny leaves, a classic first bonsai</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Ficus"> <span><strong>Ficus</strong> · thick roots and glossy leaves</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Azalea or wisteria"> <span><strong>Azalea or wisteria</strong> · a flowering tree</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Olive"> <span><strong>Olive</strong> · silvery leaves, gnarled trunk</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Bald cypress"> <span><strong>Bald cypress</strong> · flat top, feathery needles</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="Beech or hornbeam"> <span><strong>Beech or hornbeam</strong> · leaves that hang on through winter</span></label>
+        <label class="tree-choice"><input type="radio" name="tree" value="other"> <span><strong>Something else</strong></span></label>
+        <input class="tree-other" type="text" name="other" id="treeOther" maxlength="80" placeholder="Which tree?" aria-label="Which other tree?" hidden>
+      </fieldset>
+      <p class="tree-ask-error" id="treeAskError" hidden>That didn't send. Please try again in a moment.</p>
+      <div class="tree-ask-actions">
+        <button type="button" class="ghost" id="treeAskCancel">Cancel</button>
+        <button type="submit" class="send" id="treeAskSend">Send</button>
+      </div>
+    </form>
+    <div id="treeAskThanks" hidden>
+      <h3 id="treeAskThanksTitle">Thank you!</h3>
+      <p id="treeAskThanksText"></p>
+      <ol class="tree-results" id="treeResults" hidden></ol>
+      <p class="tree-results-total" id="treeResultsTotal" hidden></p>
+      <div class="tree-ask-actions">
+        <button type="button" class="send" id="treeAskClose">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    // The tree poll. Votes go to the Worker in workers/tree-votes on this same
+    // domain. GET returns { total, counts }; POST { tree, other } adds a vote
+    // and returns the new totals. If the Worker isn't live (local dev, or not
+    // deployed yet), the form still works but shows no totals.
+    const TREE_VOTES_ENDPOINT = '/api/tree-votes';
+    const TREE_VOTE_KEY = 'bonsai.treeVote.v1';   // one vote per browser
+
+    (() => {
+      const $ = id => document.getElementById(id);
+      const dialog = $('treeAsk');
+      const form = $('treeAskForm');
+      const other = $('treeOther');
+      const thanks = $('treeAskThanks');
+      const error = $('treeAskError');
+      const send = $('treeAskSend');
+      const results = $('treeResults');
+      const totalLine = $('treeResultsTotal');
+      if (!dialog || typeof dialog.showModal !== 'function') return;
+
+      const LABELS = { other: 'Something else' };
+      const label = t => LABELS[t] || t;
+
+      const myVote = () => {
+        try { return JSON.parse(localStorage.getItem(TREE_VOTE_KEY) || 'null'); } catch { return null; }
+      };
+      const saveVote = tree => {
+        try { localStorage.setItem(TREE_VOTE_KEY, JSON.stringify({ tree, at: new Date().toISOString() })); } catch {}
+      };
+      const markCard = () => {
+        const link = document.querySelector('#treeAskOpen .ask-link');
+        if (link && myVote()) link.textContent = 'See how the votes stand.';
+      };
+
+      // Totals from the Worker, or null when it isn't reachable.
+      const isTotals = d => d && typeof d.total === 'number' && d.counts && typeof d.counts === 'object';
+      const getTotals = async () => {
+        try {
+          const res = await fetch(TREE_VOTES_ENDPOINT, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+          if (!res.ok) return null;
+          const data = await res.json();
+          return isTotals(data) ? data : null;
+        } catch { return null; }
+      };
+
+      const showResults = (data, mine) => {
+        results.replaceChildren();
+        if (!isTotals(data)) { results.hidden = true; totalLine.hidden = true; return; }
+        const rows = Object.entries(data.counts)
+          .map(([tree, n]) => [tree, Math.max(0, Number(n) || 0)])
+          .sort((a, b) => b[1] - a[1] || (a[0] === 'other') - (b[0] === 'other'));
+        const top = Math.max(1, ...rows.map(r => r[1]));
+        const total = Math.max(0, Number(data.total) || 0);
+        for (const [tree, n] of rows) {
+          const li = document.createElement('li');
+          if (tree === mine) li.className = 'mine';
+          const row = document.createElement('div'); row.className = 'row';
+          const name = document.createElement('span'); name.className = 'name'; name.textContent = label(tree);
+          if (tree === mine) {
+            const tag = document.createElement('span'); tag.className = 'yours'; tag.textContent = 'your pick';
+            name.append(tag);
+          }
+          const count = document.createElement('span'); count.className = 'count';
+          count.textContent = total ? `${n} · ${Math.round((n / total) * 100)}%` : '0';
+          row.append(name, count);
+          const bar = document.createElement('div'); bar.className = 'bar';
+          const fill = document.createElement('span'); fill.style.width = '0%';
+          bar.append(fill);
+          li.append(row, bar);
+          results.append(li);
+          requestAnimationFrame(() => requestAnimationFrame(() => { fill.style.width = `${(n / top) * 100}%`; }));
+        }
+        totalLine.textContent = total === 1 ? '1 vote so far.' : `${total} votes so far.`;
+        results.hidden = false; totalLine.hidden = false;
+      };
+
+      const showThanks = (title, text, data, mine) => {
+        form.hidden = true; thanks.hidden = false;
+        $('treeAskThanksTitle').textContent = title;
+        $('treeAskThanksText').textContent = text;
+        showResults(data, mine);
+        $('treeAskClose').focus();
+      };
+
+      let totalsOnOpen = Promise.resolve(null);
+      const reset = () => {
+        form.reset(); form.hidden = false; thanks.hidden = true;
+        other.hidden = true; other.required = false; error.hidden = true; send.disabled = false;
+      };
+
+      $('treeAskOpen').addEventListener('click', async () => {
+        reset();
+        totalsOnOpen = getTotals();
+        const mine = myVote();
+        if (mine && mine.tree) {
+          // Already voted in this browser: show where things stand.
+          showThanks('Votes so far', `You picked ${mine.tree === 'other' ? 'something else' : mine.tree}.`, null, mine.tree);
+          dialog.showModal();
+          const data = await totalsOnOpen;
+          if (data) showResults(data, mine.tree);
+          else $('treeAskThanksText').textContent += ' Vote totals will show here once voting opens.';
+          return;
+        }
+        dialog.showModal();
+      });
+      $('treeAskCancel').addEventListener('click', () => dialog.close());
+      $('treeAskClose').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
+
+      form.addEventListener('change', e => {
+        if (e.target.name !== 'tree') return;
+        const isOther = e.target.value === 'other';
+        other.hidden = !isOther; other.required = isOther;
+        if (isOther) other.focus();
+      });
+
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        const data = new FormData(form);
+        const tree = data.get('tree');
+        if (!tree) return;
+        const payload = {
+          tree,
+          other: tree === 'other' ? String(data.get('other') || '').trim().slice(0, 80) : '',
+        };
+        send.disabled = true; error.hidden = true;
+
+        // Not live yet: nothing to send to, so just say thanks.
+        const live = await totalsOnOpen;
+        if (!live) {
+          showThanks('Thank you!', 'Thanks for picking. Vote totals will show here once voting opens.', null, tree);
+          return;
+        }
+
+        try {
+          const res = await fetch(TREE_VOTES_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const body = await res.json().catch(() => null);
+          if (res.ok || res.status === 429) {
+            if (res.ok) { saveVote(tree); markCard(); }
+            const text = res.ok
+              ? "Your pick is in. Here's how the votes stand:"
+              : "This network has sent a lot of votes today, so this one wasn't added. Here's how they stand:";
+            showThanks('Thank you!', text, isTotals(body) ? body : await getTotals(), res.ok ? tree : null);
+            return;
+          }
+          throw new Error('HTTP ' + res.status);
+        } catch (err) {
+          send.disabled = false; error.hidden = false;
+        }
+      });
+
+      markCard();
+    })();
+  </script>
+
+</body>
+</html>

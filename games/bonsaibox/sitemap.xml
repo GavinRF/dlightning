@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- BonsaiBox sitemap. URLs must be absolute and must match the canonical tags in
+     index.html / about.html exactly, or the sitemap argues with the page. Submit it
+     in Search Console as https://dlightning.org/games/bonsaibox/sitemap.xml (a
+     sitemap at a sub-path may only list URLs under that sub-path), and/or add a
+     `Sitemap:` line to the robots.txt at the DOMAIN ROOT — robots.txt is only ever
+     read from the root, so one inside this folder would be ignored. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://dlightning.org/games/bonsaibox/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://dlightning.org/games/bonsaibox/about.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.8</priority>
+  </url>
+</urlset>
