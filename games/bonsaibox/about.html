@@ -248,12 +248,22 @@
 
     .nowrap { white-space: nowrap; }
 
-    /* The logo sits in the top-left corner of the hero. Only the tree mark
-       shows: the crop hides the word under it, since the title says BonsaiBox. */
-    .hero-logo {
+    /* The logo sits in the top-left corner of the hero and opens the game.
+       Only the tree mark shows: the crop hides the word under it, since the
+       title says BonsaiBox. */
+    .hero-logo-link {
       position: absolute;
       top: 20px;
       left: 24px;
+      z-index: 1;
+      display: block;
+      border-radius: 8px;
+      transition: transform 0.15s ease;
+    }
+    .hero-logo-link:hover { transform: translateY(-1px) scale(1.04); }
+    .hero-logo-link:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+    .hero-logo {
+      display: block;
       width: 64px;
       height: 53px;
       margin: 0;
@@ -536,6 +546,39 @@
       color: var(--ink-soft);
     }
 
+    /* A small copy of the button that floats in the bottom-right corner once
+       the hero has scrolled away, and steps aside when the real one shows. */
+    .btn-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 20;
+      padding: 11px 20px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #fff;
+      text-decoration: none;
+      background: #4f5b34;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+    .btn-float.show {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .btn-float:hover { background: #5d6b3e; color: #fff; }
+    .btn-float:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .btn-float .short { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .btn-float, .btn-float.show { transform: none; transition: none; }
+    }
+
     /* Same problem at the foot of the page — the gradient ends pale green. */
     footer {
       max-width: 760px;
@@ -551,7 +594,11 @@
       body { padding: 0 14px 60px; }
       header { padding: 36px 0 22px; }
       header.hero { margin: 0 -14px 20px; padding: 32px 18px 30px; min-height: clamp(440px, 80vh, 640px); }
-      .hero-logo { top: 14px; left: 14px; width: 46px; height: 38px; }
+      .hero-logo-link { top: 14px; left: 14px; }
+      .hero-logo { width: 46px; height: 38px; }
+      .btn-float { right: 12px; bottom: 12px; padding: 10px 16px; font-size: 14px; }
+      .btn-float .long { display: none; }
+      .btn-float .short { display: inline; }
       h1 { font-size: clamp(22px, 6vw, 30px); letter-spacing: 0.04em; }
       section { padding: 18px 18px 20px; border-radius: 14px; }
       .pair, .scene-grid { grid-template-columns: 1fr; }
@@ -562,12 +609,14 @@
       * { transition: none !important; }
     }
   </style>
+  <!-- Umami analytics -->
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="3baef3e3-d285-4e5f-9bf7-42bf5c5ea716" data-domains="dlightning.org,www.dlightning.org"></script>
 </head>
 <body>
 
   <header class="hero">
     <img class="hero-bg" src="assets/img/about/hero.webp" width="1600" height="900" fetchpriority="high" alt="A red maple bonsai at golden hour in the BonsaiBox zen garden, with bamboo, a stone lantern and mountains behind">
-    <img class="hero-logo" src="assets/img/bonsaibox-icon.svg" alt="BonsaiBox logo — a stylized bonsai tree in a pot" width="64" height="53">
+    <a class="hero-logo-link" href="./" title="Play BonsaiBox"><img class="hero-logo" src="assets/img/bonsaibox-icon.svg" alt="Play BonsaiBox" width="64" height="53"></a>
     <h1>About BonsaiBox <span class="nowrap">型木</span></h1>
     <p class="tagline">A 3D bonsai simulator that runs in your browser. Grow a tree, bend it, cut it back, rake the sand around it, and keep the ones you&nbsp;like.</p>
   </header>
@@ -773,9 +822,11 @@
 
   </main>
 
-  <div class="back-row">
+  <div class="back-row" id="backRow">
     <a class="btn-back" href="./">🪴 Grow your own bonsai</a>
   </div>
+
+  <a class="btn-float" id="playFloat" href="./"><span aria-hidden="true">🪴 </span><span class="long">Grow your own bonsai</span><span class="short">Grow a bonsai</span></a>
 
   <footer>
     <p>Made with patience, like the real thing.</p>
@@ -817,6 +868,21 @@
       </div>
     </div>
   </dialog>
+
+  <script>
+    // Show the floating game button once the hero is off screen, and hide it
+    // again while the button at the foot of the page is in view.
+    (() => {
+      const btn = document.getElementById('playFloat');
+      const hero = document.querySelector('header.hero');
+      const backRow = document.getElementById('backRow');
+      if (!btn || !hero || !backRow || !('IntersectionObserver' in window)) return;
+      let heroVisible = true, footVisible = false;
+      const update = () => btn.classList.toggle('show', !heroVisible && !footVisible);
+      new IntersectionObserver(([e]) => { heroVisible = e.isIntersecting; update(); }).observe(hero);
+      new IntersectionObserver(([e]) => { footVisible = e.isIntersecting; update(); }).observe(backRow);
+    })();
+  </script>
 
   <script>
     // The tree poll. Votes go to the Worker in workers/tree-votes on this same
