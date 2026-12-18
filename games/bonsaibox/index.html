@@ -220,6 +220,7 @@
         <span>Surface Textures</span>
         <input type="checkbox" id="toggleBarkTexture">
       </label>
+      <button class="settings-zen-btn" onclick="restoreSandPattern()" title="Clear the raking and bring back the starting ripples">〰️ Restore ripples</button>
     </div>
     
     <div class="settings-section settings-clip">
@@ -420,28 +421,36 @@
   <div class="action-button-col main-btn-group">
       <button class="btn btn-secondary grow-more-btn" onclick="growMoreBranches()"><span>🌿</span> <span class="btn-text btn-text-full">Grow <span class="hotkey">B</span>ranches</span><span class="btn-text btn-text-short">Grow</span></button>
       <button class="btn btn-secondary main-branches-btn" onclick="mainBranches()"><span>🪵</span> <span class="btn-text btn-text-full">Add <span class="hotkey">M</span>ain Branches</span><span class="btn-text btn-text-short">Add</span></button>
-      <!-- Shape / Prune / Rake: round toggles everywhere. On desktop this group is
-           an invisible box in the bottom-right corner holding them the way the phone
-           layout does; on phones it's display:contents and each button is placed on
-           its own (see tree.css). -->
-      <div class="mode-button-col">
-        <button id="shapeModeToggle" class="btn btn-shape" title="Shape branches (S)"><span>🪾</span> Shape</button>
-        <button id="pruneModeToggle" class="btn btn-accent active-prune-mode" title="Prune branches (P)"><span>✂️</span> Prune</button>
-        <button id="rakeModeToggle" class="btn btn-rake mode-inactive" aria-label="Rake sand" title="Rake sand and move rocks (R)" aria-pressed="false"><span>🪨</span> Rake<svg class="rake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
-      </div>
+  </div>
+
+  <!-- Shape / Prune / Rake: round toggles everywhere, kept out of the Grow/Add
+       panel above so that panel can fade on its own in rake mode. On desktop this
+       group is an invisible box beside the tree holding them the way the phone
+       layout does; on phones it's display:contents and each button is placed on
+       its own (see tree.css). -->
+  <div class="mode-button-col">
+    <button id="shapeModeToggle" class="btn btn-shape" title="Shape branches (S)"><span>🪾</span> Shape</button>
+    <button id="pruneModeToggle" class="btn btn-accent active-prune-mode" title="Prune branches (P)"><span>✂️</span> Prune</button>
+    <button id="rakeModeToggle" class="btn btn-rake mode-inactive" aria-label="Rake sand" title="Rake sand and move rocks (R)" aria-pressed="false"><span>🪨</span> Rake<svg class="rake-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
   </div>
 
 </div>
 
+  <!-- Phones: the round Stones button beside the rake toolbar in rake mode
+       (above the Rake button where both don't fit), which opens the Stones tray
+       as a row (stoneTray.js). Desktop shows the tray as a panel by itself and
+       hides this. -->
+  <button id="stoneButton" aria-expanded="false" aria-haspopup="dialog" aria-label="Add stones and statues" title="Add stones and statues to the garden"><svg class="stones-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19.5h18"></path><path d="M5 19.5c-.6-3.2 1.2-6.6 4.2-6.9 2.6-.3 4.6 2.3 4.4 6.9"></path><path d="M14.2 19.5c-.1-2.2 1.2-3.9 3-3.9 1.7 0 3 1.6 2.8 3.9"></path><path d="M18 4.5v5M15.5 7h5"></path></svg></button>
+
   <!-- Rake-mode toolbar: shown only while body.rake-mode is set (interaction.js).
        Handlers live on window (rake.js). -->
   <div id="rake-tools" aria-label="Sand tools">
-    <button class="rake-tool rake-tool-pick active" data-tool="rake" aria-pressed="true" onclick="setRakeTool('rake')" title="Rake grooves into the sand">Rake</button>
-    <button class="rake-tool rake-tool-pick" data-tool="level" aria-pressed="false" onclick="setRakeTool('level')" title="Leveling rake: smooth the sand where you drag (L)"><span class="hotkey">L</span>evel</button>
+    <button class="rake-tool rake-tool-pick active" data-tool="rake" aria-pressed="true" onclick="setRakeTool('rake')" title="Rake grooves into the sand. Hold for other rake heads.">Rake</button>
+    <button class="rake-tool rake-tool-pick" data-tool="level" aria-pressed="false" onclick="setRakeTool('level')" title="Leveling rake: smooth the sand where you drag (L). Hold for other board sizes."><span class="hotkey">L</span>evel</button>
+    <button class="rake-tool rake-tool-toggle" id="rakePerfect" aria-pressed="false" onclick="toggleRakePerfect()" title="Perfect shapes: when you lift, a circle, arc, straight line or wave you rake snaps true (new rings and lines line up with the ones beside them), and any other line is smoothed. Works for the leveling rake too. Hold still at the end before lifting to keep your own shape instead, just smoothed, with a loop's ends joined.">◯ Perfect</button>
     <span class="rake-tool-sep" aria-hidden="true"></span>
     <button class="rake-tool" onclick="smoothSand()" title="Flatten the whole garden for a fresh design">Smooth all</button>
-    <button class="rake-tool" onclick="restoreSandPattern()" title="Bring back the original ripples">Restore ripples</button>
-    <button class="rake-tool" id="rakeBack" onclick="rakeBack()" title="Bring back your raking from before Smooth all or Restore ripples (once)" hidden>↩︎ Back</button>
+    <button class="rake-tool" id="rakeBack" onclick="rakeBack()" aria-label="Back" title="Bring back your raking from before Smooth all or Restore ripples (once)" hidden>↩︎<span class="rake-tool-label"> Back</span></button>
   </div>
 
   <!-- The hint bar. Starts hidden: interaction.js fills in this device's hint and
@@ -467,6 +476,7 @@
         <div id="gardenEmpty" class="garden-empty" hidden>
           <div class="garden-empty-icon">🌳</div>
           <p>Your garden is waiting. Save a bonsai and it will be planted here.</p>
+          <button class="btn btn-primary garden-empty-btn" onclick="toggleGallery()">← My tree</button>
         </div>
         <div id="gardenCard" class="garden-card" hidden>
           <div id="gardenCardName" class="garden-card-name"></div>
@@ -482,11 +492,16 @@
           <button id="gardenOverviewBtn" class="garden-nav-btn garden-nav-wide" aria-pressed="false" title="See the whole scene (↑; hold to tour it)">Whole Scene</button>
           <button class="garden-nav-btn" onclick="gardenNext()" aria-label="Next tree" title="Next tree (→)">›</button>
         </div>
-        <!-- Rake the current scene's sand (galleryRake.js). Smooth / Lines
-             show only while Rake is on (body.garden-raking); the bar hides in a scene
+        <!-- Rake the current scene's sand (galleryRake.js). Level (beside Rake),
+             the rake head or board (rakePicker.js), Perfect, Smooth / Lines show only while Rake is on (body.garden-raking); the bar hides in a scene
              with no sand (body.garden-no-rake). -->
         <div class="garden-rake">
-          <button id="gardenRakeBtn" class="garden-rake-btn" onclick="toggleGardenRake()" aria-pressed="false" aria-label="Rake the sand" title="Rake the sand (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
+          <div class="garden-rake-main">
+          <button id="gardenLevelBtn" class="garden-rake-btn" onclick="toggleGardenLevel()" aria-pressed="false" aria-label="Leveling rake" title="Leveling rake: smooth the sand where you drag (L). Tap again, or tap Rake, for the rake."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><rect x="4" y="13" width="16" height="5" rx="1.2"></rect></svg></button>
+          <button id="gardenRakeBtn" class="garden-rake-btn" onclick="gardenRakeButton()" aria-pressed="false" aria-label="Rake the sand" title="Rake the sand (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
+          </div>
+          <button id="gardenRakeHead" class="garden-rake-btn garden-rake-tool garden-rake-head" type="button" title="Rake head">Classic</button>
+          <button id="gardenRakePerfect" class="garden-rake-btn garden-rake-tool garden-rake-toggle" aria-pressed="false" onclick="toggleRakePerfect()" title="Perfect shapes: when you lift, a circle, arc, straight line or wave you rake snaps true (new rings and lines line up with the ones beside them and ring the stones), and any other line is smoothed. Hold still at the end before lifting to keep your own shape instead, just smoothed, with a loop's ends joined.">◯ Perfect</button>
           <button class="garden-rake-btn garden-rake-tool" onclick="gardenSmoothBed()" title="Smooth this scene's sand">Smooth</button>
           <button class="garden-rake-btn garden-rake-tool" onclick="gardenLinesBed()" title="Rake straight lines down this scene's sand">Lines</button>
         </div>
