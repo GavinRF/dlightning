@@ -501,13 +501,16 @@
           <button id="gardenRakeBtn" class="garden-rake-btn" onclick="gardenRakeButton()" aria-pressed="false" aria-label="Rake the sand" title="Rake the sand (R)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5V13"></path><path d="M4.5 13H19.5"></path><path d="M5.5 13V18.5M9 13V18.5M12 13V18.5M15 13V18.5M18.5 13V18.5"></path></svg></button>
           </div>
           <button id="gardenRakeHead" class="garden-rake-btn garden-rake-tool garden-rake-head" type="button" title="Rake head">Classic</button>
+          <!-- Phones: this row sits across the bottom while raking, in place of
+               the tree buttons; elsewhere it's display:contents and stacks. -->
+          <div class="garden-rake-row">
           <button id="gardenRakePerfect" class="garden-rake-btn garden-rake-tool garden-rake-toggle" aria-pressed="false" onclick="toggleRakePerfect()" title="Perfect shapes: when you lift, a circle, arc, straight line or wave you rake snaps true (new rings and lines line up with the ones beside them and ring the stones), and any other line is smoothed. Hold still at the end before lifting to keep your own shape instead, just smoothed, with a loop's ends joined.">◯ Perfect</button>
           <button class="garden-rake-btn garden-rake-tool" onclick="gardenSmoothBed()" title="Smooth this scene's sand">Smooth</button>
           <button class="garden-rake-btn garden-rake-tool" onclick="gardenLinesBed()" title="Rake straight lines down this scene's sand">Lines</button>
+          </div>
         </div>
         <div class="garden-hint">
           <span class="garden-hint-look">Drag to look around · tap a tree to visit it</span>
-          <span class="garden-hint-rake">Drag on the sand to rake it · drag elsewhere to look around</span>
         </div>
       </div>
 
