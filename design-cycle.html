@@ -3,7 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Experience Design Cycle — a zoomable diagram</title>
+<title>Experience Design Cycle: Empathize, Define, Ideate, Prototype, Test | Dlightning</title>
+<meta name="description" content="The Experience Design Cycle: empathize, define, ideate, prototype and test, with the persona at the center. What each stage asks of a team and the hand-off that moves work to the next.">
+<link rel="canonical" href="https://dlightning.org/design-cycle.html">
+<meta name="author" content="Dlightning">
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Dlightning">
+<meta property="og:title" content="Experience Design Cycle">
+<meta property="og:description" content="Five stages around one person, each handing off to the next.">
+<meta property="og:url" content="https://dlightning.org/design-cycle.html">
+<meta property="og:image" content="https://dlightning.org/img/opengraph/design-cycle.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="The words Experience Design Cycle beside a ring of five stages, Empathize, Define, Ideate, Prototype and Test, around a Persona at the center.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Experience Design Cycle">
+<meta name="twitter:description" content="Five stages around one person, each handing off to the next.">
+<meta name="twitter:image" content="https://dlightning.org/img/opengraph/design-cycle.png">
+<meta name="twitter:image:alt" content="The words Experience Design Cycle beside a ring of five stages, Empathize, Define, Ideate, Prototype and Test, around a Persona at the center.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Experience Design Cycle",
+  "description": "The Experience Design Cycle: empathize, define, ideate, prototype and test, with the persona at the center. What each stage asks of a team and the hand-off that moves work to the next.",
+  "url": "https://dlightning.org/design-cycle.html",
+  "image": "https://dlightning.org/img/opengraph/design-cycle.png",
+  "author": {
+    "@type": "Organization",
+    "name": "Dlightning",
+    "url": "https://dlightning.org"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dlightning",
+    "url": "https://dlightning.org"
+  }
+}
+</script>
+
+<link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+<link rel="icon" type="image/x-icon" href="/img/favicon/favicon.ico">
+<link rel="manifest" href="/site.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<script src="https://code.jquery.com/jquery-3.5.1.min.js" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
+
 <style>
   :root{
     --paper:#f7f5f1;
@@ -524,11 +580,93 @@
       gap:8px;
     }
   }
+
+  /* ---------- site shell (header, intro, written guide, footer) ---------- */
+  :root{
+    --font:'Hanken Grotesk','Rubik',sans-serif;
+    --navy:#0a1430;
+    --header:64px;
+  }
+  html{background:var(--navy)}
+  body.dc{padding-top:var(--header);font-family:var(--font)}
+  .dc h1,.dc h2,.dc h3,.dc p,.dc li,.dc a,.dc button,.dc kbd{font-family:var(--font)}
+  header{z-index:999}
+  /* the shared header is transparent until it sticks, so the top of the page gets a dark band behind it */
+  .dc-bar{position:absolute;top:0;left:0;right:0;height:var(--header);background:var(--navy)}
+  .dc #footer > a{color:var(--paper)}
+  .dc p, .dc li, .dc h1, .dc h2, .dc h3{text-wrap:pretty}
+
+  /* the site's paragraph defaults stay out of the diagram */
+  .dc .note{margin:0;font-weight:400}
+  .dc .hint{font-weight:400;line-height:1.5}
+  .dc .stage__name, .dc .stage__desc{font-weight:inherit}
+  /* the zoomed stage covers the site header too */
+  .dc .viewer.is-focus{z-index:1100}
+  @media (min-width:801px){
+    .canvas{width:min(100%,1080px, calc((100vh - 172px - var(--header)) * 1.30263))}
+  }
+
+  .dc-intro{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 0}
+  .dc-eyebrow, .dc-part-eyebrow{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);line-height:1.4}
+  .dc-intro h1{margin:0 0 18px;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.03em;font-weight:900;color:var(--ink)}
+  .dc-intro p.dc-lede{max-width:720px;margin:0;font-size:clamp(18px,1.6vw,21px);line-height:1.5;font-weight:400;color:var(--ink-soft)}
+  .dc .page{padding-top:clamp(18px,3vw,36px)}
+
+  .dc-read{max-width:1180px;margin:0 auto;padding:clamp(40px,6vw,96px) clamp(16px,4vw,40px) clamp(56px,8vw,120px);border-top:1px solid rgba(13,15,69,.1)}
+  .dc-read-head{max-width:760px;margin:0 0 clamp(24px,4vw,48px)}
+  .dc-read-title{margin:0;font-size:clamp(26px,3vw,38px);line-height:1.15;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+  .dc-part{padding:clamp(40px,5vw,72px) 0 clamp(24px,3vw,40px);border-top:1px solid rgba(13,15,69,.1);scroll-margin-top:calc(var(--header) + 16px)}
+  .dc-part-eyebrow{color:var(--c)}
+  .dc-part h2{margin:0 0 14px;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.025em;font-weight:900;color:var(--ink)}
+  .dc-part-lede{max-width:760px;margin:0 0 28px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;font-weight:400;color:var(--ink-soft)}
+  .dc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
+  .dc-card{padding:22px 24px;border-radius:14px;background:#fff;border:1px solid rgba(13,15,69,.08);border-top:4px solid var(--c)}
+  .dc-card h3{margin:0 0 8px;font-size:19px;line-height:1.25 !important;font-weight:800;color:var(--ink)}
+  .dc-card p{margin:0;font-size:16.5px;line-height:1.55;font-weight:400;color:var(--ink-soft)}
+  .dc-card--handoff{background:transparent;border-style:dashed;border-top-style:solid}
+  .dc-qh{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+  .dc-q{margin:0 0 24px;padding-left:1.3em}
+  .dc-q li{margin:0 0 6px;font-size:17px;line-height:1.5;font-weight:400;color:var(--ink)}
+  .dc-see{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border:1px solid rgba(13,15,69,.2);border-radius:99px;background:#fff;color:var(--ink);font-size:14px;font-weight:600;cursor:pointer;transition:border-color .2s ease, box-shadow .2s ease}
+  .dc-see::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+  .dc-see:hover{border-color:rgba(13,15,69,.45);box-shadow:0 7px 18px -9px rgba(13,15,69,.45)}
+  .dc-see:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .dc-sum{padding:clamp(48px,6vw,88px) 0 0;border-top:1px solid rgba(13,15,69,.1)}
+  .dc-sum-row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:22px 0;border-top:1px solid rgba(13,15,69,.08)}
+  .dc-sum-label{margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);line-height:1.6}
+  .dc-sum-text{margin:0;max-width:760px;font-size:18px;line-height:1.55;font-weight:400;color:var(--ink-soft)}
+
+  .dc-cta{max-width:1180px;margin:0 auto;padding:clamp(56px,7vw,104px) clamp(16px,4vw,40px);background:var(--ink);color:var(--paper)}
+  .dc-cta-wrap{background:var(--ink)}
+  .dc-cta h2{margin:0 0 12px;font-size:clamp(30px,4vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:900;color:#fff}
+  .dc-cta p{max-width:640px;margin:0 0 26px;font-size:18px;line-height:1.55;font-weight:400;color:rgba(247,245,241,.78)}
+  .dc-cta p a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+  .dc-act{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+  .dc-btn{display:inline-flex;padding:13px 24px;border-radius:12px;background:#ffd23f;color:var(--ink) !important;font-weight:700;text-decoration:none}
+  .dc-btn:hover{text-decoration:none;filter:brightness(1.05)}
+  .dc-link{color:#fff !important;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+  @media (max-width:991px){ :root{--header:62px} }
+  @media (max-width:767px){
+    .dc-grid{grid-template-columns:1fr}
+    .dc-sum-row{grid-template-columns:1fr;gap:6px}
+  }
 </style>
     <!-- Umami analytics: cookie-free, no consent banner needed -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="3baef3e3-d285-4e5f-9bf7-42bf5c5ea716"></script>
 </head>
-<body>
+<body class="dc">
+<div class="dc-bar" aria-hidden="true"></div>
+<header id="header"></header>
+
+<main>
+  <section class="dc-intro" aria-labelledby="dc-title">
+    <p class="dc-eyebrow">A cycle that starts with people</p>
+    <h1 id="dc-title">Experience Design&nbsp;Cycle</h1>
+    <p class="dc-lede">Five stages around one person: empathize, define, ideate, prototype and test, with the persona at the center that every stage returns to. Zoom into any stage, follow the hand-offs around the ring, and read below what each stage asks of a&nbsp;team.</p>
+  </section>
+
 <div class="page">
 
   <header class="topbar">
@@ -536,9 +674,8 @@
     <span class="topbar__hint" id="zoomHint">Click a stage to zoom</span>
   </header>
 
-  <figure class="figure" style="margin:0">
+  <figure class="figure" style="margin:0" aria-label="Experience Design Cycle diagram">
 
-    <h2 class="figure-title">Experience Design Cycle</h2>
 
     <div class="canvas">
       <div class="viewer">
@@ -550,15 +687,15 @@
               <circle cx="695" cy="552" r="372" fill="none" stroke="#a3bcea" stroke-width="46" opacity=".34"/>
             </svg>
 
-            <h1 class="diagram-title">Experience<br>Design Cycle</h1>
+            <p class="diagram-title" aria-hidden="true">Experience<br>Design Cycle</p>
 
             <!-- the six annotations from the original diagram -->
-            <p class="note note--right" style="left:56.57%;top:1.9%;width:19.77%"><b>Discovery</b>conduct research to discover human needs</p>
-            <p class="note note--right" style="left:82.03%;top:27.82%;width:16.74%"><b>Insights</b>analyze research data to uncover key findings</p>
-            <p class="note note--right" style="left:76.77%;top:72.93%;width:21.07%"><b>Develop</b>brainstorm possible solutions to the problem</p>
-            <p class="note" style="left:3.82%;top:78.48%;width:21.93%"><b>Build</b>rapidly build functional variations of your product</p>
-            <p class="note" style="left:1.37%;top:47.18%;width:15.22%"><b>Confirm</b>validate or disprove assumptions</p>
-            <p class="note" style="left:3.82%;top:23.59%;width:17.1%"><b>Deploy</b>continuously release improved versions</p>
+            <p class="note note--right" style="left:56.57%;top:1.9%;width:19.77%"><b>Discovery</b>conduct research to discover human&nbsp;needs</p>
+            <p class="note note--right" style="left:82.03%;top:27.82%;width:16.74%"><b>Insights</b>analyze research data to uncover key&nbsp;findings</p>
+            <p class="note note--right" style="left:76.77%;top:72.93%;width:21.07%"><b>Develop</b>brainstorm possible solutions to the&nbsp;problem</p>
+            <p class="note" style="left:3.82%;top:78.48%;width:21.93%"><b>Build</b>rapidly build functional variations of your&nbsp;product</p>
+            <p class="note" style="left:1.37%;top:47.18%;width:15.22%"><b>Confirm</b>validate or disprove&nbsp;assumptions</p>
+            <p class="note" style="left:3.82%;top:23.59%;width:17.1%"><b>Deploy</b>continuously release improved&nbsp;versions</p>
 
             <!-- hand-offs sitting on the ring; each one zooms to the stage it leads into -->
             <button class="handoff" data-goto="empathize" style="left:34.6%;top:23.45%" aria-label="Hypothesize — zoom to Empathize">hypothesize</button>
@@ -572,7 +709,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.1S4.9 15.9 2.9 11.9C1.3 8.7 3.3 5.4 6.6 5.4c2 0 3.6 1.1 5.4 3.1 1.8-2 3.4-3.1 5.4-3.1 3.3 0 5.3 3.3 3.7 6.5-2 4-9.1 8.2-9.1 8.2z" fill="currentColor"/></svg>
                 <span class="stage__name">Empathize</span>
-                <span class="stage__desc">conduct research to discover human needs</span>
+                <span class="stage__desc">conduct research to discover human&nbsp;needs</span>
               </span>
             </button>
 
@@ -580,7 +717,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="8.2"/><circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r=".7" fill="currentColor" stroke="none"/></svg>
                 <span class="stage__name">Define</span>
-                <span class="stage__desc">analyze research data to uncover key findings</span>
+                <span class="stage__desc">analyze research data to uncover key&nbsp;findings</span>
               </span>
             </button>
 
@@ -588,7 +725,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.4 18h5.2"/><path d="M10.2 21h3.6"/><path d="M12 3.2a6 6 0 0 0-3.7 10.7c.6.5 1 1.2 1 2v.1h5.4v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3.2z"/></svg>
                 <span class="stage__name">Ideate</span>
-                <span class="stage__desc">brainstorm possible solutions to the problem</span>
+                <span class="stage__desc">brainstorm possible solutions to the&nbsp;problem</span>
               </span>
             </button>
 
@@ -596,7 +733,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.3 19.4 7.4v8.2L12 19.7 4.6 15.6V7.4L12 3.3z"/><path d="M4.8 7.5 12 11.6l7.2-4.1"/><path d="M12 11.6v8.1"/></svg>
                 <span class="stage__name">Prototype</span>
-                <span class="stage__desc">rapidly build functional variations of your product</span>
+                <span class="stage__desc">rapidly build functional variations of your&nbsp;product</span>
               </span>
             </button>
 
@@ -604,7 +741,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><path d="M8.2 12.3l2.7 2.6 4.9-5.2"/></svg>
                 <span class="stage__name">Test</span>
-                <span class="stage__desc">validate or disprove assumptions</span>
+                <span class="stage__desc">validate or disprove&nbsp;assumptions</span>
               </span>
             </button>
 
@@ -613,7 +750,7 @@
               <span class="stage__inner">
                 <svg class="stage__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.2"/><path d="M5.6 20c.7-3.6 3.2-5.6 6.4-5.6s5.7 2 6.4 5.6"/></svg>
                 <span class="stage__name">Persona</span>
-                <span class="stage__desc">the human every stage returns to</span>
+                <span class="stage__desc">the human every stage returns&nbsp;to</span>
               </span>
             </button>
 
@@ -639,7 +776,180 @@
 
 </div>
 
-<script src="js/jquery.min.js"></script>
+  <section class="dc-read" aria-labelledby="dc-read-title">
+    <div class="dc-read-head">
+      <p class="dc-eyebrow">The cycle, written out</p>
+      <p class="dc-read-title" id="dc-read-title">Five stages, the hand-offs between them, and the person at the&nbsp;center.</p>
+    </div>
+    <article class="dc-part" id="s-empathize" style="--c:var(--red)" aria-labelledby="s-empathize-title">
+      <p class="dc-part-eyebrow">Stage 1 · Discovery</p>
+      <h2 id="s-empathize-title">Empathize</h2>
+      <p class="dc-part-lede">Conduct research to discover human needs. Before anything gets designed, find out who the people are, what they are trying to do and where it goes wrong for&nbsp;them.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Talk to&nbsp;people</h3><p>Ask about what people did the last time, not what they would do someday. Past behavior is the most reliable thing a person can tell&nbsp;you.</p></div>
+        <div class="dc-card"><h3>Watch what they&nbsp;do</h3><p>Observation, session recordings and support logs show the workarounds people invent and never mention in an&nbsp;interview.</p></div>
+        <div class="dc-card"><h3>Start with what&nbsp;exists</h3><p>Analytics, reviews and earlier research cost nothing to read. Go through them first, so interviews can go after what the numbers can’t&nbsp;explain.</p></div>
+        <div class="dc-card dc-card--handoff"><h3>Hand-off:&nbsp;synthesize</h3><p>Raw notes don’t move forward on their own. Sort them into the needs that keep coming up, and that pattern is what Define works&nbsp;from.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>Who haven’t we talked to&nbsp;yet?</li>
+        <li>What do people do today instead of using our&nbsp;product?</li>
+        <li>Which of our beliefs about them have we actually&nbsp;seen?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="empathize">See Empathize on the&nbsp;diagram</button>
+    </article>
+    <article class="dc-part" id="s-define" style="--c:var(--orange)" aria-labelledby="s-define-title">
+      <p class="dc-part-eyebrow">Stage 2 · Insights</p>
+      <h2 id="s-define-title">Define</h2>
+      <p class="dc-part-lede">Analyze research data to uncover key findings. Narrow a pile of observations down to the few problems worth&nbsp;solving.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Find the&nbsp;patterns</h3><p>Group what you saw by need, not by person. A need that shows up across many people matters more than one vivid&nbsp;story.</p></div>
+        <div class="dc-card"><h3>Frame the&nbsp;problem</h3><p>Write each finding as a problem a specific person has at a specific moment, in their words, so nobody can quietly swap in a different problem&nbsp;later.</p></div>
+        <div class="dc-card"><h3>Decide what solved looks&nbsp;like</h3><p>Pick the signal that would show the problem is solved before anyone proposes a solution. Test will measure against&nbsp;it.</p></div>
+        <div class="dc-card dc-card--handoff"><h3>Hand-off:&nbsp;prioritize</h3><p>There are always more problems than time. Rank them by how much they hurt and how often they happen, then carry the top few into&nbsp;Ideate.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>Can we state the problem without naming a&nbsp;solution?</li>
+        <li>Which finding would change our plan if it turned out to be&nbsp;true?</li>
+        <li>How will we know it’s&nbsp;solved?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="define">See Define on the&nbsp;diagram</button>
+    </article>
+    <article class="dc-part" id="s-ideate" style="--c:var(--green)" aria-labelledby="s-ideate-title">
+      <p class="dc-part-eyebrow">Stage 3 · Develop</p>
+      <h2 id="s-ideate-title">Ideate</h2>
+      <p class="dc-part-lede">Brainstorm possible solutions to the problem. Go wide first and choose second, so the first idea isn’t the only&nbsp;one.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Quantity&nbsp;first</h3><p>Early ideas are cheap. Sketch many before judging any, because the strong ones often come after the obvious ones are out of the&nbsp;way.</p></div>
+        <div class="dc-card"><h3>Many&nbsp;voices</h3><p>Engineers, support staff and the people who will use the product each see different solutions. Bring them in while the ideas can still&nbsp;change.</p></div>
+        <div class="dc-card"><h3>Hold it to the&nbsp;problem</h3><p>Every idea should answer a problem from Define. One that doesn’t belongs to a different project, and it can&nbsp;wait.</p></div>
+        <div class="dc-card dc-card--handoff"><h3>Hand-off:&nbsp;plan</h3><p>Choose the idea or two worth building, decide what the prototype has to show and what it can fake, and set how long it&nbsp;gets.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>How many ideas did we have before we picked&nbsp;one?</li>
+        <li>Which idea are we avoiding because it feels&nbsp;unfamiliar?</li>
+        <li>What’s the smallest version that would teach us&nbsp;something?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="ideate">See Ideate on the&nbsp;diagram</button>
+    </article>
+    <article class="dc-part" id="s-prototype" style="--c:var(--cyan)" aria-labelledby="s-prototype-title">
+      <p class="dc-part-eyebrow">Stage 4 · Build</p>
+      <h2 id="s-prototype-title">Prototype</h2>
+      <p class="dc-part-lede">Rapidly build functional variations of your product. Make the idea real enough to react to, and no more real than&nbsp;that.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Match fidelity to the&nbsp;question</h3><p>Paper works for a flow, a clickable mockup for layout, and working code for timing and data. Build only what the test&nbsp;needs.</p></div>
+        <div class="dc-card"><h3>Make&nbsp;variations</h3><p>Two or three versions side by side show what people prefer and why. A single prototype only shows whether people can cope with&nbsp;it.</p></div>
+        <div class="dc-card"><h3>Speed over&nbsp;polish</h3><p>A prototype is a question you can hold. If it takes weeks, you have built the product before learning whether it’s&nbsp;right.</p></div>
+        <div class="dc-card dc-card--handoff"><h3>Hand-off:&nbsp;implement</h3><p>Put the prototype in a form real people can use, with the tasks and measures ready, so the test runs the same way for&nbsp;everyone.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>What question is this prototype&nbsp;answering?</li>
+        <li>What can we fake without changing the&nbsp;answer?</li>
+        <li>Could we test this a week&nbsp;sooner?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="prototype">See Prototype on the&nbsp;diagram</button>
+    </article>
+    <article class="dc-part" id="s-test" style="--c:var(--blue)" aria-labelledby="s-test-title">
+      <p class="dc-part-eyebrow">Stage 5 · Confirm</p>
+      <h2 id="s-test-title">Test</h2>
+      <p class="dc-part-lede">Validate or disprove assumptions. Put the work in front of real people and let what they do decide what happens&nbsp;next.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Real people, real&nbsp;tasks</h3><p>Ask people to do something they would actually do, then watch. What they do matters more than what they say they&nbsp;liked.</p></div>
+        <div class="dc-card"><h3>Look for&nbsp;disproof</h3><p>A test that can only pass tells you nothing. Decide in advance which result would mean the idea is&nbsp;wrong.</p></div>
+        <div class="dc-card"><h3>Measure against&nbsp;Define</h3><p>Check the result against the signal chosen in Define, so a good feeling in the room doesn’t stand in for&nbsp;evidence.</p></div>
+        <div class="dc-card dc-card--handoff"><h3>Hand-off:&nbsp;hypothesize</h3><p>What holds up gets released, and each release is improved again. What doesn’t becomes a new hypothesis, and the cycle starts over at&nbsp;Empathize.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>What result would tell us we were&nbsp;wrong?</li>
+        <li>Did we test with the people we designed&nbsp;for?</li>
+        <li>What will we change because of this&nbsp;test?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="test">See Test on the&nbsp;diagram</button>
+    </article>
+    <article class="dc-part" id="s-persona" style="--c:var(--ink)" aria-labelledby="s-persona-title">
+      <p class="dc-part-eyebrow">The center</p>
+      <h2 id="s-persona-title">Persona</h2>
+      <p class="dc-part-lede">The human every stage returns to. A persona is a portrait of the people you design for, drawn from research and kept current by&nbsp;it.</p>
+      <div class="dc-grid">
+        <div class="dc-card"><h3>Built from&nbsp;evidence</h3><p>Every detail in a persona should trace back to something seen in research. Invented details make it easy to design for someone who doesn’t&nbsp;exist.</p></div>
+        <div class="dc-card"><h3>Used at every&nbsp;stage</h3><p>Define states problems in the persona’s terms, Ideate judges ideas by them, and Test recruits people who fit&nbsp;them.</p></div>
+        <div class="dc-card"><h3>Updated by&nbsp;tests</h3><p>When a test surprises you, the persona changes with it. A persona that never changes has stopped&nbsp;listening.</p></div>
+        <div class="dc-card"><h3>Shared by the&nbsp;team</h3><p>One picture of the user that everyone works from keeps a team from designing for its own&nbsp;preferences.</p></div>
+      </div>
+      <h3 class="dc-qh">Questions to ask</h3>
+      <ol class="dc-q">
+        <li>Can we point to the research behind each&nbsp;detail?</li>
+        <li>When did this persona last&nbsp;change?</li>
+        <li>Would the people it describes recognize&nbsp;themselves?</li>
+      </ol>
+      <button type="button" class="dc-see" data-goto="persona">See Persona on the&nbsp;diagram</button>
+    </article>
+
+    <section class="dc-sum" id="altogether" aria-labelledby="dc-sum-title">
+      <div class="dc-read-head">
+        <p class="dc-eyebrow">Altogether</p>
+        <h2 class="dc-read-title" id="dc-sum-title">How the cycle fits&nbsp;together</h2>
+      </div>
+      <div class="dc-sum-row">
+        <p class="dc-sum-label">Five stages</p>
+        <p class="dc-sum-text">Empathize finds the needs, Define picks the problems worth solving, Ideate goes wide on solutions, Prototype makes the best of them real, and Test lets people decide what holds&nbsp;up.</p>
+      </div>
+      <div class="dc-sum-row">
+        <p class="dc-sum-label">Five hand-offs</p>
+        <p class="dc-sum-text">Synthesize, prioritize, plan, implement and hypothesize carry the work from one stage to the next. When work stalls, check the hand-offs as well as the&nbsp;stages.</p>
+      </div>
+      <div class="dc-sum-row">
+        <p class="dc-sum-label">Not a straight line</p>
+        <p class="dc-sum-text">A test can send you back to research, and one interview can reshape a solution. The cycle goes where the evidence points, and it keeps going after release, with each improved version starting the next&nbsp;loop.</p>
+      </div>
+      <div class="dc-sum-row">
+        <p class="dc-sum-label">The center</p>
+        <p class="dc-sum-text">The persona sits in the middle because every stage answers to the same people. Lose sight of them and the cycle is only&nbsp;process.</p>
+      </div>
+    </section>
+  </section>
+
+  <div class="dc-cta-wrap">
+    <section class="dc-cta" aria-labelledby="dc-cta-title">
+      <h2 id="dc-cta-title">Put it to&nbsp;work</h2>
+      <p>Bring us a product or an idea, and we will run it through the cycle with you. To pick a research method for a stage, try&nbsp;the <a href="/d-tools/ux-method-tree.html">UX Methods&nbsp;Tree</a>.</p>
+      <div class="dc-act">
+        <a class="dc-btn" href="/contact.html">Start a project</a>
+        <a class="dc-link" href="/design-guides.html">More design guides</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div class="footer" id="footer">
+  <!-- Replaced by footer.html on load. Static so every page in the nav is reachable without JavaScript. -->
+  <a href="/" class="home">Home</a>
+  <a href="/Process.html" class="process">Process</a>
+  <a href="/practice.html" class="practice">Practice</a>
+  <a href="/Pricing.html" class="pricing">Services</a>
+  <a href="/collective-info.html" class="collective">Collective</a>
+  <a href="/blog/" class="sparks">Sparks Blog</a>
+  <a href="/downloads.html" class="downloads">Offerings</a>
+  <a href="/experience-builder.html" class="expBuilder">Experience Builder</a>
+  <a href="/screen-builder/" class="screenBuilder">Screen Builder</a>
+  <a href="/d-tools/decision-tools.html" class="decision-tools">Decision Tools</a>
+  <a href="/privacy-policy.html" class="privacyPolicyPage">Privacy Policy</a>
+  <a href="/tos.html" class="tos">Terms of Service</a>
+  <a href="/contact.html" class="contact2">Contact Us</a>
+  <a href="/sitemap.html" class="sitemap">Sitemap</a>
+</div>
+
+<script>
+$(document).ready(function () {
+  $('#footer').load("footer.html");
+  $('#header').load("header.html");
+});
+</script>
 <script src="js/jquery.zoomooz.min.js"></script>
 <script>
   $.zoomooz.setup({
@@ -885,10 +1195,30 @@
       $cycle.trigger("click");
     });
 
+    // arrow keys drive the diagram only while it is zoomed or on screen
+    function diagramInView() {
+      if ($viewer.hasClass("is-focus")) return true;
+      var r = $viewer[0].getBoundingClientRect();
+      return r.bottom > window.innerHeight * 0.35 && r.top < window.innerHeight * 0.65;
+    }
     $(document).on("keydown", function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey || !diagramInView()) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
       if (e.key === "ArrowRight") { e.preventDefault(); $("#next").trigger("click"); }
       if (e.key === "ArrowLeft")  { e.preventDefault(); $("#prev").trigger("click"); }
       if (e.key === "Escape")     { $("#reset").trigger("click"); }
+    });
+  });
+</script>
+<script>
+  // "See it on the diagram": scroll up to the figure, then zoom into that stage
+  $(function () {
+    $(".dc-see").on("click", function () {
+      var id = $(this).data("goto");
+      var fig = document.querySelector(".canvas");
+      var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      fig.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+      setTimeout(function () { $("#" + id).trigger("click"); }, still ? 0 : 500);
     });
   });
 </script>
