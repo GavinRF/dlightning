@@ -574,22 +574,30 @@
   .dc .note{margin:0;font-weight:400}
   .dc .hint{font-weight:400;line-height:1.5}
   .dc .stage__name, .dc .stage__desc{font-weight:inherit}
-  /* the diagram fills the screen edge to edge, so a zoom never shows a border;
-     the drawing keeps its own proportions, centered inside */
+  /* the diagram runs edge to edge across the page */
   .dc .canvas{width:100vw;max-width:none;margin-left:calc(50% - 50vw)}
-  .dc .viewer{width:100%;height:100vh;height:100svh;aspect-ratio:auto;border-radius:0}
-  .dc .stagebox{
-    inset:0;
-    margin:auto;
-    width:min(100%, calc(100vh * 1.30263));
-    width:min(100%, calc(100svh * 1.30263));
-    height:min(100vh, calc(100vw / 1.30263));
-    height:min(100svh, calc(100vw / 1.30263));
-  }
-  /* on a tall phone screen the overview sits at the top of the screen-high
-     area instead of floating in the middle of it; zooms still fill the screen */
-  @media (orientation:portrait){
-    .dc .stagebox{margin:0 auto}
+  .dc .viewer{border-radius:0}
+
+  /* on desktop it is one screen tall, so a zoom never shows a border; the drawing
+     keeps its own proportions, centered, with a little room above and below it */
+  @media (min-width:801px){
+    .dc .viewer{
+      --pad:clamp(24px,5vh,56px);
+      width:100%;
+      height:100vh;
+      height:100svh;
+      aspect-ratio:auto;
+    }
+    .dc .stagebox{
+      inset:0;
+      margin:auto;
+      width:min(100%, calc((100vh - 2 * var(--pad)) * 1.30263));
+      width:min(100%, calc((100svh - 2 * var(--pad)) * 1.30263));
+      height:min(calc(100vh - 2 * var(--pad)), calc(100vw / 1.30263));
+      height:min(calc(100svh - 2 * var(--pad)), calc(100vw / 1.30263));
+    }
+    /* the controls bar rides up over the bottom edge of the diagram */
+    .dc .controls{margin-top:calc(-1 * clamp(56px,6vw,72px))}
   }
 
   .dc-intro{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 0}
@@ -1016,7 +1024,9 @@ $(document).ready(function () {
 
     // bring the full-screen diagram fully into view when a stop is opened
     function fillScreen() {
-      var top = $viewer[0].getBoundingClientRect().top;
+      var r = $viewer[0].getBoundingClientRect();
+      if (r.height < window.innerHeight * 0.9) return;   // phones keep the diagram's own height, so no scroll there
+      var top = r.top;
       if (Math.abs(top) < 4) return;
       window.scrollTo({ top: window.pageYOffset + top, behavior: dcReduce ? "auto" : "smooth" });
     }
