@@ -606,6 +606,20 @@
     .dc .controls{margin-top:calc(-1 * clamp(56px,6vw,72px))}
   }
 
+  /* on phones the drawing is scaled up so the ring spans the screen width;
+     the empty corners of the artwork run off the sides, and the frame is square */
+  @media (max-width:800px){
+    .dc .viewer{aspect-ratio:1 / 1}
+    .dc .stagebox{
+      inset:auto;
+      left:-17%;
+      top:-3%;
+      width:135%;
+      height:auto;
+      aspect-ratio:1386 / 1064;
+    }
+  }
+
   .dc-intro{max-width:1180px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(16px,4vw,40px) 0}
   .dc-eyebrow, .dc-part-eyebrow{margin:0 0 12px;font-size:12px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);line-height:1.4}
   .dc-intro h1{margin:0 0 18px;font-size:clamp(40px,7vw,84px);line-height:.98;letter-spacing:-.03em;font-weight:900;color:var(--ink)}
