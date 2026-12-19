@@ -422,12 +422,12 @@
   }
 
   /* ---------- controls ---------- */
+  /* the bar sits under the diagram, so it never covers a stage */
   .controls{
-    position:absolute;
-    left:50%;
-    bottom:clamp(3px,.4vw,5px);
+    position:relative;
     z-index:6;
-    transform:translateX(-50%);
+    width:fit-content;
+    margin:clamp(12px,1.4vw,18px) auto 0;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -540,10 +540,8 @@
     .handoff--ring.selectedZoomTarget{opacity:1;visibility:visible}
     .handoff__desc{font-size:.42em}
 
-    /* the overlay bar would crowd the small diagram: keep it under the figure */
+    /* on small screens the bar drops its pill background */
     .controls{
-      position:static;
-      transform:none;
       margin-top:14px;
       padding:0;
       border:0;
