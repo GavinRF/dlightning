@@ -534,11 +534,17 @@
       color:var(--ink);
     }
     .diagram-title,
-    .note,
-    /* too small to read here, so the hand-offs only show once you zoom into one */
-    .handoff--ring{opacity:0;visibility:hidden;font-size:1.02cqw;padding:0 .5em}
-    .handoff--ring.selectedZoomTarget{opacity:1;visibility:visible}
-    .handoff__desc{font-size:.42em}
+    .note{opacity:0;visibility:hidden}
+    /* the hand-offs grow a little so their names stay readable on a phone */
+    .handoff--ring{
+      width:12.5%;
+      margin-left:-6.25%;
+      margin-top:-6.25%;
+      padding:0 .2em;
+      font-size:clamp(6.5px,1.62cqw,11px);
+      letter-spacing:-.01em;
+    }
+    .handoff__desc{font-size:.42em;left:12%;right:12%}
 
     /* on small screens the bar drops its pill background */
     .controls{
