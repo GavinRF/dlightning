@@ -1023,7 +1023,7 @@ $(document).ready(function () {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(function () {
         if (active < 0 || !$.fn.zoomTo) return;
-        $targets.eq(active).zoomTo({ targetsize: 0.94, scalemode: "both", duration: 0, closeclick: false });
+        $targets.eq(active).zoomTo({ targetsize: 0.94, scalemode: "both", duration: 0, closeclick: false, root: $cycle });
         syncSide();
       }, 200);
     });
