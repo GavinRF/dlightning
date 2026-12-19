@@ -596,6 +596,8 @@
   .dc #footer > a{color:var(--paper)}
   .dc p, .dc li, .dc h1, .dc h2, .dc h3{text-wrap:pretty}
 
+  /* bootstrap makes .figure inline-block, which shrinks the diagram to its content */
+  .dc .figure{display:block}
   /* the site's paragraph defaults stay out of the diagram */
   .dc .note{margin:0;font-weight:400}
   .dc .hint{font-weight:400;line-height:1.5}
