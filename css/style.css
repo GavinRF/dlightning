@@ -1702,6 +1702,25 @@ h3 {
   transform: translateY(-50%);
 }
 
+/* Hub pages (Offerings, Games, Decision Tools, Design Guides): on phones the
+   body text is a size up and the lines sit a little closer together. */
+.hub-page .Process_area p,
+.hub-page .Process_area li {
+  text-wrap: pretty;
+}
+
+@media (max-width: 767px) {
+  .hub-page .Process_area .Process_info p,
+  .hub-page .Process_area .Process_info2 p {
+    font-size: 18px;
+    line-height: 27px;
+  }
+  .hub-page .Process_area .Process_info ul li {
+    font-size: 17px;
+    line-height: 24px;
+  }
+}
+
 .Process_area .Process_info .boxed-btn3 {
   padding: 13px 46px 14px 46px;
 }
