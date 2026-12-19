@@ -538,6 +538,7 @@
     /* too small to read here, so the hand-offs only show once you zoom into one */
     .handoff--ring{opacity:0;visibility:hidden;font-size:1.02cqw;padding:0 .5em}
     .handoff--ring.selectedZoomTarget{opacity:1;visibility:visible}
+    .handoff__desc{font-size:.42em}
 
     /* the overlay bar would crowd the small diagram: keep it under the figure */
     .controls{
@@ -1014,6 +1015,17 @@ $(document).ready(function () {
     $nextH.on("click", function (e) {
       e.stopPropagation();
       if (active >= 0 && active < RING.length) goTo(active === RING.length - 1 ? 0 : active + 1);
+    });
+
+    // after a resize or a turn of the phone, settle back onto the stop in view
+    var resizeTimer = null;
+    $(window).on("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(function () {
+        if (active < 0 || !$.fn.zoomTo) return;
+        $targets.eq(active).zoomTo({ targetsize: 0.94, scalemode: "both", duration: 0, closeclick: false });
+        syncSide();
+      }, 200);
     });
 
     // the controls float over the zoomable figure; keep their clicks from
