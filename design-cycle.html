@@ -137,69 +137,6 @@
     --edge:clamp(2px,.9vw,14px);
   }
 
-  /* while a stage is zoomed the figure takes over the whole screen */
-  html.focus-mode,
-  html.focus-mode body{overflow:hidden}
-
-  /* the page chrome is covered by the full-screen layer */
-  html.focus-mode .topbar,
-  html.focus-mode .figure-title,
-  html.focus-mode .controls,
-  html.focus-mode .hint{visibility:hidden}
-
-  .viewer.is-focus{
-    position:fixed;
-    inset:0;
-    z-index:60;
-    width:100vw;
-    height:100vh;
-    max-width:none;
-    margin:0;
-    aspect-ratio:auto;
-    border-radius:0;
-    background:var(--paper);
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    overflow:hidden;
-  }
-
-  .viewer.is-focus .zoomContainer{
-    width:100%;
-    height:100%;
-  }
-
-  /* the diagram keeps its own aspect ratio inside the full-screen layer */
-  .viewer.is-focus .stagebox{
-    inset:0;
-    margin:auto;
-    width:min(100vw, calc(100vh * 1.30263));
-    height:min(100vh, calc(100vw / 1.30263));
-    transition:width .3s ease, height .3s ease;
-  }
-
-  .focus-close{
-    position:absolute;
-    top:clamp(12px,2vw,24px);
-    right:clamp(12px,2vw,24px);
-    z-index:8;
-    display:none;
-    align-items:center;
-    padding:9px 16px;
-    border:1px solid rgba(13,15,69,.18);
-    border-radius:99px;
-    background:var(--paper);
-    color:var(--ink);
-    font:inherit;
-    font-size:12px;
-    font-weight:600;
-    letter-spacing:.04em;
-    cursor:pointer;
-  }
-  .viewer.is-focus .focus-close{display:inline-flex}
-  .focus-close:hover{background:#fff;border-color:rgba(13,15,69,.42)}
-  .focus-close:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-
   .zoomContainer{
     position:relative;
     width:100%;
@@ -226,7 +163,7 @@
   /* fade the overview furniture away while a stage is zoomed */
   .zoomContainer.is-zoomed .ring,
   .zoomContainer.is-zoomed .note,
-  .zoomContainer.is-zoomed .handoff,
+  .zoomContainer.is-zoomed .handoff:not(.selectedZoomTarget),
   .zoomContainer.is-zoomed .diagram-title,
   .zoomContainer.is-zoomed .stage:not(.selectedZoomTarget),
   .zoomContainer.is-zoomed .hub:not(.selectedZoomTarget){
@@ -350,6 +287,41 @@
     pointer-events:auto;
     transition-delay:0s;
   }
+
+
+  /* ---------- hand-offs as stops on the ring ---------- */
+  /* placed with margins rather than a transform, the way the stages are, so the zoom lands on them exactly */
+  .handoff--ring{
+    transform:none;
+    margin-left:-4.5%;
+    margin-top:-4.5%;
+    overflow:hidden;
+  }
+  .handoff__name{
+    display:block;
+    transition:transform .45s ease .12s;
+  }
+  .handoff__desc{
+    position:absolute;
+    left:16%;
+    right:16%;
+    top:56%;
+    font-size:.36em;
+    line-height:1.35;
+    font-weight:500;
+    color:var(--ink-soft);
+    opacity:0;
+    transform:translateY(.35em);
+    transition:opacity .45s ease .12s, transform .45s ease .12s;
+    pointer-events:none;
+  }
+  .handoff--ring.selectedZoomTarget{
+    border-color:rgba(13,15,69,.12);
+    box-shadow:none;
+    cursor:zoom-out;
+  }
+  .handoff--ring.selectedZoomTarget .handoff__name{transform:translateY(-.55em)}
+  .handoff--ring.selectedZoomTarget .handoff__desc{opacity:1;transform:none}
 
   /* ---------- stage cards ---------- */
   .stage,
@@ -546,7 +518,6 @@
   }
 
   @media (prefers-reduced-motion: reduce){
-    .viewer.is-focus .stagebox{transition:none}
     .handoff__arrow{transition:none}
   }
 
@@ -564,7 +535,9 @@
     }
     .diagram-title,
     .note,
-    .handoff[data-goto]{display:none}
+    /* too small to read here, so the hand-offs only show once you zoom into one */
+    .handoff--ring{opacity:0;visibility:hidden;font-size:1.02cqw;padding:0 .5em}
+    .handoff--ring.selectedZoomTarget{opacity:1;visibility:visible}
 
     /* the overlay bar would crowd the small diagram: keep it under the figure */
     .controls{
@@ -602,8 +575,6 @@
   .dc .note{margin:0;font-weight:400}
   .dc .hint{font-weight:400;line-height:1.5}
   .dc .stage__name, .dc .stage__desc{font-weight:inherit}
-  /* the zoomed stage covers the site header too */
-  .dc .viewer.is-focus{z-index:1100}
   @media (min-width:801px){
     .canvas{width:min(100%,1080px, calc((100vh - 172px - var(--header)) * 1.30263))}
   }
@@ -622,10 +593,12 @@
   .dc-part h2{margin:0 0 14px;font-size:clamp(34px,4.6vw,56px);line-height:1;letter-spacing:-.025em;font-weight:900;color:var(--ink)}
   .dc-part-lede{max-width:760px;margin:0 0 28px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;font-weight:400;color:var(--ink-soft)}
   .dc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:32px}
-  .dc-card{padding:22px 24px;border-radius:14px;background:#fff;border:1px solid rgba(13,15,69,.08);border-top:4px solid var(--c)}
-  .dc-card h3{margin:0 0 8px;font-size:19px;line-height:1.25 !important;font-weight:800;color:var(--ink)}
-  .dc-card p{margin:0;font-size:16.5px;line-height:1.55;font-weight:400;color:var(--ink-soft)}
-  .dc-card--handoff{background:transparent;border-style:dashed;border-top-style:solid}
+  .dc-card{border-radius:14px;background:#fff;border:1px solid rgba(13,15,69,.08);overflow:hidden}
+  .dc-card h3{margin:0;padding:14px 24px;background:var(--c);font-size:19px;line-height:1.25 !important;font-weight:800;color:var(--on,#fff)}
+  .dc-card p{margin:0;padding:16px 24px 22px;font-size:16.5px;line-height:1.55;font-weight:400;color:var(--ink-soft)}
+  /* hand-off cards keep the stage color as a lighter band, so they read as the step between stages */
+  .dc-card--handoff{background:transparent;border-style:dashed}
+  .dc-card--handoff h3{background:color-mix(in srgb, var(--c) 16%, #fff);color:var(--ink)}
   .dc-qh{margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
   .dc-q{margin:0 0 24px;padding-left:1.3em}
   .dc-q li{margin:0 0 6px;font-size:17px;line-height:1.5;font-weight:400;color:var(--ink)}
@@ -699,12 +672,12 @@
             <p class="note" style="left:1.37%;top:47.18%;width:15.22%"><b>Confirm</b>validate or disprove&nbsp;assumptions</p>
             <p class="note" style="left:3.82%;top:23.59%;width:17.1%"><b>Deploy</b>continuously release improved&nbsp;versions</p>
 
-            <!-- hand-offs sitting on the ring; each one zooms to the stage it leads into -->
-            <button class="handoff" data-goto="empathize" style="left:34.6%;top:23.45%" aria-label="Hypothesize — zoom to Empathize">hypothesize</button>
-            <button class="handoff" data-goto="define" style="left:66.56%;top:24.44%" aria-label="Synthesize — zoom to Define">synthesize</button>
-            <button class="handoff" data-goto="ideate" style="left:76.05%;top:64.14%" aria-label="Prioritize — zoom to Ideate">prioritize</button>
-            <button class="handoff" data-goto="test" style="left:25.32%;top:64%" aria-label="Implement — zoom to Test">implement</button>
-            <button class="handoff" data-goto="prototype" style="left:50.47%;top:87.08%" aria-label="Plan — zoom to Prototype">plan</button>
+            <!-- hand-offs sitting on the ring; each one is a stop of its own between two stages -->
+            <button class="handoff handoff--ring zoomTarget" data-closeclick="true" id="h-hypothesize" data-label="Hypothesize" style="left:34.6%;top:23.45%" aria-label="Zoom into the hypothesize hand-off"><span class="handoff__name">hypothesize</span><span class="handoff__desc">Release what held up, and turn the rest into new&nbsp;questions.</span></button>
+            <button class="handoff handoff--ring zoomTarget" data-closeclick="true" id="h-synthesize" data-label="Synthesize" style="left:66.56%;top:24.44%" aria-label="Zoom into the synthesize hand-off"><span class="handoff__name">synthesize</span><span class="handoff__desc">Sort the raw notes into the needs that keep coming&nbsp;up.</span></button>
+            <button class="handoff handoff--ring zoomTarget" data-closeclick="true" id="h-prioritize" data-label="Prioritize" style="left:76.05%;top:64.14%" aria-label="Zoom into the prioritize hand-off"><span class="handoff__name">prioritize</span><span class="handoff__desc">Rank the problems by how much they hurt and how&nbsp;often.</span></button>
+            <button class="handoff handoff--ring zoomTarget" data-closeclick="true" id="h-implement" data-label="Implement" style="left:25.32%;top:64%" aria-label="Zoom into the implement hand-off"><span class="handoff__name">implement</span><span class="handoff__desc">Put the prototype in front of real people, ready to&nbsp;test.</span></button>
+            <button class="handoff handoff--ring zoomTarget" data-closeclick="true" id="h-plan" data-label="Plan" style="left:50.47%;top:87.08%" aria-label="Zoom into the plan hand-off"><span class="handoff__name">plan</span><span class="handoff__desc">Choose what to build and what the prototype can&nbsp;fake.</span></button>
 
             <!-- stages, clockwise from the top -->
             <button class="zoomTarget stage" data-closeclick="true" id="empathize" data-label="Empathize" style="--c:var(--red);left:50.14%;top:18.7%" aria-label="Zoom into Empathize">
@@ -761,7 +734,6 @@
 
         <button class="handoff handoff--side handoff--prev" id="handoffPrev" aria-label="Previous hand-off"><span class="handoff__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span><span class="handoff__word">hypothesize</span></button>
         <button class="handoff handoff--side handoff--next" id="handoffNext" aria-label="Next hand-off"><span class="handoff__arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15"/><path d="M13 6l6 6-6 6"/></svg></span><span class="handoff__word">synthesize</span></button>
-        <button class="focus-close" id="focusClose">Overview</button>
       </div>
 
       <div class="controls">
@@ -772,7 +744,7 @@
       </div>
     </div>
 
-    <p class="hint">Click a stage to zoom in · click it again to step back · edge circles move between stages · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Esc</kbd> to reset</p>
+    <p class="hint">Click a stage to zoom in · click it again to step back · edge circles step to the next hand-off or stage · <kbd>←</kbd> <kbd>→</kbd> · <kbd>Esc</kbd> to reset</p>
 
   </figure>
 
@@ -801,7 +773,7 @@
       </ol>
       <button type="button" class="dc-see" data-goto="empathize">See Empathize on the&nbsp;diagram</button>
     </article>
-    <article class="dc-part" id="s-define" style="--c:var(--orange)" aria-labelledby="s-define-title">
+    <article class="dc-part" id="s-define" style="--c:var(--orange);--on:var(--ink)" aria-labelledby="s-define-title">
       <p class="dc-part-eyebrow">Stage 2 · Insights</p>
       <h2 id="s-define-title">Define</h2>
       <p class="dc-part-lede">Analyze research data to uncover key findings. Narrow a pile of observations down to the few problems worth&nbsp;solving.</p>
@@ -954,176 +926,73 @@ $(document).ready(function () {
 </script>
 <script src="js/jquery.zoomooz.min.js"></script>
 <script>
+  var dcReduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   $.zoomooz.setup({
     targetsize: 0.94,
     scalemode: "both",
-    duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 600,
+    duration: dcReduce ? 0 : 700,
     easing: "ease-in-out",
     closeclick: false
   });
 
   $(function () {
-    var $cycle   = $("#cycle");
-    var $viewer  = $(".viewer");
-    var $targets = $(".stage, .hub");
-    var $label   = $("#activeLabel");
-    var $prevH   = $("#handoffPrev");
-    var $nextH   = $("#handoffNext");
-    var active   = -1;
+    var $cycle  = $("#cycle");
+    var $viewer = $(".viewer");
+    var $label  = $("#activeLabel");
+    var $prevH  = $("#handoffPrev");
+    var $nextH  = $("#handoffNext");
 
-    // hand-offs in clockwise order: HANDOFFS[i] sits between stage i and i+1
-    var HANDOFFS = ["synthesize", "prioritize", "plan", "implement", "hypothesize"];
-    var STAGE_COUNT = 5; // persona (index 5) has no hand-offs
+    // clockwise round the ring: each stage, then the hand-off that leads out of it
+    var RING = ["empathize", "h-synthesize", "define", "h-prioritize", "ideate",
+                "h-plan", "prototype", "h-implement", "test", "h-hypothesize"];
+    var ORDER = RING.concat(["persona"]);   // the persona sits in the middle, off the ring
+    var $targets = $(ORDER.map(function (id) { return document.getElementById(id); }));
+    var active = -1;
 
-    // ---- full-screen focus ----
-    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var focusTimer = null;
-    var unfocusTimer = null;
-    var normalSize = null;
+    function nameOf(i) { return $targets.eq(i).data("label"); }
 
-    function stagebox() { return $viewer.find(".stagebox")[0]; }
-
-    // the figure is shrinking back but a new stage was chosen: stay focused
-    function cancelExit() {
-      if (!unfocusTimer) return false;
-      clearTimeout(unfocusTimer);
-      unfocusTimer = null;
-      stagebox().style.width = "";
-      stagebox().style.height = "";
-      return true;
-    }
-
-    function enterFocus($card) {
-      if (cancelExit() || $viewer.hasClass("is-focus")) { $card.trigger("click"); return; }
-      var el = stagebox();
-
-      if (!reduceMotion) {
-        var r = el.getBoundingClientRect();
-        normalSize = { w: r.width, h: r.height };
-        // start from the current size so the expansion animates instead of jumping
-        el.style.width  = r.width + "px";
-        el.style.height = r.height + "px";
-      }
-
-      $viewer.addClass("is-focus");
-      $("html").addClass("focus-mode");
-
-      if (reduceMotion) { $card.trigger("click"); return; }
-
-      requestAnimationFrame(function () {
-        el.style.width = "";
-        el.style.height = "";
-      });
-
-      clearTimeout(focusTimer);
-      focusTimer = setTimeout(function () {
-        focusTimer = null;
-        $card.trigger("click");
-      }, 340);
-    }
-
-    function exitFocus() {
-      if (!$viewer.hasClass("is-focus") || unfocusTimer) return;
-      clearTimeout(focusTimer);
-      focusTimer = null;
-      var el = stagebox();
-
-      if (reduceMotion) {
-        el.style.width = "";
-        el.style.height = "";
-        $viewer.removeClass("is-focus");
-        $("html").removeClass("focus-mode");
-        return;
-      }
-
-      if (normalSize) {
-        el.style.width  = normalSize.w + "px";
-        el.style.height = normalSize.h + "px";
-      }
-      unfocusTimer = setTimeout(function () {
-        el.style.width = "";
-        el.style.height = "";
-        $viewer.removeClass("is-focus");
-        $("html").removeClass("focus-mode");
-        unfocusTimer = null;
-      }, 320);
-    }
-
-    function goTo(i) {
-      i = (i + $targets.length) % $targets.length;
-      var $card = $targets.eq(i);
-      cancelExit();
-      if ($viewer.hasClass("is-focus")) $card.trigger("click");
-      else enterFocus($card);
-    }
-
-    // a native click on a stage expands the figure before zoomooz animates
-    $viewer[0].addEventListener("click", function (e) {
-      var card = e.target.closest ? e.target.closest(".stage, .hub") : null;
-      if (!card) return;
-      if (card.classList.contains("selectedZoomTarget")) return; // closing
-      if ($viewer.hasClass("is-focus")) {
-        // a stage clicked while the figure shrinks back keeps the focus layer open
-        if (cancelExit()) return;
-        // still expanding: retarget the pending zoom instead of double-firing
-        if (focusTimer) {
-          e.preventDefault();
-          e.stopPropagation();
-          clearTimeout(focusTimer);
-          focusTimer = setTimeout(function () {
-            focusTimer = null;
-            $(card).trigger("click");
-          }, 340);
-        }
-        return;
-      }
-      e.preventDefault();
-      e.stopPropagation();
-      enterFocus($(card));
-    }, true);
-
-    $("#focusClose").on("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      $("#reset").trigger("click");
-    });
-
-    // show the two neighbouring hand-offs at the edges while a stage is zoomed
-    function stageCenter(i) {
+    function centerOf(i) {
       var el = $targets[i];
-      return { x: el.offsetLeft + el.offsetWidth / 2,
-               y: el.offsetTop + el.offsetHeight / 2 };
+      return { x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 };
     }
 
-    function syncSideHandoffs() {
-      var isStage = active >= 0 && active < STAGE_COUNT;
-      $viewer.toggleClass("has-handoffs", isStage);
-      if (!isStage) return;
-      var prevIdx = (active + STAGE_COUNT - 1) % STAGE_COUNT;
-      var nextIdx = (active + 1) % STAGE_COUNT;
-      $prevH.find(".handoff__word").text(HANDOFFS[prevIdx]);
-      $nextH.find(".handoff__word").text(HANDOFFS[active]);
-      $prevH.attr("aria-label", "Back to " + $targets.eq(prevIdx).data("label") + " via " + HANDOFFS[prevIdx]);
-      $nextH.attr("aria-label", "On to " + $targets.eq(nextIdx).data("label") + " via " + HANDOFFS[active]);
+    // while a stop on the ring is zoomed, the edge buttons name the stops either side of it
+    function syncSide() {
+      var onRing = active >= 0 && active < RING.length;
+      $viewer.toggleClass("has-handoffs", onRing);
+      if (!onRing) return;
+      var n = RING.length, prev = (active + n - 1) % n, next = (active + 1) % n;
+      $prevH.find(".handoff__word").text(nameOf(prev).toLowerCase());
+      $nextH.find(".handoff__word").text(nameOf(next).toLowerCase());
+      $prevH.attr("aria-label", "Back to " + nameOf(prev));
+      $nextH.attr("aria-label", "On to " + nameOf(next));
 
-      // point each arrow at the circle it leads to, and keep that circle on
-      // the matching side of the screen
-      var here = stageCenter(active);
-      var toNext = stageCenter(nextIdx);
-      var toPrev = stageCenter(prevIdx);
-      var nextAngle = Math.atan2(toNext.y - here.y, toNext.x - here.x) * 180 / Math.PI;
-      var prevAngle = Math.atan2(toPrev.y - here.y, toPrev.x - here.x) * 180 / Math.PI;
+      // point each arrow at the stop it leads to, and keep that stop on the matching side
+      var here = centerOf(active), to = centerOf(next), from = centerOf(prev);
+      var nextAngle = Math.atan2(to.y - here.y, to.x - here.x) * 180 / Math.PI;
+      var prevAngle = Math.atan2(from.y - here.y, from.x - here.x) * 180 / Math.PI;
       $nextH[0].style.setProperty("--rot", nextAngle.toFixed(1) + "deg");
       $prevH[0].style.setProperty("--rot", prevAngle.toFixed(1) + "deg");
       $viewer.toggleClass("flow-next-left", Math.cos(nextAngle * Math.PI / 180) < 0);
     }
 
-    // fade the overview furniture once a card is zoomed
+    function setActive(i) {
+      active = i;
+      $label.text(i < 0 ? "Overview" : nameOf(i));
+      syncSide();
+    }
+
+    // zoomooz animates straight from wherever the view is now to the new stop
+    function goTo(i) {
+      var n = $targets.length;
+      $targets.eq((i + n) % n).trigger("click");
+    }
+
+    // fade the overview furniture once a stop is zoomed
     function syncZoomState() {
-      var zoomed = $cycle.find(".stage.selectedZoomTarget, .hub.selectedZoomTarget").length > 0;
+      var zoomed = $cycle.find(".selectedZoomTarget").length > 0;
       $cycle.toggleClass("is-zoomed", zoomed);
-      $("#zoomHint").text(zoomed ? "Click the stage again to step back" : "Click a stage to zoom");
-      if (!zoomed) exitFocus();
+      $("#zoomHint").text(zoomed ? "Click it again to step back" : "Click a stage to zoom");
     }
     new MutationObserver(syncZoomState).observe($cycle[0], {
       attributes: true,
@@ -1133,73 +1002,33 @@ $(document).ready(function () {
     syncZoomState();
 
     $targets.on("click", function () {
-      if ($(this).hasClass("selectedZoomTarget")) {
-        active = -1;
-        $label.text("Overview");
-        syncSideHandoffs();
-        return;
-      }
-      active = $targets.index(this);
-      $label.text($(this).data("label") || "Overview");
-      syncSideHandoffs();
+      if ($(this).hasClass("selectedZoomTarget")) { setActive(-1); return; }
+      setActive($targets.index(this));
     });
 
-    // ring hand-offs navigate to the stage they lead into
-    $(".handoff[data-goto]").on("click", function (e) {
-      e.preventDefault();
-      e.stopPropagation();
-      goTo($targets.index($("#" + $(this).data("goto"))));
-    });
-
-    // edge hand-offs while zoomed
+    // edge buttons step one stop round the ring
     $prevH.on("click", function (e) {
       e.stopPropagation();
-      if (active >= 0 && active < STAGE_COUNT) goTo(active - 1);
+      if (active >= 0 && active < RING.length) goTo(active === 0 ? RING.length - 1 : active - 1);
     });
     $nextH.on("click", function (e) {
       e.stopPropagation();
-      if (active >= 0 && active < STAGE_COUNT) goTo(active + 1);
+      if (active >= 0 && active < RING.length) goTo(active === RING.length - 1 ? 0 : active + 1);
     });
 
     // the controls float over the zoomable figure; keep their clicks from
     // reaching zoomooz's background (zoom-out) handler
-    $(".controls").on("click", function (e) {
-      e.stopPropagation();
-    });
+    $(".controls").on("click", function (e) { e.stopPropagation(); });
 
-    $cycle.on("click", function () {
-      active = -1;
-      $label.text("Overview");
-      syncSideHandoffs();
-      // a click on the empty background during the expansion cancels the zoom
-      if ($viewer.hasClass("is-focus") && focusTimer) {
-        clearTimeout(focusTimer);
-        focusTimer = null;
-        exitFocus();
-      }
-    });
+    $cycle.on("click", function () { setActive(-1); });
 
-    $("#next").on("click", function () {
-      goTo(active < 0 ? 0 : active + 1);
-    });
+    // the arrows walk the ring, then the persona, then back to the start
+    $("#next").on("click", function () { goTo(active < 0 ? 0 : active + 1); });
+    $("#prev").on("click", function () { goTo(active < 0 ? $targets.length - 1 : active - 1); });
+    $("#reset").on("click", function () { $cycle.trigger("click"); });
 
-    $("#prev").on("click", function () {
-      goTo(active < 0 ? $targets.length - 1 : active - 1);
-    });
-
-    $("#reset").on("click", function () {
-      if ($viewer.hasClass("is-focus") && focusTimer) {
-        clearTimeout(focusTimer);
-        focusTimer = null;
-        exitFocus();
-        return;
-      }
-      $cycle.trigger("click");
-    });
-
-    // arrow keys drive the diagram only while it is zoomed or on screen
+    // arrow keys drive the diagram only while it is on screen
     function diagramInView() {
-      if ($viewer.hasClass("is-focus")) return true;
       var r = $viewer[0].getBoundingClientRect();
       return r.bottom > window.innerHeight * 0.35 && r.top < window.innerHeight * 0.65;
     }
