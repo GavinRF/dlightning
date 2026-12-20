@@ -176,6 +176,30 @@
       </label>
     </div>
     <div class="settings-section">
+      <h3>🪴 Pots</h3>
+      <label class="settings-row">
+        <span>Pot</span>
+        <select id="potShape">
+          <option value="classic">Classic</option>
+          <option value="oval">Ceramic, oval</option>
+          <option value="hex">Ceramic, hexagon</option>
+        </select>
+      </label>
+      <label class="settings-row" hidden>
+        <span>Glaze</span>
+        <select id="potGlaze">
+          <option value="celadon">Celadon</option>
+          <option value="cobalt">Cobalt</option>
+          <option value="cream">Cream</option>
+          <option value="oxblood">Oxblood</option>
+          <option value="tenmoku">Tenmoku</option>
+          <option value="slate">Slate Blue</option>
+          <option value="terracotta">Terracotta</option>
+          <option value="teal">Teal</option>
+        </select>
+      </label>
+    </div>
+    <div class="settings-section">
       <h3>🏮 Decor</h3>
       <label class="settings-row">
         <span>Torii Gate</span>
@@ -350,31 +374,37 @@
     <div class="control-section foliage-section">
       <h3>🍃 Foliage</h3>
       <div class="control-row">
-        <span class="control-label">Leaf Type</span>
-        <select id="leafType" class="control-input">
+        <span class="control-label">Tree Type</span>
+        <!-- Shown as a picture picker (treePickers.js); the hidden select holds the value. -->
+        <select id="leafType" class="control-input" hidden>
           <option value="pine">Black Pine</option>
           <option value="candle">White Pine</option>
-          <option value="juniper">Juniper Scale</option>
-          <option value="larch">Larch Rosette</option>
-          <option value="evergreen">Evergreen / Winter</option>
+          <option value="juniper">Juniper</option>
+          <option value="larch">Larch</option>
           <option value="deciduous">Oak</option>
           <option value="aspen">Aspen</option>
           <option value="willow">Willow</option>
-          <option value="cherry">Cherry Blossom</option>
+          <option value="cherry">Cherry</option>
           <option value="maple">Maple</option>
-          <option value="none">Bare / Winter</option>
         </select>
       </div>
       <div class="control-row">
-        <span class="control-label">Leaf Color</span>
-        <select id="foliageColor" class="control-input">
-          <option value="greens">Green</option>
-          <option value="spring">Spring Green</option>
-          <option value="sage">Sage</option>
-          <option value="pinks">Pink</option>
-          <option value="yellows">Yellow</option>
-          <option value="purples">Burgundy</option>
-          <option value="autumn">Autumn</option>
+        <span class="control-label" id="foliageColorLabel">Leaf Color</span>
+        <!-- Filled by ui-controls.js fillColorMenu: leaf colours, or flower colours for Cherry Blossom. -->
+        <select id="foliageColor" class="control-input" hidden>
+          <optgroup label="Seasons">
+            <option value="spring">Spring Green</option>
+            <option value="greens">Summer Green</option>
+            <option value="autumn">Autumn</option>
+            <option value="winter">Winter</option>
+          </optgroup>
+          <optgroup label="Colors">
+            <option value="sage">Sage</option>
+            <option value="yellows">Yellow</option>
+            <option value="reds">Red</option>
+            <option value="copper">Copper</option>
+            <option value="purples">Burgundy</option>
+          </optgroup>
         </select>
       </div>
       <div class="control-row with-slider">
@@ -395,11 +425,14 @@
       <h3>🌳 Trunk</h3>
             <div class="control-row">
         <span class="control-label">Color</span>
-        <select id="truncColor" class="control-input">
+        <select id="truncColor" class="control-input" hidden>
           <option value="0x8B4513">Brown</option>
           <option value="0xA0522D">Sienna</option>
           <option value="0x654321">Dark Brown</option>
+          <option value="0xA88C62">Tan</option>
+          <option value="0x524D49">Charcoal</option>
           <option value="0x696969">Gray</option>
+          <option value="0x8E8A82">Silver</option>
           <option value="0x6B7355">Mossy</option>
           <option value="0xF0EDE5">White</option>
         </select>

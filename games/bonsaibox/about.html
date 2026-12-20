@@ -87,8 +87,8 @@
           "Branch shaping and bending",
           "Interactive pruning",
           "Raking the gravel and moving the rocks",
-          "Eleven tree types, each with its own branch habit",
-          "Seven leaf colours and six bark colours",
+          "Nine tree types, each with its own branch habit",
+          "Nine leaf colours, four of them seasons, five flower colours for the cherry, and six bark colours",
           "Zen garden scenery, day/night cycle and weather",
           "A gallery garden of five scenes that the saved trees grow in",
           "Save trees on your device and share them by link",
@@ -100,7 +100,7 @@
         "@id": "https://dlightning.org/games/bonsaibox/about.html#webpage",
         "url": "https://dlightning.org/games/bonsaibox/about.html",
         "name": "About BonsaiBox — Free 3D Bonsai Tree Simulator in Your Browser",
-        "description": "What BonsaiBox is, its eleven tree types, how to grow, shape and prune a bonsai in it, the workbench and gallery gardens, and how it works under the hood.",
+        "description": "What BonsaiBox is, its nine tree types, how to grow, shape and prune a bonsai in it, the workbench and gallery gardens, and how it works under the hood.",
         "dateModified": "2026-12-17",
         "inLanguage": "en",
         "isPartOf": { "@id": "https://dlightning.org/games/bonsaibox/#website" },
@@ -403,7 +403,7 @@
       margin: 14px 0 0;
     }
     .tree-grid figure { margin: 0; }
-    .tree-grid figcaption { font-size: 13.5px; line-height: 1.45; }
+    .tree-grid figcaption { font-size: 13.5px; line-height: 1.45; text-wrap: pretty; }
     .tree-grid figcaption strong { display: block; color: var(--heading); font-size: 15px; }
 
     /* The gallery scenes: the first one wide, the rest two to a row. */
@@ -632,12 +632,12 @@
     </section>
 
     <section>
-      <h2>🍃 Eleven kinds of tree</h2>
-      <p>Pick the leaf type in the Foliage panel and the whole tree changes with it: not just the leaves, but how the branches grow. Leaves turn to face the light, as real ones do.</p>
+      <h2>🍃 Nine kinds of tree</h2>
+      <p>Pick the leaf type in the Foliage panel and the whole tree changes with it: not just the leaves, but how the branches grow. Leaves turn to face the light, as real ones do. Pick Winter as the leaf colour and any of them goes into its winter: pines and junipers keep their needles under the snow, while the leafy trees and the larch drop theirs and stand&nbsp;bare.</p>
       <div class="tree-grid">
         <figure>
           <img src="assets/img/about/tree-black-pine.webp" width="600" height="750" loading="lazy" alt="A Black Pine bonsai with stiff needle tufts on lifted limbs">
-          <figcaption><strong>Black Pine</strong>Stiff needles in tufts at the branch ends, limbs that lift as they reach out.</figcaption>
+          <figcaption><strong>Black Pine</strong>Stiff needles in tufts at the branch ends, limbs that lift as they reach out. On some trees the limbs sweep&nbsp;down.</figcaption>
         </figure>
         <figure>
           <img src="assets/img/about/tree-white-pine.webp" width="600" height="750" loading="lazy" alt="A White Pine bonsai with soft, thin needles">
@@ -650,10 +650,6 @@
         <figure>
           <img src="assets/img/about/tree-larch.webp" width="600" height="750" loading="lazy" alt="A larch bonsai with small rosettes of needles">
           <figcaption><strong>Larch</strong>Little rosettes of soft needles along the twigs.</figcaption>
-        </figure>
-        <figure>
-          <img src="assets/img/about/tree-evergreen.webp" width="600" height="750" loading="lazy" alt="An evergreen bonsai with snow on its foliage">
-          <figcaption><strong>Evergreen / Winter</strong>Dark foliage with a coat of snow.</figcaption>
         </figure>
         <figure>
           <img src="assets/img/about/tree-oak.webp" width="600" height="750" loading="lazy" alt="An oak bonsai with lobed leaves on wide, level limbs">
@@ -676,8 +672,12 @@
           <figcaption><strong>Maple</strong>Seven-lobed Japanese maple leaves, in pairs.</figcaption>
         </figure>
         <figure>
-          <img src="assets/img/about/tree-bare.webp" width="600" height="750" loading="lazy" alt="A bare winter bonsai, showing its branch structure under falling snow">
-          <figcaption><strong>Bare / Winter</strong>No leaves at all, so you see the bones of the tree. It snows.</figcaption>
+          <img src="assets/img/about/tree-evergreen.webp" width="600" height="750" loading="lazy" alt="A Black Pine bonsai in winter, its downswept limbs under a coat of snow">
+          <figcaption><strong>Black Pine in Winter</strong>Dark needles with a coat of&nbsp;snow.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/img/about/tree-bare.webp" width="600" height="750" loading="lazy" alt="An oak bonsai bare for winter, showing its branch structure under falling snow">
+          <figcaption><strong>Oak in Winter</strong>No leaves at all, so you see the bones of the tree. It&nbsp;snows.</figcaption>
         </figure>
         <figure>
           <button type="button" class="ask-card" id="treeAskOpen" aria-haspopup="dialog">
@@ -715,7 +715,7 @@
           </button>
         </figure>
       </div>
-      <p style="margin-top: 14px">Seven leaf colours run from spring green through burgundy to autumn, and six bark colours from brown to white.</p>
+      <p style="margin-top: 14px">Nine leaf colours: the four seasons from Spring Green to Winter, then sage, yellow, red, copper and burgundy. Cherry Blossom has its own flower colours, pink, white, purple, yellow and deep red, and after them its leaves, green in Summer and orange-red in&nbsp;Autumn. Six bark colours run from brown to&nbsp;white.</p>
     </section>
 
     <section>
@@ -759,7 +759,7 @@
           <figcaption>The same garden at night.</figcaption>
         </figure>
       </div>
-      <p>Some of it moves on its own. Put up a forest or the mountains and deer appear in the meadow beyond the garden. Put up the house and a shiba pup comes out to sit on the deck, roam the yard, and — given the chance — bolt off to scatter the deer before trotting home. Night in the green seasons brings fireflies; winter nights bring the aurora; clear summer days bring butterflies. Go bare-branched and it starts to snow.</p>
+      <p>Some of it moves on its own. Put up a forest or the mountains and deer appear in the meadow beyond the garden. Put up the house and a shiba pup comes out to sit on the deck, roam the yard, and — given the chance — bolt off to scatter the deer before trotting home. Night in the green seasons brings fireflies; winter nights bring the aurora; clear summer days bring butterflies. Pick Winter and it starts to&nbsp;snow.</p>
     </section>
 
     <section>
