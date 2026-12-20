@@ -490,8 +490,8 @@
   <!-- Rake-mode toolbar: shown only while body.rake-mode is set (interaction.js).
        Handlers live on window (rake.js). -->
   <div id="rake-tools" aria-label="Sand tools">
-    <button class="rake-tool rake-tool-pick active" data-tool="rake" aria-pressed="true" onclick="setRakeTool('rake')" title="Rake grooves into the sand. Hold for other rake heads.">Rake</button>
-    <button class="rake-tool rake-tool-pick" data-tool="level" aria-pressed="false" onclick="setRakeTool('level')" title="Leveling rake: smooth the sand where you drag (L). Hold for other board sizes."><span class="hotkey">L</span>evel</button>
+    <button class="rake-tool rake-tool-pick active" data-tool="rake" aria-pressed="true" onclick="setRakeTool('rake')" title="Rake grooves into the sand. Click to show the rake heads.">Rake</button>
+    <button class="rake-tool rake-tool-pick" data-tool="level" aria-pressed="false" onclick="setRakeTool('level')" title="Leveling rake: smooth the sand where you drag (L). Click to show the board sizes."><span class="hotkey">L</span>evel</button>
     <button class="rake-tool rake-tool-toggle" id="rakePerfect" aria-pressed="false" onclick="toggleRakePerfect()" title="Perfect shapes: when you lift, a circle, arc, straight line or wave you rake snaps true (new rings and lines line up with the ones beside them), and any other line is smoothed. Works for the leveling rake too. Hold still at the end before lifting to keep your own shape instead, just smoothed, with a loop's ends joined.">◯ Perfect</button>
     <span class="rake-tool-sep" aria-hidden="true"></span>
     <button class="rake-tool" onclick="smoothSand()" title="Flatten the whole garden for a fresh design">Smooth all</button>
