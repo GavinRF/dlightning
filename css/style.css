@@ -3088,7 +3088,8 @@ h6 {
 
 .burger.active::before {
   content: "\f00d";
-  font-family: FontAwesome;
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
 }
 
 .burger.active {
