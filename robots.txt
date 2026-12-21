@@ -1,4 +1,8 @@
-# Allow search engines
+# Policy: no AI model training on this site's content, but AI search and
+# answer tools may read and cite it. Search engines are allowed as usual.
+# Anything not named here is allowed (there is no catch-all block).
+
+# --- Search engines ---
 User-agent: Googlebot
 Allow: /
 
@@ -11,32 +15,57 @@ Allow: /
 User-agent: DuckDuckBot
 Allow: /
 
-# Block AI training crawlers
+# --- AI search and answer bots: allowed, so answers can cite us ---
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+# --- AI training crawlers: blocked ---
 User-agent: GPTBot
 Disallow: /
 
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: CCBot
+User-agent: ClaudeBot
 Disallow: /
 
 User-agent: anthropic-ai
 Disallow: /
 
-User-agent: Claude-Web
-Disallow: /
-
-User-agent: cohere-ai
+User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
 Disallow: /
 
-User-agent: PerplexityBot
+User-agent: Applebot-Extended
 Disallow: /
 
-User-agent: YouBot
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+User-agent: cohere-ai
+Disallow: /
+
+User-agent: cohere-training-data-crawler
 Disallow: /
 
 # Sitemap location

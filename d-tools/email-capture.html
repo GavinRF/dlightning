@@ -5,6 +5,12 @@
   light card that carries its own colors. Everything is scoped under #dl-ec so
   footer rules (footer p, footer li...) and Bootstrap's .modal-* can't reach in.
   Sends window.userInteractionData with the message, if the tool set it.
+
+  Posts to the submitContact Cloud Function (functions/index.js) with
+  source "d_tools", so tool leads land in the `leads` collection next to
+  contact-form leads, with the tool name and answers attached. It replaced a
+  public Google Form. Turnstile is loaded only once someone starts filling the
+  form in, so tool pages don't pay for it on every visit.
 -->
 <div id="dl-ec">
   <style>
@@ -70,6 +76,13 @@
     }
     @keyframes ec-spin { to { transform: rotate(360deg); } }
 
+    #dl-ec .hp-field { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    #dl-ec .ec-turnstile:not(:empty) { margin: 4px 0 12px; min-height: 65px; }
+    #dl-ec .ec-form-error { display: none; font-size: .88rem; color: var(--ec-error); margin: 10px 0 0; text-align: center; }
+    #dl-ec .ec-form-error.show { display: block; }
+    #dl-ec .ec-next { margin: 18px 0 0; padding-top: 16px; border-top: 1px solid var(--ec-line); font-size: .9rem; line-height: 1.5; color: var(--ec-muted); text-align: center; }
+    #dl-ec .ec-next a { color: var(--ec-cobalt); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+    #dl-ec .ec-next a:hover { color: var(--ec-ink); }
     #dl-ec .ec-privacy { font-size: .8rem; line-height: 1.45; color: var(--ec-muted); margin: 14px 0 0; text-align: center; }
     #dl-ec .ec-link { all: unset; cursor: pointer; color: var(--ec-cobalt); font-weight: 500; text-decoration: underline; text-underline-offset: 2px; }
     #dl-ec .ec-link:hover { color: var(--ec-ink); }
@@ -131,6 +144,12 @@
 
     <form id="email-form" novalidate>
       <div class="ec-field">
+        <label for="name-input">Your name</label>
+        <input type="text" id="name-input" placeholder="Jane Doe" autocomplete="name" maxlength="100" required aria-describedby="name-error">
+        <div class="error-message" id="name-error"></div>
+      </div>
+
+      <div class="ec-field">
         <label for="email-input">Your email</label>
         <input type="email" id="email-input" placeholder="you@company.com" autocomplete="email" required aria-describedby="email-error">
         <div class="error-message" id="email-error"></div>
@@ -142,6 +161,14 @@
         <div class="char-counter" id="char-counter">0 / 500</div>
       </div>
 
+      <!-- Honeypot: hidden from people, filled in by bots. -->
+      <div class="hp-field" aria-hidden="true">
+        <label for="ec-website">Website</label>
+        <input type="text" id="ec-website" tabindex="-1" autocomplete="off">
+      </div>
+
+      <div class="ec-turnstile" id="ec-turnstile"></div>
+
       <button type="submit" class="ec-submit" id="submit-btn">
         <span class="btn-spinner"></span>
         <span class="btn-text">Send message <i class="fas fa-paper-plane" aria-hidden="true"></i></span>
@@ -151,7 +178,13 @@
         We also send basic analytics, like your browser and referrer.
         <button type="button" class="ec-link" id="ec-privacy-open">See what's sent</button>
       </p>
+      <p class="ec-form-error" id="ec-form-error" role="alert"></p>
     </form>
+
+    <p class="ec-next">
+      Rather talk it through? <a href="/contact.html#book-a-call">Book a call</a><br>
+      Or have us run the research: <a href="/intake/product-validation-offer.html">Concierge Service</a>
+    </p>
   </div>
 
   <div class="ec-modal" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="ec-modal-title">
@@ -160,7 +193,7 @@
       <h3 id="ec-modal-title">What this form sends</h3>
       <p><strong>When you press send, we receive:</strong></p>
       <ul>
-        <li><strong>Your email and message</strong>, so we can reply</li>
+        <li><strong>Your name, email and message</strong>, so we can reply</li>
         <li><strong>Tool name</strong>: which tool you wrote from</li>
         <li><strong>Interaction data</strong>: the answers and choices you made in the tool</li>
         <li><strong>Technical info:</strong>
@@ -205,10 +238,17 @@
           return Object.entries(info).map(([key, value]) => `${key}: ${value}`).join('\n');
       }
 
+      // Same endpoint and Turnstile site key as contact.html.
+      const CONTACT_ENDPOINT = 'https://us-central1-experience-builder-m-v-wxacv7.cloudfunctions.net/submitContact';
+      const TURNSTILE_SITE_KEY = '0x4AAAAAAEMMFs4nu4Yxbyxd';
+
       const form = document.getElementById('email-form');
+      const nameField = document.getElementById('name-input');
+      const nameError = document.getElementById('name-error');
       const emailField = document.getElementById('email-input');
       const messageField = document.getElementById('message-input');
       const emailError = document.getElementById('email-error');
+      const formError = document.getElementById('ec-form-error');
       const charCounter = document.getElementById('char-counter');
       const submitBtn = document.getElementById('submit-btn');
       const btnText = submitBtn.querySelector('.btn-text');
@@ -218,6 +258,64 @@
       const openBtn = document.getElementById('ec-privacy-open');
       document.body.appendChild(modal);
       let isSubmitting = false;
+
+      // Stamped when the card loads; the server drops anything sent faster
+      // than a person could plausibly type.
+      const renderedAt = Date.now();
+
+      // --- Turnstile, loaded on first interaction ---
+      let turnstileToken = '';
+      let widgetId = null;
+      let turnstileRequested = false;
+
+      function renderTurnstile() {
+          if (widgetId !== null || !window.turnstile) return;
+          widgetId = window.turnstile.render('#ec-turnstile', {
+              sitekey: TURNSTILE_SITE_KEY,
+              callback: function (token) { turnstileToken = token; showFormError(''); },
+              'expired-callback': function () { turnstileToken = ''; },
+              'error-callback': function () { turnstileToken = ''; }
+          });
+      }
+
+      function loadTurnstile() {
+          if (turnstileRequested) return;
+          turnstileRequested = true;
+          if (window.turnstile) { renderTurnstile(); return; }
+          window.dlEcTurnstileReady = renderTurnstile;
+          const script = document.createElement('script');
+          script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=dlEcTurnstileReady';
+          script.async = true;
+          script.defer = true;
+          document.head.appendChild(script);
+      }
+
+      function resetTurnstile() {
+          turnstileToken = '';
+          if (window.turnstile && widgetId !== null) window.turnstile.reset(widgetId);
+      }
+
+      form.addEventListener('focusin', loadTurnstile);
+
+      function showFormError(text) {
+          formError.textContent = text;
+          formError.classList.toggle('show', !!text);
+      }
+
+      function validateName() {
+          const ok = nameField.value.trim().length >= 2;
+          nameField.classList.toggle('is-invalid', !ok);
+          nameField.classList.toggle('is-valid', ok);
+          if (ok) {
+              nameField.removeAttribute('aria-invalid');
+              nameError.classList.remove('show');
+          } else {
+              nameField.setAttribute('aria-invalid', 'true');
+              nameError.textContent = 'Add your name so we know who to reply to';
+              nameError.classList.add('show');
+          }
+          return ok;
+      }
 
       function validateEmail() {
           const email = emailField.value.trim();
@@ -249,6 +347,9 @@
           btnSpinner.style.display = on ? 'inline-block' : 'none';
       }
 
+      nameField.addEventListener('input', function () {
+          if (this.classList.contains('is-invalid')) validateName();
+      });
       emailField.addEventListener('blur', validateEmail);
       emailField.addEventListener('input', function () {
           if (this.classList.contains('is-invalid')) validateEmail();
@@ -260,49 +361,68 @@
           charCounter.style.color = length > 450 ? '#d6204e' : '';
       });
 
-      form.addEventListener('submit', function (e) {
+      form.addEventListener('submit', async function (e) {
           e.preventDefault();
           if (isSubmitting) return;
+          showFormError('');
 
+          const nameOk = validateName();
           if (!validateEmail()) {
               if (!emailField.value.trim()) {
                   emailField.classList.add('is-invalid');
                   emailError.textContent = 'Add your email so we can reply';
                   emailError.classList.add('show');
               }
-              emailField.focus();
+          }
+          if (!nameOk) { nameField.focus(); return; }
+          if (emailField.classList.contains('is-invalid') || !emailField.value.trim()) { emailField.focus(); return; }
+
+          if (!turnstileToken) {
+              loadTurnstile();
+              showFormError('Please complete the quick verification above.');
               return;
           }
 
           isSubmitting = true;
           setLoading(true);
 
-          const formData = new FormData();
-          formData.append('entry.1246979305', emailField.value.trim());
-          formData.append('entry.544528883', messageField.value.trim());
-          formData.append('entry.2116565090', getToolName());
-          formData.append('entry.2069635273', window.userInteractionData || '');
-          formData.append('entry.1823501667', getInfoDump());
+          try {
+              const response = await fetch(CONTACT_ENDPOINT, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                      source: 'd_tools',
+                      name: nameField.value,
+                      email: emailField.value,
+                      comments: messageField.value,
+                      tool: getToolName(),
+                      toolAnswers: window.userInteractionData || '',
+                      toolTechnical: getInfoDump(),
+                      website: document.getElementById('ec-website').value,
+                      turnstileToken: turnstileToken,
+                      renderedAt: renderedAt
+                  })
+              });
+              const result = await response.json().catch(() => ({}));
 
-          fetch('https://docs.google.com/forms/d/e/1FAIpQLSea1ckrv5cOMpnCu5huK-Dyc2zBnuX6vRaOSq_uacYykWJoZg/formResponse', {
-              method: 'POST',
-              mode: 'no-cors',
-              body: formData
-          }).then(() => {
-              successMsg.classList.add('show');
-              form.reset();
-              emailField.classList.remove('is-valid', 'is-invalid');
-              charCounter.textContent = '0 / 500';
-              charCounter.style.color = '';
+              if (response.ok && result.success) {
+                  successMsg.classList.add('show');
+                  form.reset();
+                  [nameField, emailField].forEach(f => f.classList.remove('is-valid', 'is-invalid'));
+                  charCounter.textContent = '0 / 500';
+                  charCounter.style.color = '';
+                  setTimeout(() => successMsg.classList.remove('show'), 6000);
+                  if (window.umami) umami.track('Tool contact form sent', { tool: getToolName() });
+              } else {
+                  showFormError(result.error || 'Something went wrong. Please email info@dlightning.org.');
+              }
+          } catch (err) {
+              showFormError('We could not reach the server. Please check your connection, or email info@dlightning.org.');
+          } finally {
+              resetTurnstile();
               setLoading(false);
               isSubmitting = false;
-              setTimeout(() => successMsg.classList.remove('show'), 6000);
-          }).catch(err => {
-              console.error('Error:', err);
-              setLoading(false);
-              isSubmitting = false;
-              alert('Something went wrong. Please try again.');
-          });
+          }
       });
 
       function openModal() {

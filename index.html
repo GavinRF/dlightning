@@ -104,6 +104,17 @@
             transition: transform 0.3s ease;
         }
 
+        #home-blog-section .feature-img { height: 160px; }
+        #home-blog-section .img-card { height: calc(100% - 1rem); }
+        #home-blog-section .img-card h4 { font-size: 1.12rem; line-height: 1.3; padding: 4px 14px 0; }
+        #home-blog-section .img-card p { font-size: 0.92rem; line-height: 1.5; }
+        .img-card p.home-post-date {
+            color: #8a8fa3;
+            font-size: 0.85rem;
+            padding-bottom: 6px;
+            margin: 0;
+        }
+
     </style>
     <!-- Favicons -->
     <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
@@ -385,7 +396,7 @@
                         <div class="img-card" data-aos="fade-up" data-aos-delay="300">
                             <div class="feature-img">
                                 <a href="/experience-builder-app/#/overviewofProject?exploreProject2Overview=O8sKL2PG88nJTblMt8qp" target="_blank">
-                                <img loading="lazy" src="img/opengraph/designCollective2.webp" alt="x+o e-commerce">
+                                <img loading="lazy" src="img/opengraph/designCollective2.webp" alt="Design Collective">
                                 </a>
                             </div>
                             <a href="/experience-builder-app/#/overviewofProject?exploreProject2Overview=O8sKL2PG88nJTblMt8qp" target="_blank"><h4>Design Collective &emsp;<i class="fa-solid fa-arrow-up-right-from-square"></i></h4></a>
@@ -470,6 +481,72 @@
     <br><br><br><br><br>
     <!--/ about collective  -->
 
+    <!-- FROM THE BLOG: the four newest posts, baked in by blog/generate_posts.py.
+         To hide it for now, add `hidden` to the <section> tag below. Don't wrap
+         it in a comment: the HOME-POSTS markers are comments and would end it early. -->
+    <section id="home-blog-section" class="section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <a href="/blog/"><h2 class="section-title H-link">Sparks Blog</h2></a>
+                <p class="section-subtitle">Field notes on design, people and the things we build</p>
+            </div>
+            <div class="row">
+                <!-- HOME-POSTS:START -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="img-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="feature-img">
+                            <a href="blog-posts/a-bounty-or-a-gym.html">
+                            <img loading="lazy" src="blog/img/thumbs/kevin-jarrett-t3d22GqvUqs-unsplash.webp" alt="A Bounty or a Gym">
+                            </a>
+                        </div>
+                        <a href="blog-posts/a-bounty-or-a-gym.html"><h4>A Bounty or a Gym</h4></a>
+                        <p class="home-post-date">September 13, 2026</p>
+                        <p>Somebody has to mess around so everyone else can find out.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="img-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="feature-img">
+                            <a href="blog-posts/let-a-thousand-paisleys-bloom.html">
+                            <img loading="lazy" src="blog/img/thumbs/oleg-yudin-LUlOb8nrHY0-unsplash.webp" alt="Let a Thousand Paisleys Bloom">
+                            </a>
+                        </div>
+                        <a href="blog-posts/let-a-thousand-paisleys-bloom.html"><h4>Let a Thousand Paisleys Bloom</h4></a>
+                        <p class="home-post-date">September 9, 2026</p>
+                        <p>Follow the thread back far enough and you&#x27;ll find a goat.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="img-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="feature-img">
+                            <a href="blog-posts/the-shape-of-intent.html">
+                            <img loading="lazy" src="blog/img/thumbs/martino-pietropoli-pirWeToS2mA-unsplash.webp" alt="The Shape of Intent">
+                            </a>
+                        </div>
+                        <a href="blog-posts/the-shape-of-intent.html"><h4>The Shape of Intent</h4></a>
+                        <p class="home-post-date">September 1, 2026</p>
+                        <p>A small set of parts, set a million ways. Everything left unsaid still gets decided.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="img-card" data-aos="fade-up" data-aos-delay="400">
+                        <div class="feature-img">
+                            <a href="blog-posts/credit-the-lizard.html">
+                            <img loading="lazy" src="blog/img/thumbs/neom-8Ln8oMv_LLI-unsplash.webp" alt="Credit the Lizard">
+                            </a>
+                        </div>
+                        <a href="blog-posts/credit-the-lizard.html"><h4>Credit the Lizard</h4></a>
+                        <p class="home-post-date">August 13, 2026</p>
+                        <p>Nature is a verified artist, and the royalties are real. The lizard behind the GLP-1 drugs has never seen a cent.</p>
+                    </div>
+                </div>
+                <!-- HOME-POSTS:END -->
+            </div>
+        </div>
+    </section>
+    <br><br><br><br><br>
+    <!--/ from the blog -->
+
     <!-- GET ON THE ROAD  -->
     <section style="background: linear-gradient(135deg, #f8f9ff 0%, #e9f2ff 100%);">
         <div class="container">
@@ -491,7 +568,8 @@
     <!-- LOGO AREA  -->
     <section class="logo-cloud py-5 productivity_area">
     <div class="container">
-        <h2 class="text-center mb-5" style="color: white"><small>Supporting Sustainable & Social Good Projects</small></h2>
+        <h2 class="text-center mb-2" style="color: white"><small>Supporting Sustainable & Social Good Projects</small></h2>
+        <p class="text-center mb-5" style="color: rgba(255,255,255,.75)">Organizations whose work we believe in and cheer&nbsp;on</p>
         <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-4 justify-content-center align-items-center">
         <div class="col" data-aos="fade-left" data-aos-duration="220" data-aos-delay="200">
             <a href="https://www.ecosia.org/" target="_blank">

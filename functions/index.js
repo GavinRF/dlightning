@@ -48,6 +48,28 @@ const CONTACT_RATE_LIMIT_WINDOW_MS = 60 * 60 * 1000;
 const CONTACT_MIN_FILL_MS = 3000;
 const CONTACT_MAX_FILL_MS = 24 * 60 * 60 * 1000;
 
+// Where a lead came from. Anything not listed is recorded as the contact form,
+// so a tampered value can't invent new sources in the `leads` collection.
+//   contact_form - contact.html
+//   d_tools      - the shared form at the end of every d-tools page
+//                  (d-tools/email-capture.html), which also sends the tool's
+//                  name and the visitor's answers
+const LEAD_SOURCES = ["contact_form", "d_tools"];
+const TOOL_NAME_MAX = 120;
+const TOOL_ANSWERS_MAX = 4000;
+const TOOL_TECHNICAL_MAX = 2000;
+
+/**
+ * Trim an optional free-text field to a string of at most `max` characters,
+ * or null. Used for the d-tools context, which the visitor never types and
+ * which is only ever shown back to us.
+ */
+function clip(value, max) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return trimmed ? trimmed.slice(0, max) : null;
+}
+
 /**
  * Hash an IP so rate-limit records never store the raw address.
  */
@@ -411,6 +433,15 @@ exports.submitContact = onRequest({
     }
 
     // --- Store as a lead, matching the intake-portal lead shape ---
+    const source = LEAD_SOURCES.includes(body.source) ? body.source : "contact_form";
+    const tool = source === "d_tools"
+      ? {
+          name: clip(body.tool, TOOL_NAME_MAX),
+          answers: clip(body.toolAnswers, TOOL_ANSWERS_MAX),
+          technical: clip(body.toolTechnical, TOOL_TECHNICAL_MAX)
+        }
+      : null;
+
     const leadData = {
       clientInfo: {
         name: values.name,
@@ -418,7 +449,8 @@ exports.submitContact = onRequest({
         company: null,
         phone: values.phone
       },
-      source: "contact_form",
+      source,
+      ...(tool ? { tool } : {}),
       message: values.comments,
       status: "new_lead",
       meta: {
@@ -434,7 +466,9 @@ exports.submitContact = onRequest({
     // --- Notify (best effort - a mail failure must not lose the lead) ---
     const notify = await sendMail({
       to: process.env.CONTACT_NOTIFY_TO,
-      subject: `New contact form submission from ${values.name}`,
+      subject: tool
+        ? `New lead from ${tool.name || "a d-tool"}: ${values.name}`
+        : `New contact form submission from ${values.name}`,
       replyTo: values.email,
       text: [
         `Name: ${values.name}`,
@@ -443,6 +477,18 @@ exports.submitContact = onRequest({
         "",
         values.comments || "(no message)",
         "",
+        ...(tool
+          ? [
+              `Tool: ${tool.name || "-"}`,
+              "",
+              "Their answers:",
+              tool.answers || "(none sent)",
+              "",
+              "Technical:",
+              tool.technical || "(none sent)",
+              ""
+            ]
+          : []),
         `Lead ID: ${lead.id}`,
         leadConsoleUrl(lead.id)
       ].join("\n")

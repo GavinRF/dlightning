@@ -4,6 +4,7 @@ import os
 
 from generate_feed import write_feed, parse_date
 from generate_index import write_index
+from generate_home import write_home_posts
 from generate_ecosystem import write_ecosystem_count
 
 SITE = "https://dlightning.org"
@@ -170,6 +171,11 @@ if __name__ == "__main__":
     # HTML instead of being built by blog-list.js after load.
     count, index_changed = write_index(metadata)
     print(f"{'Wrote' if index_changed else 'Unchanged'} blog/index.html with {count} post cards.")
+
+    # Bake the newest posts into the homepage's "Sparks Blog" section.
+    count, home_changed = write_home_posts(metadata)
+    if count:
+        print(f"{'Wrote' if home_changed else 'Unchanged'} index.html with {count} latest posts.")
 
     # The ecosystem page quotes the essay count; keep it matching the metadata.
     count, eco_changed = write_ecosystem_count(metadata)
