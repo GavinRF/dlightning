@@ -21,7 +21,7 @@
   },
   "keywords": [],
   "author": "Dlightning",
-  "license": "ISC",
+  "license": "UNLICENSED",
   "description": "stripe-firebase-functions",
   "overrides": {
     "@opentelemetry/core": "^2.8.0",
