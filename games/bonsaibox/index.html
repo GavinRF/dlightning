@@ -1,4 +1,6 @@
 <!DOCTYPE html>
+<!-- BonsaiBox © 2026 Dlightning (https://dlightning.org). All rights reserved.
+     Third-party models, sounds and libraries belong to their own creators. -->
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -94,6 +96,18 @@
           <option value="low">Low</option>
           <option value="med">Medium</option>
           <option value="high">High</option>
+        </select>
+      </label>
+      <label class="settings-row">
+        <span>Controls Size</span>
+        <select id="uiScale">
+          <option value="70">70%</option>
+          <option value="80">80%</option>
+          <option value="90">90%</option>
+          <option value="100" selected>100%</option>
+          <option value="110">110%</option>
+          <option value="125">125%</option>
+          <option value="150">150%</option>
         </select>
       </label>
     </div>
@@ -531,8 +545,8 @@
           <div id="gardenCardName" class="garden-card-name"></div>
           <div id="gardenCardDetails" class="garden-card-details"></div>
           <div class="garden-card-actions">
-            <button class="tree-btn load" onclick="gardenCardAction('load')">Load</button>
-            <button class="tree-btn share" onclick="gardenCardAction('share')" aria-label="Share this bonsai" title="Share link"><svg class="link-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13.5a4.5 4.5 0 0 0 6.36 0l3.18-3.18a4.5 4.5 0 0 0-6.36-6.36l-1.6 1.6"></path><path d="M14 10.5a4.5 4.5 0 0 0-6.36 0l-3.18 3.18a4.5 4.5 0 0 0 6.36 6.36l1.6-1.6"></path></svg></button>
+            <button class="tree-btn load" onclick="gardenCardAction('load')" title="Bring this tree to the workbench">Tend</button>
+            <button class="tree-btn share" onclick="gardenCardAction('share')" aria-label="Share this bonsai" title="Share link">Share</button>
             <button class="tree-btn delete" onclick="gardenCardAction('delete')">Delete</button>
           </div>
         </div>
@@ -614,7 +628,7 @@
           <div class="shortcut-row"><span>Next / previous tree</span><span class="shortcut-keys"><kbd>←</kbd><kbd>→</kbd></span></div>
           <div class="shortcut-row"><span>Next / previous scene</span><span class="shortcut-keys"><kbd>Shift</kbd><kbd>←</kbd><kbd>→</kbd></span></div>
           <div class="shortcut-row"><span>Whole scene</span><kbd>↑</kbd></div>
-          <div class="shortcut-row"><span>Load tree in focus</span><kbd>Enter</kbd></div>
+          <div class="shortcut-row"><span>Tend tree in focus</span><kbd>Enter</kbd></div>
           <div class="shortcut-row"><span>Rake the sand</span><kbd>R</kbd></div>
         </section>
       </div>
