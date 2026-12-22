@@ -87,3 +87,13 @@ PRODUCT.md
 DESIGN.md
 # Image provenance sidecars written by the design skills (e.g. foo.webp.json)
 img/**/*.json
+
+# Unreleased home page draft. Remove these lines to release it.
+/home-new.html
+/css/home-new.css
+/fonts/rubik/
+/img/home/
+
+# Python bytecode
+__pycache__/
+*.pyc
