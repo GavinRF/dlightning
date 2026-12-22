@@ -80,7 +80,7 @@
   </button>
 
   <!-- The lone control left visible in Zen mode; hidden otherwise (see tree.css). -->
-  <button id="zen-exit-button" onclick="exitZenMode()" aria-label="Exit zen mode">Exit Zen Mode</button>
+  <button id="zen-exit-button" onclick="exitZenMode()" aria-label="Exit zen mode"><span>Exit <span class="hotkey">Z</span>en Mode</span></button>
 
   <div id="settingsDrawer">
     <div class="settings-header">
@@ -145,8 +145,9 @@
     </div>
     <div class="settings-section">
       <h3>🌤️ Sky</h3>
-      <label class="settings-row">
-        <span><span class="hotkey">T</span>ime of Day/Weather</span>
+      <!-- Shown as pictures (treePickers.js). -->
+      <div class="settings-row settings-picker-row">
+        <span><span class="hotkey">T</span>ime &amp; Weather</span>
         <select id="skyPreset">
           <option value="clear">Clear</option>
           <option value="partly" selected>Partly Cloudy</option>
@@ -156,7 +157,7 @@
           <option value="night">Night</option>
           <option value="cycle">Cycle</option>
         </select>
-      </label>
+      </div>
       <label class="settings-row">
         <span>Cloud Drift</span>
         <input type="checkbox" id="toggleClouds">
@@ -191,16 +192,20 @@
     </div>
     <div class="settings-section">
       <h3>🪴 Pots</h3>
-      <label class="settings-row">
+      <!-- Both menus are shown as pictures (treePickers.js). -->
+      <div class="settings-row settings-picker-row">
         <span>Pot</span>
         <select id="potShape">
           <option value="classic">Classic</option>
-          <option value="oval">Ceramic, oval</option>
-          <option value="round">Ceramic, round</option>
-          <option value="hex">Ceramic, hexagon</option>
+          <optgroup label="Ceramic">
+            <option value="oval">Oval</option>
+            <option value="round">Round</option>
+            <option value="hex">Hexagon</option>
+            <option value="raku">Raku</option>
+          </optgroup>
         </select>
-      </label>
-      <label class="settings-row" hidden>
+      </div>
+      <div class="settings-row settings-picker-row" hidden>
         <span>Glaze</span>
         <select id="potGlaze">
           <option value="celadon">Celadon</option>
@@ -211,8 +216,13 @@
           <option value="slate">Slate Blue</option>
           <option value="terracotta">Terracotta</option>
           <option value="teal">Teal</option>
+          <option value="moss">Moss</option>
+          <option value="plum">Plum</option>
+          <option value="persimmon">Persimmon</option>
+          <option value="kintsugi">Kintsugi</option>
         </select>
-      </label>
+      </div>
+      <p class="pots-note">Or press and hold on the pot itself.</p>
     </div>
     <div class="settings-section">
       <h3>🏮 Decor</h3>
@@ -281,6 +291,7 @@
       <div class="shortcut-row"><span>Rake mode</span><kbd>R</kbd></div>
       <div class="shortcut-row"><span>Rake ⇄ Level tool</span><kbd>L</kbd></div>
       <div class="shortcut-row"><span>Gallery</span><kbd>G</kbd></div>
+      <div class="shortcut-row"><span>Garden Journal</span><kbd>J</kbd></div>
       <div class="shortcut-row"><span>Settings</span><kbd>,</kbd></div>
       <div class="shortcut-row"><span>Zen mode</span><kbd>Z</kbd></div>
       <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
@@ -328,6 +339,7 @@
         <li>Pond House — <a href="https://sketchfab.com/spaamscheissxd" target="_blank" rel="noopener">JanaB</a></li>
         <li>Pigeon — <a href="https://sketchfab.com/hedaytul333" target="_blank" rel="noopener">hedaytul333</a></li>
         <li>Raccoon — <a href="https://sketchfab.com/NHMLA" target="_blank" rel="noopener">NHMLA</a></li>
+        <li>Crane — <a href="https://sketchfab.com/3d-models/gisheregrus-nigricollis-3123f454f87d4be9a1a2df0077a1f672" target="_blank" rel="noopener">Gishere</a></li>
         <li>Songbird — <a href="https://sketchfab.com/3d-models/low-poly-western-meadowlark-sturnella-neglecta-90d0268144154ba58d864320e820e3c2" target="_blank" rel="noopener">Western meadowlark by NHMLA</a>, recolored, <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener">CC BY-NC-SA</a></li>
       </ul>
       <p class="credits-intro">Sounds (<a href="https://freesound.org" target="_blank" rel="noopener">Freesound</a>):</p>
@@ -405,16 +417,18 @@
           <option value="juniper">Juniper</option>
           <option value="larch">Larch</option>
           <option value="deciduous">Oak</option>
+          <option value="elm">Elm</option>
           <option value="aspen">Aspen</option>
           <option value="willow">Willow</option>
           <option value="cherry">Cherry</option>
           <option value="maple">Maple</option>
           <option value="ginkgo">Ginkgo</option>
+          <option value="wisteria">Wisteria</option>
         </select>
       </div>
       <div class="control-row">
         <span class="control-label" id="foliageColorLabel">Leaf Color</span>
-        <!-- Filled by ui-controls.js fillColorMenu: leaf colours, or flower colours for Cherry Blossom. -->
+        <!-- Filled by ui-controls.js fillColorMenu: leaf colours, or flower colours for Cherry Blossom and Wisteria. -->
         <select id="foliageColor" class="control-input" hidden>
           <optgroup label="Seasons">
             <option value="spring">Spring Green</option>
@@ -618,6 +632,7 @@
         <section>
           <h3>View</h3>
           <div class="shortcut-row"><span>Gallery</span><kbd>G</kbd></div>
+          <div class="shortcut-row"><span>Garden Journal</span><kbd>J</kbd></div>
           <div class="shortcut-row"><span>Settings</span><kbd>,</kbd></div>
           <div class="shortcut-row"><span>Zen mode</span><kbd>Z</kbd></div>
           <div class="shortcut-row"><span>Fullscreen</span><kbd>F</kbd></div>
@@ -640,6 +655,19 @@
           <div class="shortcut-row"><span>Rake the sand</span><kbd>R</kbd></div>
         </section>
       </div>
+    </div>
+  </div>
+
+  <!-- The Garden Journal (J, or the chip under the title): the missions, drawn by
+       journal.js. The chip names the one in hand; seals appear in #missionNews. -->
+  <button id="missionChip" type="button" onclick="toggleJournal(true)" aria-haspopup="dialog"><span aria-hidden="true">📖</span> <span class="chip-text">Garden Journal</span> <span class="chip-count" hidden></span></button>
+  <div id="missionNews" role="status"></div>
+  <div id="journal" class="shortcuts-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="journalTitle" onclick="if (event.target === this) toggleJournal(false)">
+    <div class="shortcuts-card guide-card journal-card">
+      <button class="shortcuts-close" onclick="toggleJournal(false)" aria-label="Close">&times;</button>
+      <h2 id="journalTitle">Garden Journal</h2>
+      <p class="guide-intro" id="journalCount"></p>
+      <div id="journalPages"></div>
     </div>
   </div>
 
