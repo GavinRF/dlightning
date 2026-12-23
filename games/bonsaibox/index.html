@@ -88,6 +88,7 @@
       <button type="button" id="collapseAllSections" class="settings-collapse-all">Collapse all</button>
       <span class="close-button" onclick="toggleSettings()">&times;</span>
     </div>
+    <p class="settings-brand">BonsaiBox 型木</p>
     <div class="settings-section">
       <h3>🖥️ Quality</h3>
       <label class="settings-row">
@@ -280,6 +281,12 @@
       <h3>💡 Tips</h3>
       <button class="settings-zen-btn" onclick="showTipsAgain()">💬 Show tips again</button>
       <button class="settings-zen-btn" onclick="togglePruningGuide(true)">✂️ Pruning guide</button>
+    </div>
+    <div class="settings-section">
+      <h3>💾 Backup</h3>
+      <button class="settings-zen-btn" onclick="saveBackup()">⬇️ Save a backup file</button>
+      <button class="settings-zen-btn" onclick="openBackup()">📂 Open a backup file</button>
+      <p class="pots-note">Your gallery trees, journal and garden in one file, to keep safe or move to another device. Opening one adds its trees, and asks before changing your garden.</p>
     </div>
     <div class="settings-section settings-shortcuts">
       <h3>⌨️ Shortcuts</h3>
@@ -599,8 +606,10 @@
 
       <div id="galleryModal" class="modal">
         <div class="modal-content">
-            <span class="close-button" onclick="toggleGalleryList()">&times;</span>
-            <h2>Bonsai Gallery (<span id="treeCount">0</span>)</h2>
+            <div class="gallery-head">
+              <h2>Bonsai Gallery (<span id="treeCount">0</span>)</h2>
+              <span class="close-button" onclick="toggleGalleryList()">&times;</span>
+            </div>
             <div id="galleryShelf" class="tree-shelf">
                 <!-- Tree cards will be rendered here -->
             </div>
@@ -611,9 +620,11 @@
 
   <!-- Keyboard shortcuts (? toggles it; Esc or a click outside closes it). -->
   <div id="shortcutsModal" class="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle" onclick="if (event.target === this) toggleShortcuts(false)">
-    <div class="shortcuts-card">
-      <button class="shortcuts-close" onclick="toggleShortcuts(false)" aria-label="Close">&times;</button>
-      <h2 id="shortcutsTitle">⌨️ Keyboard shortcuts</h2>
+    <div class="shortcuts-card head-card">
+      <div class="card-head">
+        <button class="shortcuts-close" onclick="toggleShortcuts(false)" aria-label="Close">&times;</button>
+        <h2 id="shortcutsTitle">⌨️ Keyboard shortcuts</h2>
+      </div>
       <div class="shortcuts-groups">
         <section>
           <h3>Tree</h3>
@@ -628,6 +639,8 @@
           <div class="shortcut-row"><span>Prune mode</span><kbd>P</kbd></div>
           <div class="shortcut-row"><span>Rake mode</span><kbd>R</kbd></div>
           <div class="shortcut-row"><span>Rake ⇄ Level tool (raking)</span><kbd>L</kbd></div>
+          <div class="shortcut-row"><span>Turn a piece (raking)</span><kbd>Click</kbd></div>
+          <div class="shortcut-row"><span>Turn it the other way</span><span class="shortcut-keys"><kbd>Shift</kbd><kbd>Click</kbd></span></div>
         </section>
         <section>
           <h3>View</h3>
@@ -663,10 +676,12 @@
   <button id="missionChip" type="button" onclick="toggleJournal(true)" aria-haspopup="dialog"><span aria-hidden="true">📖</span> <span class="chip-text">Garden Journal</span> <span class="chip-count" hidden></span></button>
   <div id="missionNews" role="status"></div>
   <div id="journal" class="shortcuts-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="journalTitle" onclick="if (event.target === this) toggleJournal(false)">
-    <div class="shortcuts-card guide-card journal-card">
-      <button class="shortcuts-close" onclick="toggleJournal(false)" aria-label="Close">&times;</button>
-      <h2 id="journalTitle">Garden Journal</h2>
-      <p class="guide-intro" id="journalCount"></p>
+    <div class="shortcuts-card guide-card head-card journal-card">
+      <div class="card-head">
+        <button class="shortcuts-close" onclick="toggleJournal(false)" aria-label="Close">&times;</button>
+        <h2 id="journalTitle">Garden Journal</h2>
+        <p class="guide-intro" id="journalCount"></p>
+      </div>
       <div id="journalPages"></div>
     </div>
   </div>
@@ -675,9 +690,11 @@
        cut and why, in plain words. Esc or a click outside closes it. Reuses the
        shortcuts modal's look (interaction.js togglePruningGuide). -->
   <div id="pruningGuide" class="shortcuts-modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="pruningGuideTitle" onclick="if (event.target === this) togglePruningGuide(false)">
-    <div class="shortcuts-card guide-card">
-      <button class="shortcuts-close" onclick="togglePruningGuide(false)" aria-label="Close">&times;</button>
-      <h2 id="pruningGuideTitle">✂️ Pruning guide</h2>
+    <div class="shortcuts-card guide-card head-card">
+      <div class="card-head">
+        <button class="shortcuts-close" onclick="togglePruningGuide(false)" aria-label="Close">&times;</button>
+        <h2 id="pruningGuideTitle">✂️ Pruning guide</h2>
+      </div>
       <p class="guide-intro">What real bonsai growers cut, and why. Cut a little, turn the tree, and look again.</p>
       <div class="shortcuts-groups guide-groups">
         <section>

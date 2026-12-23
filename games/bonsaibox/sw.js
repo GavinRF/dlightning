@@ -10,7 +10,7 @@
 // worker registers with a relative URL, so its scope is that sub-path and every
 // path below is relative to it. Keep the precache entries relative ('./', not '/').
 
-const VERSION = '2026-12-22T16-49-34-825Z';
+const VERSION = '2026-12-23T06-56-28-744Z';
 const CACHE = 'bonsaibox-' + VERSION;
 
 // App shell: small, same-origin, must-have files. Kept minimal on purpose — one
@@ -48,6 +48,8 @@ self.addEventListener('message', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return; // never cache mutations
+  // Shared links and their pictures are a Cloudflare Worker's (workers/share-images).
+  if (req.url.startsWith(self.registration.scope + 's/')) return;
 
   // Navigations (the HTML doc): network-first so a fresh deploy always wins when
   // online; fall back to the cached shell when offline.
