@@ -153,6 +153,9 @@
         <input type="checkbox" id="toggleAmbient">
       </label>
     </div>
+    <!-- Labelled lines between the drawer's three runs (the first two sections, unlabelled, are its settings): the device (Quality, Sound), the tree and
+         its garden (Sky to Zen Mode), then help and keeping things (Tips on). -->
+    <p class="settings-divider">Tree &amp; Garden</p>
     <div class="settings-section">
       <h3>🌤️ Sky</h3>
       <!-- Shown as pictures (treePickers.js). -->
@@ -187,15 +190,15 @@
         <span>Distant Forest</span>
         <input type="checkbox" id="toggleForest">
       </label>
-      <label class="settings-row">
+      <label class="settings-row bench-only">
         <span>Pagoda</span>
         <input type="checkbox" id="togglePagoda">
       </label>
-      <label class="settings-row">
+      <label class="settings-row bench-only">
         <span>Courtyard</span>
         <input type="checkbox" id="toggleCourtyard">
       </label>
-      <label class="settings-row">
+      <label class="settings-row bench-only">
         <span>Home</span>
         <input type="checkbox" id="toggleHouse">
       </label>
@@ -246,7 +249,7 @@
       </div>
       <p class="pots-note">Or press and hold on the pot itself.</p>
     </div>
-    <div class="settings-section">
+    <div class="settings-section bench-only">
       <h3>🏮 Decor</h3>
       <label class="settings-row">
         <span>Torii Gate</span>
@@ -287,7 +290,7 @@
         <span>Surface Textures</span>
         <input type="checkbox" id="toggleBarkTexture">
       </label>
-      <button class="settings-zen-btn" onclick="restoreSandPattern()" title="Clear the raking and bring back the starting ripples">〰️ Restore ripples</button>
+      <button class="settings-zen-btn bench-only" onclick="restoreSandPattern()" title="Clear the raking and bring back the starting ripples">〰️ Restore ripples</button>
     </div>
     
     <div class="settings-section settings-clip">
@@ -317,6 +320,7 @@
       </label>
       <p class="pots-note calm-note" id="calmNote">A gentle note once a day, at a time you pick, to come back and sit with your tree.</p>
     </div>
+    <p class="settings-divider">Game / Help</p>
     <div class="settings-section">
       <h3>💡 Tips</h3>
       <button class="settings-zen-btn" onclick="showTipsAgain()">💬 Show tips again</button>
