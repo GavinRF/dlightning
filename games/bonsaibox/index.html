@@ -206,7 +206,10 @@
       <div class="settings-row settings-picker-row">
         <span>Pot</span>
         <select id="potShape">
-          <option value="classic">Classic</option>
+          <optgroup label="Bare Clay">
+            <option value="classic">Classic</option>
+            <option value="drum">Drum</option>
+          </optgroup>
           <optgroup label="Ceramic">
             <option value="oval">Oval</option>
             <option value="round">Round</option>
@@ -222,6 +225,11 @@
       <div class="settings-row settings-picker-row" hidden>
         <span>Glaze</span>
         <select id="potGlaze">
+          <!-- The bare clay pots' clays: shown only for them (with Kintsugi), and the glazes only for the others (settings.js). -->
+          <option value="redClay">Red Clay</option>
+          <option value="brownClay">Brown Clay</option>
+          <option value="blackClay">Black Clay</option>
+          <option value="whiteClay">White Clay</option>
           <option value="celadon">Celadon</option>
           <option value="cobalt">Cobalt</option>
           <option value="cream">Cream</option>
@@ -298,6 +306,16 @@
     <div class="settings-section">
       <h3>🧘 Zen Mode</h3>
       <button class="settings-zen-btn" onclick="enterZenMode()">🪷 Hide all controls</button>
+      <!-- Daily calm reminder (calmReminder.js). Set from the game's own state, never the browser's form restore. -->
+      <label class="settings-row no-bb calm-row">
+        <span>🔔 Daily calm reminder</span>
+        <input type="checkbox" id="toggleCalm" autocomplete="off">
+      </label>
+      <label class="settings-row no-bb" id="calmTimeRow" hidden>
+        <span>Remind me at</span>
+        <select id="calmTime" autocomplete="off"></select>
+      </label>
+      <p class="pots-note calm-note" id="calmNote">A gentle note once a day, at a time you pick, to come back and sit with your tree.</p>
     </div>
     <div class="settings-section">
       <h3>💡 Tips</h3>

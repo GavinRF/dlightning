@@ -10,7 +10,7 @@
 // worker registers with a relative URL, so its scope is that sub-path and every
 // path below is relative to it. Keep the precache entries relative ('./', not '/').
 
-const VERSION = '2026-12-24T17-44-39-395Z';
+const VERSION = '2026-12-24T22-22-19-643Z';
 const CACHE = 'bonsaibox-' + VERSION;
 
 // App shell: small, same-origin, must-have files. Kept minimal on purpose — one
@@ -82,6 +82,49 @@ self.addEventListener('fetch', (event) => {
         })
         .catch(() => cached);
       return cached || network;
+    })
+  );
+});
+
+// ── Daily calm reminder (src/calmReminder.js signs up, workers/notify sends) ──
+// The Worker's push carries no text: the words are picked here, a different
+// line each day. A push that does carry { title, body, tag } shows that instead.
+const CALM_LINES = [
+  'Your tree is waiting. A few quiet minutes?',
+  'The sand is smooth. Come rake a line or two.',
+  'A good moment to sit with your bonsai.',
+  'Your garden is quiet. Come and look around.',
+  'One small cut, one slow breath.',
+  'The stones haven\u2019t moved. Come say hello.',
+  'Take a minute in the garden today.',
+];
+
+function calmLine() {
+  const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 86400000);
+  return CALM_LINES[day % CALM_LINES.length];
+}
+
+self.addEventListener('push', (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch (e) { data = {}; }
+  event.waitUntil(self.registration.showNotification(data.title || 'BonsaiBox', {
+    body: data.body || calmLine(),
+    icon: 'assets/img/favicon/android-chrome-192x192.png',
+    tag: data.tag || 'daily-calm', // a new one replaces yesterday's if it's still there
+    data: { url: data.url || '' },
+  }));
+});
+
+// A tap brings the game forward, or opens it.
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  const scope = self.registration.scope;
+  const wanted = String(event.notification.data?.url || '');
+  const url = wanted.startsWith(scope) ? wanted : scope;
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((wins) => {
+      const open = wins.find((w) => w.url.startsWith(scope));
+      return open ? open.focus() : self.clients.openWindow(url);
     })
   );
 });
