@@ -79,8 +79,17 @@
     </svg>
   </button>
 
-  <!-- The lone control left visible in Zen mode; hidden otherwise (see tree.css). -->
-  <button id="zen-exit-button" onclick="exitZenMode()" aria-label="Exit zen mode"><span>Exit <span class="hotkey">Z</span>en Mode</span></button>
+  <!-- The lone control left visible in Zen mode; hidden otherwise (see tree.css).
+       Desktop shows the label; phones show only the lotus, as the zen button. -->
+  <button id="zen-exit-button" onclick="exitZenMode()" aria-label="Exit zen mode" title="Exit Zen Mode"><span class="zen-exit-label">Exit <span class="hotkey">Z</span>en Mode</span>
+    <svg class="zen-exit-lotus" viewBox="1 0 22 22" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 17C9.5 13 9.5 8 12 5 14.5 8 14.5 13 12 17Z"></path>
+      <path d="M12 17C8 16 5.5 12.5 5.5 8 9.5 9 11 13 12 17Z"></path>
+      <path d="M12 17C16 16 18.5 12.5 18.5 8 14.5 9 13 13 12 17Z"></path>
+      <path d="M12 17C7.5 16.5 4 15.5 3 12.5 7 13 10 15 12 17Z"></path>
+      <path d="M12 17C16.5 16.5 20 15.5 21 12.5 17 13 14 15 12 17Z"></path>
+    </svg>
+  </button>
 
   <div id="settingsDrawer">
     <div class="settings-header">
@@ -191,7 +200,7 @@
         <input type="checkbox" id="toggleHouse">
       </label>
     </div>
-    <div class="settings-section">
+    <div class="settings-section pots-section">
       <h3>🪴 Pots</h3>
       <!-- Both menus are shown as pictures (treePickers.js). -->
       <div class="settings-row settings-picker-row">
@@ -203,6 +212,10 @@
             <option value="round">Round</option>
             <option value="hex">Hexagon</option>
             <option value="raku">Raku</option>
+          </optgroup>
+          <optgroup label="Stone">
+            <option value="rockSlab">Stone Slab</option>
+            <option value="rootRock">Root over Rock</option>
           </optgroup>
         </select>
       </div>
@@ -270,8 +283,17 @@
     </div>
     
     <div class="settings-section settings-clip">
-      <h3>🎬 Share Clip</h3>
-      <button class="settings-zen-btn" onclick="recordBonsai()">🎥 Record 10s video</button>
+      <h3>🎬 Share Clips</h3>
+      <button class="settings-zen-btn clip-workbench" onclick="recordBonsai()">🎥 Record 10s video</button>
+      <button class="settings-zen-btn clip-workbench" onclick="recordGrowth()" title="Plays this tree's whole life, from sprout to now, and saves it as a video">🌱 Watch it grow</button>
+      <button class="settings-zen-btn clip-workbench" onclick="recordSeasons()" title="Shows this tree through spring, summer, autumn and winter in about 20 seconds, and saves it as a video">🍂 Four seasons</button>
+      <button class="settings-zen-btn clip-workbench" onclick="recordDayNight()" title="Films a whole day and night over this tree in about 24 seconds, and saves it as a video">🌗 Day &amp; night</button>
+      <button class="settings-zen-btn clip-gallery" onclick="recordWalk()" title="Films this scene and its trees for about 15 seconds, and saves it as a video">🏯 Garden walk</button>
+    </div>
+    <div class="settings-section settings-ar">
+      <h3>🪴 In Your Room</h3>
+      <button class="settings-zen-btn" id="arViewButton" onclick="viewInRoom()">📱 View in your room</button>
+      <p class="pots-note">Sets this tree, in its pot, on a real table through your phone's camera.</p>
     </div>
     <div class="settings-section">
       <h3>🧘 Zen Mode</h3>
