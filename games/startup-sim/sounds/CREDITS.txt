@@ -1,0 +1,12 @@
+Sound credits
+
+Licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+  "taking card" by dersuperanton, https://freesound.org/s/434472/
+  "sliding placing putting down playing card cards" by j0rd4nkzf, https://freesound.org/s/547239/
+
+Licensed under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+  "Throwing cards" by diammati, https://freesound.org/s/534985/
+  "Playing cards being flipped through" by ross_sinc, https://freesound.org/s/538939/
+
+Changes: trimmed, faded, volume adjusted, converted to MP3; the flipped-through
+cards are joined to another recording.
