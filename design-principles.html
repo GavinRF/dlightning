@@ -194,7 +194,7 @@
      --h is its height, set by script, so top goes negative by exactly the overflow */
   body.dp { overflow-x: clip; }            /* style.css sets overflow-x: hidden, which makes body a scroller and breaks sticky */
   .dp-ch { position: sticky; top: min(0px, calc(100svh - var(--h, 0px))); }
-  .dp-sum, .dp-cta { position: relative; }   /* positioned, so they paint over the stuck chapters */
+  .dp-sum, .dp-all, .dp-cta { position: relative; }   /* positioned, so they paint over the stuck chapters */
   /* where a chapter is a full screen and fits in it, scrolling also snaps it to the top */
   @media (min-width: 992px) and (min-height: 640px) {
     html:has(body.dp) { scroll-snap-type: y mandatory; }
@@ -202,7 +202,7 @@
     .dp-ch { top: 0; height: 100svh; min-height: 0; }
     /* snap to fixed markers where each chapter starts: a stuck chapter's own snap point moves with it */
     .dp-snap { height: 0; scroll-snap-align: start; }
-    .dp-sum, .dp-cta { scroll-snap-align: start; }
+    .dp-sum, .dp-all, .dp-cta { scroll-snap-align: start; }
     .dp #footer { scroll-snap-align: end; }
   }
 
@@ -283,6 +283,31 @@
     .js .dp-ch.is-out .dp-ask, .js .dp-ch.is-out .dp-tension { transform: translateY(24px); opacity: 0; }
   }
 
+  /* ---------- the shape behind a chapter: one solid, dithered in a single colour, under the words ---------- */
+  .dp-shape { position: absolute; z-index: -1; image-rendering: pixelated; pointer-events: none; }   /* sized and placed by script */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .dp-ch .dp-shape { transition: opacity 1s ease .1s; }
+    .js .dp-ch.is-out .dp-shape { opacity: 0; }
+  }
+
+  /* ---------- the poster: all the shapes on one screen ---------- */
+  .dp-all { background: var(--navy); }
+  .dp-all ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: 1fr; height: 100vh; height: 100svh; min-height: 560px; }
+  .dp-tile { position: relative; display: flex; align-items: flex-end; height: 100%; overflow: hidden; padding: var(--s2); font-size: var(--t-small); line-height: 24px; font-weight: 700; text-decoration: none; }
+  .dp-tile.is-bolt { background: var(--bolt); }
+  .dp-tile.is-navy { background: var(--navy); }
+  .dp-tile.is-paper { background: var(--paper); }
+  .dp-tile, .dp-tile:hover { color: var(--ink); }
+  .dp-tile.is-navy, .dp-tile.is-navy:hover { color: var(--paper); }
+  .dp-tile canvas { position: absolute; image-rendering: pixelated; pointer-events: none; }
+  .dp-tile span { position: relative; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 2px; transition: text-decoration-color .2s ease; }
+  .dp-tile:hover span { text-decoration-color: currentColor; }
+  .dp-tile:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
+  @media (max-width: 767px) {
+    .dp-all ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .dp-tile { padding: var(--s1) var(--s2); }
+  }
+
   /* ---------- tablet ---------- */
   @media (max-width: 991px) {
     :root { --margin: var(--s5); --header: 62px; }
@@ -350,6 +375,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-bolt" id="simplicity" aria-labelledby="simplicity-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="simplicity-h" style="--w: 405.7">Simplic<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Simplicity</b> means fewer moving parts, fewer processes and fewer inputs. As the number of parts and processes increases, so does the probability of a mistake. Most mistakes are made when an overly complex system is forced to fit into a small&nbsp;space.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">What can we take out and still have it&nbsp;work?</span></p>
@@ -359,6 +385,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-navy" id="strength" aria-labelledby="strength-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="strength-h" style="--w: 361.5">Stren<span class="k-gt">g</span>th</h2>
     <p class="dp-text"><b>Strength</b> of design relates to the forces that it is capable of withstanding. Without sufficient strength, a design lacks durability and resilience. The stronger the design, the more stresses it will&nbsp;tolerate.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">What is the heaviest load this will carry, and what happens just past&nbsp;it?</span></p>
@@ -368,6 +395,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-paper" id="flexibility" aria-labelledby="flexibility-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="flexibility-h" style="--w: 396.5">Flexibil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Flexibility</b> is the ability to respond to change. If a design is not flexible, it will be brittle. A flexible design is one that can adapt to new circumstances and permits&nbsp;modifications.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Which part will change first, and how much else moves when it&nbsp;does?</span></p>
@@ -377,6 +405,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-bolt" id="reliability" aria-labelledby="reliability-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="reliability-h" style="--w: 402.2">Reliabil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Reliability</b> is the ability to continue working under varying conditions. Reliability is related to strength and flexibility. A design without strength is not long-lasting and a design without flexibility has less ability to adapt; therefore, it will be unreliable when conditions&nbsp;change.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Where will this be used that we haven&rsquo;t&nbsp;tested?</span></p>
@@ -386,6 +415,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-navy" id="economy" aria-labelledby="economy-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="economy-h" style="--w: 384.4">Economy</h2>
     <p class="dp-text"><b>Economy</b> refers to a design that requires less resources and is scalable. With fewer necessary resources, the overall cost is lower, reducing waste and assuring affordability. Economy of scale means that as the system grows, and increases units in production, the lower the cost per unit of&nbsp;output.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">What does this cost at ten times the&nbsp;size?</span></p>
@@ -395,6 +425,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-paper" id="predictability" aria-labelledby="predictability-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="predictability-h" style="--w: 549.1">Predi<span class="k-ct">c</span>tabil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Predictability</b> is the capability of the design to perform consistently over time. Predictability is also related to intuitiveness. The more predictable the design, the more likely it is that the design will <a href="/usability-heuristics.html#consistency">perform as people&nbsp;expect</a>.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Would someone using this for the first time guess what it does&nbsp;next?</span></p>
@@ -404,6 +435,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-bolt" id="performance" aria-labelledby="performance-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="performance-h" style="--w: 543">Pe<span class="k-rf">r</span>formance</h2>
     <p class="dp-text"><b>Performance</b> is the capability of the design to run smoothly under demand. If a design cannot perform at the extremes of its capabilities, it is likely that the system is flawed. The more performant the design, the more likely the design will run without lag or&nbsp;latency.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">What happens on the slowest connection, at the busiest&nbsp;hour?</span></p>
@@ -413,6 +445,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-navy" id="security" aria-labelledby="security-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="security-h" style="--w: 349.3">Secur<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Security</b> is the capability of the design to resist attack. If a design is not secure, some people will take advantage of it at others’ expense. A secure design is more likely to keep people safe and protect what they hold dear – whether it’s their data, money, belongings, or&nbsp;family.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Who would want to break this, and what would they&nbsp;get?</span></p>
@@ -422,6 +455,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-paper" id="maintainability" aria-labelledby="maintainability-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="maintainability-h" style="--w: 615.5">Maintainabil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Maintainability</b> is the ease with which a design can be changed, repaired, or upgraded. If a design is not maintainable, it may need to be&nbsp;replaced.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Could someone new fix this without the person who built&nbsp;it?</span></p>
@@ -431,6 +465,7 @@
 
   <div class="dp-snap" aria-hidden="true"></div>
   <section class="dp-ch is-navy" id="accessibility" aria-labelledby="accessibility-h">
+    <canvas class="dp-shape" aria-hidden="true"></canvas>
     <h2 class="dp-name" id="accessibility-h" style="--w: 517.5">Accessibil<span class="k-it">i</span><span class="k-ty">t</span>y</h2>
     <p class="dp-text"><b>Accessibility</b> is the capability of the design to be used by those who need it. The more accessible the design is, the more likely it will be used&nbsp;widely.</p>
     <p class="dp-ask"><span class="dp-label">Ask</span> <span class="dp-q">Who can&rsquo;t use this&nbsp;yet?</span></p>
@@ -450,6 +485,21 @@
   <section class="dp-sum" id="all-principles" aria-labelledby="all-principles-h">
     <h2 id="all-principles-h">In short</h2>
     <p class="dp-wall"><span style="--i: 0">Start with <a href="#simplicity">simplicity</a>, since a part that isn&rsquo;t there can&rsquo;t break, needs no upkeep and can&rsquo;t be attacked.</span> <span style="--i: 1">Then add <a href="#strength">strength</a> where the loads are known and <a href="#flexibility">flexibility</a> where change is likely.</span> <span style="--i: 2">Together they give you <a href="#reliability">reliability</a>, a design that holds under load and adapts to change.</span> <span style="--i: 3"><a href="#economy">Economy</a> is the budget all the others draw on.</span> <span style="--i: 4"><a href="#predictability">Predictability</a> can make up for some <a href="#performance">performance</a>, because a wait people can see the end of feels shorter than one they can&rsquo;t.</span> <span style="--i: 5"><a href="#security">Security</a> and <a href="#accessibility">accessibility</a> pull hardest against each other, so check every lock against the people it might keep out.</span> <span style="--i: 6"><a href="#maintainability">Maintainability</a> costs the people building it now and pays the people who inherit it later.</span> <span class="dp-end" style="--i: 7"><a href="#overall-quality">Overall quality</a> comes from making each of these trades on purpose, and writing down&nbsp;why.</span></p>
+  </section>
+
+  <section class="dp-all" id="shapes" aria-label="The ten principles as shapes">
+    <ul>
+      <li><a class="dp-tile is-bolt" href="#simplicity"><canvas aria-hidden="true"></canvas><span>Simplicity</span></a></li>
+      <li><a class="dp-tile is-navy" href="#strength"><canvas aria-hidden="true"></canvas><span>Strength</span></a></li>
+      <li><a class="dp-tile is-paper" href="#flexibility"><canvas aria-hidden="true"></canvas><span>Flexibility</span></a></li>
+      <li><a class="dp-tile is-bolt" href="#reliability"><canvas aria-hidden="true"></canvas><span>Reliability</span></a></li>
+      <li><a class="dp-tile is-navy" href="#economy"><canvas aria-hidden="true"></canvas><span>Economy</span></a></li>
+      <li><a class="dp-tile is-paper" href="#predictability"><canvas aria-hidden="true"></canvas><span>Predictability</span></a></li>
+      <li><a class="dp-tile is-bolt" href="#performance"><canvas aria-hidden="true"></canvas><span>Performance</span></a></li>
+      <li><a class="dp-tile is-navy" href="#security"><canvas aria-hidden="true"></canvas><span>Security</span></a></li>
+      <li><a class="dp-tile is-paper" href="#maintainability"><canvas aria-hidden="true"></canvas><span>Maintainability</span></a></li>
+      <li><a class="dp-tile is-bolt" href="#accessibility"><canvas aria-hidden="true"></canvas><span>Accessibility</span></a></li>
+    </ul>
   </section>
 
   <section class="dp-cta" id="start" aria-labelledby="start-h">
@@ -503,6 +553,7 @@ $(document).ready(function () {
   function setDocked(on) {
     var items = Array.prototype.slice.call(nav.querySelectorAll('li'));
     var first = items.map(function (li) { return li.getBoundingClientRect(); });
+    if (on) slot.style.animation = 'none';             /* its entrance transform would hold the fixed nav out of place */
     if (on) slot.style.minHeight = slot.offsetHeight + 'px';
     nav.classList.toggle('is-docked', on);
     if (!on) slot.style.minHeight = '';
@@ -547,7 +598,7 @@ $(document).ready(function () {
    Half or more on screen: it rises to the top. Less: it drops back and the card under it shows whole. */
 (function () {
   var stack = matchMedia('(min-width: 992px) and (min-height: 640px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-cta'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-all, .dp-cta'));
   var timer = null, settling = false;
   function settle() {
     if (!stack.matches) return;
@@ -575,7 +626,7 @@ $(document).ready(function () {
 (function () {
   var touch = matchMedia('(hover: none) and (pointer: coarse)');
   var stack = matchMedia('(min-width: 992px) and (min-height: 640px)'), reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-cta'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-all, .dp-cta'));
   var g = null, pending = null, timer = null;
 
   function stops() {
@@ -643,7 +694,7 @@ $(document).ready(function () {
    Stops are the top of the page, each chapter's snap marker, the summary, the call and the footer. */
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-cta'));
+  var marks = Array.prototype.slice.call(document.querySelectorAll('.dp-snap, .dp-sum, .dp-all, .dp-cta'));
   var pending = null, timer = null;   /* where a smooth move is headed, so quick repeated taps step on rather than re-aim */
   function stops() {
     var max = document.documentElement.scrollHeight - innerHeight;
@@ -715,6 +766,174 @@ $(document).ready(function () {
   }
   btn.addEventListener('click', go);
   btn.addEventListener('keydown', go);
+})();
+
+/* ---------- the shapes: one solid behind a chapter, ray-marched once per size and dithered to one colour ----------
+   Each canvas pixel is one dither dot, CELL css pixels wide. Dots stand for light on yellow and navy, for shade on paper.
+   A shape hangs behind the chapter's name; below 992px it moves up into the space above the text. */
+(function () {
+  var CELL = 3, HEADER = 62;
+  var INK = { 'is-bolt': [255, 255, 255, 255], 'is-navy': [255, 210, 63, 255], 'is-paper': [255, 210, 63, 255] };
+  var B = [0,32,8,40,2,34,10,42,48,16,56,24,50,18,58,26,12,44,4,36,14,46,6,38,60,28,52,20,62,30,54,22,
+           3,35,11,43,1,33,9,41,51,19,59,27,49,17,57,25,15,47,7,39,13,45,5,37,63,31,55,23,61,29,53,21];
+  var abs = Math.abs, max = Math.max, min = Math.min, sqrt = Math.sqrt;
+  function block(x, y, z, a, b, c) {
+    x = abs(x) - a; y = abs(y) - b; z = abs(z) - c;
+    var u = max(x, 0), v = max(y, 0), w = max(z, 0);
+    return sqrt(u * u + v * v + w * w) + min(max(x, y, z), 0);
+  }
+  function ring(x, y, z, R, r) { var q = sqrt(x * x + y * y) - R; return sqrt(q * q + z * z) - r; }
+
+  /* the bent cylinder: bend radius, thickness, half the bend in radians, straight run at each end */
+  var R = 1.25, r = 0.29, BEND = 0.62, LEG = 0.6, sb = Math.sin(BEND), cb = Math.cos(BEND);
+
+  /* turn: roll, yaw, pitch. at: centre on wide screens, across and down the chapter; small: centre across below 992px.
+     Each one sits somewhere different and runs off an edge, so the set never lines up. size: scale against the others.
+     foot: how far it reaches below its centre; set where it must stop above the small text.
+     grow: extra scale below 992px. free: on wide screens it may run behind the text. dim: fewer dots, for a lit face behind a white name */
+  var SHAPES = {
+    simplicity: { turn: [0, 0, 0], at: [0.3, 0.3], foot: 0.84, small: 0.28, size: 1,          /* one ball: nothing left to take out */
+      dist: function (x, y, z) { return sqrt(x * x + y * y + z * z) - 1; } },
+    strength: { turn: [0, -0.6, 0.46], at: [0.535, 0.9], foot: 1.01, small: 0.5, size: 0.82, grow: 0.9, dim: 0.8,   /* a plain block, seen from below: the shadow side falls behind the white name */
+      dist: function (x, y, z) { return block(x, y, z, 1.1, 0.5, 0.9); } },
+    flexibility: { turn: [0.45, 0.6, 0.45], at: [0.56, 0.42], small: 0.6, size: 1.2,  /* a cylinder, bent */
+      dist: function (x, y, z) {
+        x = abs(x); y += 0.95;
+        var t = x * cb - y * sb, q = (t > 0 ? x * sb + y * cb : sqrt(x * x + y * y)) - R;
+        return max(sqrt(q * q + z * z) - r, t - LEG);
+      },
+      cut: function (x, y) { return abs(x) * cb - (y + 0.95) * sb > LEG - 0.004; } },   /* its flat ends: one even, denser tone */
+    reliability: { turn: [0, 0.5, 0.95], at: [0.24, 0.2], foot: 0.82, small: 0.24, size: 1.2, /* one ring: no start, no end, no weak point */
+      dist: function (x, y, z) { return ring(x, y, z, 0.78, 0.27); } },
+    economy: { turn: [-0.3, 0, 0.75], at: [0.58, 0.32], foot: 1.02, small: 0.74, size: 1.15,   /* a thin dome: the most cover for the least material */
+      dist: function (x, y, z) { y += 0.4; return max(abs(sqrt(x * x + y * y + z * z) - 0.96) - 0.04, -y); },
+      inside: function (x, y, z) { y += 0.4; return x * x + y * y + z * z < 0.9; } },  /* the shell shades its own hollow */
+    predictability: { turn: [0, 0.75, -0.5], at: [0.4, 0.3], foot: 1.12, small: 0.5, size: 1.25,   /* the same bar at the same interval: you know where the next one goes */
+      dist: function (x, y, z) { x -= 0.5 * max(-2, min(2, Math.round(x / 0.5))); return block(x, y, z, 0.11, 0.6, 0.6); } },
+    performance: { turn: [-0.86, 0.4, 0.1], at: [0.76, 0.24], foot: 0.82, free: true, small: 0.54, size: 1.45, grow: 0.95,   /* a cone: all of it goes toward the point */
+      dist: function (x, y, z) { return max((sqrt(y * y + z * z) - (0.6 - x) * 0.36) * 0.941, -0.75 - x); } },
+    security: { turn: [0, -0.55, 0.24], at: [0.58, 0.9], foot: 1.08, small: 0.56, size: 0.74, grow: 1.1,   /* a ball inside a solid cube, and every opening is too small for it to leave by */
+      dist: function (x, y, z) {
+        var xx = x * x, yy = y * y, zz = z * z, c = sqrt(xx + yy + zz);
+        var holes = min(sqrt(xx + yy), sqrt(yy + zz), sqrt(xx + zz)) - 0.56;
+        return min(max(block(x, y, z, 0.82, 0.82, 0.82), -holes, 0.78 - c), c - 0.62);
+      },
+      shade: function (x, y, z) { return max(abs(x), abs(y), abs(z)) > 0.8 ? 0.52 : 1; },   /* the cube sits back, the ball glows */
+      inside: function (x, y, z) { return x * x + y * y + z * z > 0.42 && max(abs(x), abs(y), abs(z)) < 0.816; } },   /* the thickness of the walls stays in shade */
+    maintainability: { turn: [0.3, 0, -0.5], at: [0.72, 0.5], foot: 1.2, free: true, small: 0.66, size: 1.2,   /* a column in slices: one slides out, the rest stay put */
+      dist: function (x, y, z) {
+        var d = 9;
+        for (var i = 0; i < 4; i++) {
+          var u = x - (i === 2 ? -0.42 : 0), v = abs(y - (i - 1.5) * 0.5) - 0.2, q = sqrt(u * u + z * z) - 0.68;
+          d = min(d, min(max(q, v), 0) + sqrt(max(q, 0) * max(q, 0) + max(v, 0) * max(v, 0)));
+        }
+        return d;
+      } },
+    accessibility: { turn: [0.1, -0.65, 0.24], at: [0.42, 0.3], foot: 0.75, small: 0.5, size: 0.98, dim: 0.55,   /* a wall that is mostly opening, wide and level with the ground */
+      dist: function (x, y, z) {
+        var u = y + 0.17, gap = (u > 0 ? sqrt(x * x + u * u) : abs(x)) - 0.62;
+        return max(block(x, y, z, 1.05, 0.65, 0.28), -gap);
+      } }
+  };
+
+  function paint(cv, shape, ink, onPaper, unit, CELL, tile) {
+    var x0 = 9, x1 = -9, y0 = 9, y1 = -9;               /* what the solid covers, in its own units */
+    var n = Math.ceil(unit * 2.9 / CELL), u = unit / CELL, dist = shape.dist, e = 0.002;
+    if (cv.width === n) return;
+    cv.width = cv.height = n;
+    cv.style.width = cv.style.height = n * CELL + 'px';
+    var c1 = Math.cos(shape.turn[0]), s1 = Math.sin(shape.turn[0]), c2 = Math.cos(shape.turn[1]), s2 = Math.sin(shape.turn[1]), c3 = Math.cos(shape.turn[2]), s3 = Math.sin(shape.turn[2]);
+    function turn(x, y, z) {                           /* screen space to the solid's own space */
+      var y1 = y * c3 - z * s3, z1 = y * s3 + z * c3, x2 = x * c2 - z1 * s2;
+      return [x2 * c1 - y1 * s1, x2 * s1 + y1 * c1, x * s2 + z1 * c2];
+    }
+    var D = turn(0, 0, -1), L = turn(-0.5, 0.68, 0.54);   /* view ray; light from the upper left */
+    var ctx = cv.getContext('2d'), img = ctx.createImageData(n, n);
+    for (var j = 0; j < n; j++) for (var i = 0; i < n; i++) {
+      var px = (i + .5 - n / 2) / u, py = (n / 2 - j - .5) / u;
+      if (px * px + py * py > 2.6) continue;           /* outside every shape */
+      var o = turn(px, py, 3), t = 0, d = 1, x, y, z;
+      for (var m = 0; m < 90 && t < 6; m++) {
+        x = o[0] + D[0] * t; y = o[1] + D[1] * t; z = o[2] + D[2] * t;
+        d = dist(x, y, z); if (d < e) break; t += d;
+      }
+      if (d >= e) continue;
+      x0 = min(x0, px); x1 = max(x1, px); y0 = min(y0, py); y1 = max(y1, py);
+      var nx = dist(x + e, y, z) - dist(x - e, y, z), ny = dist(x, y + e, z) - dist(x, y - e, z), nz = dist(x, y, z + e) - dist(x, y, z - e);
+      var lit = (nx * L[0] + ny * L[1] + nz * L[2]) / (sqrt(nx * nx + ny * ny + nz * nz) || 1);
+      var tone = shape.cut && shape.cut(x, y, z) ? 0.86 : onPaper ? 0.62 - lit * 0.6 : 0.3 + lit * 0.62;
+      if (shape.inside && shape.inside(x, y, z)) tone = 0.16 + lit * 0.16;
+      if (shape.shade) tone *= shape.shade(x, y, z);
+      if (shape.dim && !tile) tone *= shape.dim;
+      if (min(1, max(shape.inside ? 0.05 : 0.1, tone)) * 64 > B[(j & 7) * 8 + (i & 7)] + .5) img.data.set(ink, (j * n + i) * 4);
+    }
+    ctx.putImageData(img, 0, 0);
+    return [x0, x1, y0, y1];
+  }
+
+  var all = [];
+  document.querySelectorAll('.dp-shape').forEach(function (cv) {
+    var box = cv.parentElement, name = box.querySelector('.dp-name'), text = box.querySelector('.dp-text'), shape = SHAPES[box.id];
+    var kind = ['is-bolt', 'is-navy', 'is-paper'].filter(function (k) { return box.classList.contains(k); })[0];
+    function place() {
+      var w = box.clientWidth, h = box.clientHeight, unit, cx, cy;
+      if (!w || !h) return;
+      if (w >= 992) {
+        unit = min(w * 0.3, h * 0.46) * shape.size; cx = w * shape.at[0];
+        cy = h * shape.at[1];
+        if (shape.foot && !shape.free) cy = min(cy, text.offsetTop - 8 - unit * shape.foot);
+      } else {                                         /* its foot stays at the foot of the name, clear of the small text; the rest runs off the top */
+        var foot = name.offsetTop + name.offsetHeight;
+        unit = min(w * 0.5, max(120, (foot - HEADER) / 1.5)) * shape.size * (shape.grow || 1); cx = w * shape.small; cy = foot - unit * (shape.foot || 1);
+      }
+      paint(cv, shape, INK[kind], kind === 'is-paper', unit, CELL);
+      cv.style.left = Math.round(cx - cv.width * CELL / 2) + 'px';
+      cv.style.top = Math.round(cy - cv.height * CELL / 2) + 'px';
+    }
+    var wait = null;
+    function later() { clearTimeout(wait); wait = setTimeout(place, 120); }
+    setTimeout(function () {                           /* one at a time, so drawing them never holds up the page */
+      place();
+      if ('ResizeObserver' in window) { var ro = new ResizeObserver(later); ro.observe(box); ro.observe(name); }
+      else addEventListener('resize', later);
+    }, all.length * 60);
+    all.push({ cv: cv, box: box, y: null });
+  });
+
+  /* the poster: every shape again, each measured small first, then drawn to fill its tile */
+  document.querySelectorAll('.dp-tile').forEach(function (tile, i) {
+    var cv = tile.querySelector('canvas'), shape = SHAPES[tile.hash.slice(1)], b = null, wait = null;
+    var kind = ['is-bolt', 'is-navy', 'is-paper'].filter(function (k) { return tile.classList.contains(k); })[0];
+    function place() {
+      var w = tile.clientWidth, h = tile.clientHeight - 40;   /* 40: the name's line */
+      if (!w || h <= 0) return;
+      if (!b) b = paint(document.createElement('canvas'), shape, INK[kind], false, 60, 3, true);
+      var unit = min(w * 0.8 / (b[1] - b[0]), h * 0.76 / (b[3] - b[2]));
+      paint(cv, shape, INK[kind], kind === 'is-paper', unit, 2, true);
+      cv.style.left = Math.round(w / 2 - (b[0] + b[1]) / 2 * unit - cv.width) + 'px';       /* cv.width: half of its 2px dots */
+      cv.style.top = Math.round(h / 2 + (b[2] + b[3]) / 2 * unit - cv.height + 8) + 'px';
+    }
+    setTimeout(function () {
+      place();
+      function later() { clearTimeout(wait); wait = setTimeout(place, 120); }
+      if ('ResizeObserver' in window) new ResizeObserver(later).observe(tile);
+      else addEventListener('resize', later);
+    }, (all.length + i) * 60);
+  });
+
+  /* parallax: while a card rises, its shape covers less ground than the words, and meets its place as the card lands */
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)'), ticking = false;
+  function drift() {
+    ticking = false;
+    all.forEach(function (s) {
+      var top = min(innerHeight, max(0, s.box.getBoundingClientRect().top)), y = reduce.matches ? 0 : Math.round(top * -0.35);
+      if (y !== s.y) { s.y = y; s.cv.style.transform = y ? 'translate3d(0,' + y + 'px,0)' : ''; }
+    });
+  }
+  function queue() { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  drift();
 })();
 
 /* ---------- chapters: each name slides in from the edge that cuts it, once ---------- */
