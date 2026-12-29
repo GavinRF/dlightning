@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Startup Cards — Free Startup Simulator Game</title>
-    <link rel="stylesheet" href="css/bundle.min.css?v=940702dbb0">
+    <link rel="stylesheet" href="css/bundle.min.css?v=fe6af0bfe6">
     <meta name="description" content="Build and run your own startup. Make strategic decisions, watch your runway, revenue, and team evolve in this browser-based startup simulator.">
     <link rel="canonical" href="https://dlightning.org/games/startup-sim/">
 
@@ -13,7 +13,8 @@
     <link rel="icon" type="image/png" sizes="16x16" href="img/favicons/favicon-16x16.png">
     <link rel="shortcut icon" href="img/favicons/favicon.ico">
     <link rel="apple-touch-icon" sizes="180x180" href="img/favicons/apple-touch-icon.png">
-    <link rel="manifest" href="img/favicons/site.webmanifest">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="apple-mobile-web-app-title" content="Startup Cards">
     <meta name="theme-color" content="#1d4ed8">
 
     <!-- Open Graph -->
@@ -66,28 +67,29 @@
     <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
     <!-- Umami analytics: cookie-free, no consent banner needed -->
     <script defer src="https://cloud.umami.is/script.js" data-website-id="3baef3e3-d285-4e5f-9bf7-42bf5c5ea716"></script>
+    <meta name="app-build" content="1">
 </head>
 <body>
     <h1 class="sr-only">Startup Cards — a free browser-based startup simulator game</h1>
     <header class="header">
         <div class="business-stats" role="group" aria-label="Company stats">
             <button type="button" class="stats-wordmark" id="settingsBtn" onclick="showSettingsModal()" aria-haspopup="dialog" aria-label="Startup Cards settings" title="Settings"><img src="svg/startupCards.svg" alt=""/></button>
-            <div class="stat-item" aria-live="polite" aria-atomic="true">
-                <span class="stat-label">Team Size</span>
+            <button type="button" class="stat-item stat-button" onclick="toggleOrgChart()" aria-haspopup="dialog" title="Org chart" aria-live="polite" aria-atomic="true">
+                <span class="stat-label">Team</span>
                 <span class="stat-value" id="teamSize">1</span>
-            </div>
-            <div class="stat-item month-counter" aria-live="polite" aria-atomic="true">
+            </button>
+            <button type="button" class="stat-item month-counter stat-button" onclick="toggleSelectionsModal()" aria-haspopup="dialog" title="Your decisions by year" aria-live="polite" aria-atomic="true">
                 <span class="stat-label">Time</span>
                 <span class="stat-value" id="currentMonth">M1</span>
-            </div>
-            <div class="stat-item" aria-live="polite" aria-atomic="true">
+            </button>
+            <button type="button" class="stat-item stat-button" onclick="toggleFinances('Runway Remaining')" aria-haspopup="dialog" title="Runway details" aria-live="polite" aria-atomic="true">
                 <span class="stat-label">Runway</span>
                 <span class="stat-value" id="runway">100K</span>
-            </div>
-            <div class="stat-item" aria-live="polite" aria-atomic="true">
+            </button>
+            <button type="button" class="stat-item stat-button" onclick="toggleFinances('Monthly Revenue')" aria-haspopup="dialog" title="Revenue details" aria-live="polite" aria-atomic="true">
                 <span class="stat-label">Revenue</span>
                 <span class="stat-value" id="revenue">$0/mo</span>
-            </div>
+            </button>
         </div>
     </header>
 
@@ -124,6 +126,6 @@
      this exact order. If you ADD, REMOVE, or REORDER a script here, make the identical
      change in build.sh — otherwise the function is missing from dist/js/bundle.min.js and
      the deployed site breaks (e.g. blank Story tab) while local dev still works. -->
-    <script src="js/bundle.min.js?v=c14e15a662"></script>
+    <script src="js/bundle.min.js?v=1325b1cab1"></script>
 </body>
 </html>

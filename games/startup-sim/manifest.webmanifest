@@ -1,0 +1,17 @@
+{
+  "id": "/games/startup-sim/",
+  "name": "Startup Cards",
+  "short_name": "Startup Cards",
+  "description": "Build and run your own startup, one card at a time.",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#6eafef",
+  "theme_color": "#1d4ed8",
+  "categories": ["games", "business"],
+  "icons": [
+    { "src": "img/favicons/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/favicons/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
